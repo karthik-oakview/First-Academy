@@ -4,6 +4,7 @@ import { Card } from '@/components/ui/card';
 import { Terminal, Wrench, Zap, Shield, Star, Radio } from 'lucide-react';
 import { MissionCard } from '@/components/MissionCard';
 import { missions } from '@/data/missions';
+import { useProgress } from '@/hooks/useProgress';
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -15,17 +16,21 @@ const staggerContainer: Variants = {
   show: { opacity: 1, transition: { staggerChildren: 0.1 } },
 };
 
-const student = {
-  name: 'Cadet',
-  level: 1,
-  xp: 0,
-  xpToNext: 500,
-  rank: 'Rookie',
-};
-
+const XP_PER_LEVEL = 500;
 
 export default function MissionControl() {
-  const xpPercent = Math.round((student.xp / student.xpToNext) * 100);
+  const { xp } = useProgress();
+  const level = 1 + Math.floor(xp / XP_PER_LEVEL);
+  const xpIntoLevel = xp % XP_PER_LEVEL;
+  const xpPercent = Math.round((xpIntoLevel / XP_PER_LEVEL) * 100);
+
+  const student = {
+    name: 'Cadet',
+    rank: level === 1 ? 'Rookie' : 'Engineer',
+    level,
+    xp: xpIntoLevel,
+    xpToNext: XP_PER_LEVEL,
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 selection:text-primary">

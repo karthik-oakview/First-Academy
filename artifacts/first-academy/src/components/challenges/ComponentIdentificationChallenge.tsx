@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'wouter';
+import { useProgress } from '@/hooks/useProgress';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -169,6 +170,16 @@ function RobotIllustration({
 export function ComponentIdentificationChallenge() {
   const [checkedIds, setCheckedIds] = useState<Set<string>>(new Set());
   const [activeId, setActiveId] = useState<string | null>(null);
+  const { completeMission } = useProgress();
+
+  const completedCount = checkedIds.size;
+  const total = COMPONENTS.length;
+  const allDone = completedCount === total;
+
+  // Persist completion the moment all objectives are checked
+  useEffect(() => {
+    if (allDone) completeMission('MSN-001', 100);
+  }, [allDone]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function toggleComponent(id: string) {
     setCheckedIds((prev) => {
@@ -183,9 +194,6 @@ export function ComponentIdentificationChallenge() {
     setActiveId((prev) => (prev === id ? null : id));
   }
 
-  const completedCount = checkedIds.size;
-  const total = COMPONENTS.length;
-  const allDone = completedCount === total;
   const activeComponent = COMPONENTS.find((c) => c.id === activeId) ?? null;
 
   return (
