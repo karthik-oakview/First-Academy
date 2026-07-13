@@ -1,8 +1,9 @@
 import { Link } from 'wouter';
 import { motion, type Variants } from 'framer-motion';
-import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Terminal, Wrench, ChevronRight, Zap, Shield, Star, Radio } from 'lucide-react';
+import { Terminal, Wrench, Zap, Shield, Star, Radio } from 'lucide-react';
+import { MissionCard } from '@/components/MissionCard';
+import { missions } from '@/data/missions';
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -22,17 +23,6 @@ const student = {
   rank: 'Rookie',
 };
 
-const mission = {
-  id: 'MSN-001',
-  title: 'Meet Your FTC Robot',
-  description:
-    'Get acquainted with the FIRST Tech Challenge robot kit. Learn the key components, understand their functions, and take your first steps as an FTC engineer.',
-  progress: 0,
-  totalSteps: 8,
-  completedSteps: 0,
-  category: 'Rookie Training',
-  difficulty: 'Beginner',
-};
 
 export default function MissionControl() {
   const xpPercent = Math.round((student.xp / student.xpToNext) * 100);
@@ -162,79 +152,7 @@ export default function MissionControl() {
               <span className="h-px flex-1 bg-border/40" />
             </div>
 
-            <Card className="bg-card/40 border-border/40 rounded-sm overflow-hidden relative group hover:border-primary/40 transition-colors duration-300">
-              {/* Hover glow */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-              {/* Corner accents */}
-              <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-primary/40" />
-              <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-primary/40" />
-              <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-primary/40" />
-              <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-primary/40" />
-
-              {/* Mission ID badge */}
-              <div className="absolute top-4 right-4 font-mono text-[10px] text-muted-foreground/40 tracking-wider">
-                {mission.id}
-              </div>
-
-              <div className="p-6 md:p-8 relative z-10">
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2 mb-5">
-                  <span className="inline-flex items-center gap-1.5 rounded-sm bg-primary/10 border border-primary/30 px-2.5 py-1 font-mono text-[10px] text-primary uppercase tracking-widest">
-                    <Terminal className="h-3 w-3" />
-                    {mission.category}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-sm bg-border/30 border border-border/50 px-2.5 py-1 font-mono text-[10px] text-muted-foreground uppercase tracking-widest">
-                    {mission.difficulty}
-                  </span>
-                </div>
-
-                {/* Title */}
-                <h2 className="font-mono text-2xl md:text-3xl font-bold uppercase tracking-wider mb-3">
-                  {mission.title}
-                </h2>
-                <p className="text-muted-foreground leading-relaxed mb-8 max-w-2xl">
-                  {mission.description}
-                </p>
-
-                {/* Progress */}
-                <div className="mb-8">
-                  <div className="flex justify-between font-mono text-xs text-muted-foreground uppercase tracking-wider mb-2.5">
-                    <span>Mission Progress</span>
-                    <span>
-                      {mission.completedSteps}/{mission.totalSteps} Steps —{' '}
-                      <span className="text-primary">{mission.progress}%</span>
-                    </span>
-                  </div>
-
-                  {/* Segmented progress bar */}
-                  <div className="flex gap-1.5">
-                    {Array.from({ length: mission.totalSteps }).map((_, i) => (
-                      <motion.div
-                        key={i}
-                        className={`h-2 flex-1 rounded-[2px] ${
-                          i < mission.completedSteps
-                            ? 'bg-primary shadow-[0_0_6px_rgba(0,255,255,0.5)]'
-                            : 'bg-primary/10 border border-primary/20'
-                        }`}
-                        initial={{ opacity: 0, scaleY: 0 }}
-                        animate={{ opacity: 1, scaleY: 1 }}
-                        transition={{ delay: 0.6 + i * 0.04, duration: 0.3 }}
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                {/* CTA */}
-                <Button
-                  size="lg"
-                  className="h-12 px-8 font-mono uppercase tracking-widest text-sm bg-primary text-primary-foreground hover:bg-primary hover:brightness-110 hover:shadow-[0_0_25px_rgba(0,255,255,0.4)] transition-all duration-300 rounded-sm group/btn"
-                >
-                  Continue Mission
-                  <ChevronRight className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
-                </Button>
-              </div>
-            </Card>
+            <MissionCard mission={missions[0]} />
           </motion.div>
 
           {/* System status footer */}
