@@ -2,7 +2,7 @@ import { Link } from 'wouter';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Terminal, Cpu, Zap, Target, BookOpen, Layers, Users, Wrench, Menu } from 'lucide-react';
+import { Terminal, Cpu, Zap, Target, BookOpen, Layers, Users, Wrench, Menu, Star } from 'lucide-react';
 import { useState } from 'react';
 
 const staggerContainer = {
@@ -111,7 +111,7 @@ function Hero() {
           </motion.h2>
           
           <motion.p variants={fadeUp} className="text-lg md:text-xl text-muted-foreground/80 mb-12 max-w-2xl leading-relaxed">
-            Interactive robotics training for FRC students.
+            Interactive robotics training for FIRST Tech Challenge students and teams.
           </motion.p>
           
           <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-6 w-full sm:w-auto">
@@ -191,10 +191,11 @@ function Features() {
 
 function Paths() {
   const paths = [
-    { title: "Mechanical", icon: Target, id: "MECH-01" },
-    { title: "Programming", icon: Terminal, id: "PRG-02" },
-    { title: "Electrical", icon: Zap, id: "ELEC-03" },
-    { title: "Strategy", icon: Cpu, id: "STR-04" }
+    { title: "Rookie Training", icon: Star, id: "RKT-01" },
+    { title: "Mechanical Engineering", icon: Target, id: "MECH-02" },
+    { title: "Programming", icon: Terminal, id: "PRG-03" },
+    { title: "Electrical", icon: Zap, id: "ELEC-04" },
+    { title: "Strategy & Notebook", icon: Cpu, id: "STR-05" }
   ];
 
   return (
@@ -213,10 +214,10 @@ function Paths() {
             <span className="font-mono text-sm text-primary uppercase tracking-[0.3em]">Career Tracks</span>
             <span className="h-px w-12 bg-primary/50"></span>
           </div>
-          <h2 className="font-mono text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tighter">Become an FRC Engineer</h2>
+          <h2 className="font-mono text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tighter">Become an FTC Engineer</h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
           {paths.map((path, i) => (
             <motion.div
               key={path.title}
