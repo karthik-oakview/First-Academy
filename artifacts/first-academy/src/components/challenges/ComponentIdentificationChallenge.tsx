@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { Link } from 'wouter';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { Card } from '@/components/ui/card';
-import { CheckCircle2, Circle, Cpu, Zap, Settings, Eye, ChevronRight } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { CheckCircle2, Circle, Cpu, Zap, Settings, Eye, ChevronRight, Award, ChevronLeft } from 'lucide-react';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -328,20 +330,137 @@ export function ComponentIdentificationChallenge() {
         )}
       </AnimatePresence>
 
-      {/* Completion state */}
+      {/* Full-screen Mission Complete overlay */}
       <AnimatePresence>
         {allDone && (
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ type: 'spring' as const, stiffness: 120 }}
-            className="flex items-center justify-center gap-3 rounded-sm border border-primary/30 bg-primary/5 px-6 py-4"
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 backdrop-blur-md"
           >
-            <CheckCircle2 className="h-5 w-5 text-primary shrink-0" />
-            <p className="font-mono text-sm text-primary uppercase tracking-widest">
-              All components identified — objective complete
-            </p>
+            {/* Subtle grid */}
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff04_1px,transparent_1px),linear-gradient(to_bottom,#ffffff04_1px,transparent_1px)] bg-[size:3rem_3rem] pointer-events-none" />
+
+            {/* Glow orb */}
+            <div className="absolute h-[400px] w-[400px] rounded-full bg-primary/10 blur-[120px] pointer-events-none" />
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, y: 24 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              transition={{ type: 'spring' as const, stiffness: 120, damping: 20, delay: 0.1 }}
+              className="relative w-full max-w-md mx-4"
+            >
+              <Card className="relative overflow-hidden rounded-sm border-primary/30 bg-card/80">
+                {/* Corner accents */}
+                <div className="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-primary/60" />
+                <div className="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-primary/60" />
+                <div className="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-primary/60" />
+                <div className="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-primary/60" />
+
+                {/* Top accent line */}
+                <div className="absolute top-0 left-0 right-0 h-0.5 bg-primary shadow-[0_0_12px_rgba(0,255,255,0.6)]" />
+
+                <div className="px-8 py-10 flex flex-col items-center text-center gap-6">
+                  {/* Emoji + title */}
+                  <motion.div
+                    initial={{ scale: 0.5, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ type: 'spring' as const, stiffness: 200, damping: 15, delay: 0.25 }}
+                    className="flex flex-col items-center gap-3"
+                  >
+                    <span className="text-5xl select-none" role="img" aria-label="Party popper">
+                      🎉
+                    </span>
+                    <div>
+                      <p className="font-mono text-[10px] text-primary uppercase tracking-[0.35em] mb-1">
+                        &gt;_ Objective Complete
+                      </p>
+                      <h2 className="font-mono text-3xl font-bold uppercase tracking-wider text-foreground">
+                        Mission Complete
+                      </h2>
+                    </div>
+                  </motion.div>
+
+                  {/* Divider */}
+                  <div className="flex items-center gap-3 w-full">
+                    <span className="h-px flex-1 bg-border/40" />
+                    <span className="font-mono text-[10px] text-muted-foreground/40 uppercase tracking-widest">Rewards</span>
+                    <span className="h-px flex-1 bg-border/40" />
+                  </div>
+
+                  {/* Reward rows */}
+                  <motion.div
+                    className="flex flex-col gap-3 w-full"
+                    initial="hidden"
+                    animate="show"
+                    variants={{ show: { transition: { staggerChildren: 0.1, delayChildren: 0.4 } } }}
+                  >
+                    {/* XP */}
+                    <motion.div
+                      variants={{
+                        hidden: { opacity: 0, x: -12 },
+                        show: { opacity: 1, x: 0, transition: { type: 'spring' as const, stiffness: 120 } },
+                      }}
+                      className="flex items-center gap-3 rounded-sm border border-primary/20 bg-primary/5 px-4 py-3"
+                    >
+                      <div className="h-8 w-8 rounded-sm border border-primary/30 bg-primary/10 flex items-center justify-center shrink-0">
+                        <Zap className="h-4 w-4 text-primary" />
+                      </div>
+                      <div className="text-left">
+                        <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">
+                          XP Earned
+                        </p>
+                        <p className="font-mono text-lg font-bold text-primary leading-tight">
+                          +100 XP
+                        </p>
+                      </div>
+                    </motion.div>
+
+                    {/* Badge */}
+                    <motion.div
+                      variants={{
+                        hidden: { opacity: 0, x: -12 },
+                        show: { opacity: 1, x: 0, transition: { type: 'spring' as const, stiffness: 120 } },
+                      }}
+                      className="flex items-center gap-3 rounded-sm border border-amber-400/20 bg-amber-400/5 px-4 py-3"
+                    >
+                      <div className="h-8 w-8 rounded-sm border border-amber-400/30 bg-amber-400/10 flex items-center justify-center shrink-0">
+                        <Award className="h-4 w-4 text-amber-400" />
+                      </div>
+                      <div className="text-left">
+                        <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">
+                          Badge Unlocked
+                        </p>
+                        <p className="font-mono text-sm font-bold text-amber-400 leading-tight">
+                          Robot Explorer
+                        </p>
+                      </div>
+                    </motion.div>
+                  </motion.div>
+
+                  {/* CTA */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.7, type: 'spring' as const, stiffness: 120 }}
+                    className="w-full flex flex-col gap-3 pt-1"
+                  >
+                    <Link href="/mission-control">
+                      <Button
+                        size="lg"
+                        className="w-full h-12 font-mono uppercase tracking-widest text-sm rounded-sm bg-primary text-primary-foreground hover:brightness-110 hover:shadow-[0_0_24px_rgba(0,255,255,0.4)] transition-all duration-300 group"
+                      >
+                        <ChevronLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
+                        Return to Mission Control
+                      </Button>
+                    </Link>
+                  </motion.div>
+                </div>
+              </Card>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
