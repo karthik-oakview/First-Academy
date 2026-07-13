@@ -4,6 +4,7 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import Home from '@/pages/Home';
 import MissionControl from '@/pages/MissionControl';
+import MissionPlayer from '@/pages/MissionPlayer';
 import { Route, Switch, Router as WouterRouter } from 'wouter';
 
 const queryClient = new QueryClient();
@@ -13,6 +14,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/mission-control" component={MissionControl} />
+      <Route path="/mission-player" component={MissionPlayer} />
       <Route component={NotFound} />
     </Switch>
   );
