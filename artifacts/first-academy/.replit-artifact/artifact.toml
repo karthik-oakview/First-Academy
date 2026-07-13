@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "First Academy"
+version = "1.0.0"
+id = "artifacts/first-academy"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19360
+
+[services.development]
+run = "pnpm --filter @workspace/first-academy run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/first-academy", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/first-academy/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19360"
+BASE_PATH = "/"
