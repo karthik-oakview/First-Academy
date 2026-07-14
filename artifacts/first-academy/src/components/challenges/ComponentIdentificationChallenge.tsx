@@ -1206,15 +1206,15 @@ export function ComponentIdentificationChallenge() {
   }
 
   return (
-    <div className="flex flex-col gap-5 w-full">
+    <div className="flex flex-col gap-3 w-full">
 
       {/* ── Header ── */}
-      <div className="flex items-center justify-between flex-wrap gap-3">
+      <div className="flex items-center justify-between flex-wrap gap-2">
         <div>
           <p className="font-mono text-[9px] text-muted-foreground/50 uppercase tracking-[0.3em] mb-0.5">
             Training Simulator // MSN-001
           </p>
-          <h2 className="font-mono text-xl font-bold uppercase tracking-wider">
+          <h2 className="font-mono text-lg font-bold uppercase tracking-wider">
             Component Identification
           </h2>
         </div>
@@ -1234,49 +1234,8 @@ export function ComponentIdentificationChallenge() {
         </div>
       </div>
 
-      {/* ── Hint / Confirmed bar ── */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={`${activeComp.id}-${phase}`}
-          initial={{ opacity: 0, y: -6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 6 }}
-          transition={{ duration: 0.2 }}
-          className={`flex items-start gap-3 rounded-sm border px-4 py-3 ${
-            phase === 'seeking'
-              ? 'border-border/30 bg-card/20'
-              : 'border-primary/20 bg-primary/5'
-          }`}
-        >
-          {phase === 'seeking' ? (
-            <>
-              <HelpCircle className="h-3.5 w-3.5 text-muted-foreground/60 shrink-0 mt-0.5" />
-              <div>
-                <p className="font-mono text-[9px] text-muted-foreground/50 uppercase tracking-[0.25em] mb-1.5">
-                  Identify — {String(currentIndex + 1).padStart(2, '0')} of {COMPONENTS.length}
-                </p>
-                <p className="text-sm text-muted-foreground/80 leading-relaxed">
-                  {activeComp.hint}
-                </p>
-                <p className="font-mono text-[9px] text-muted-foreground/35 uppercase tracking-widest mt-2">
-                  Hover to inspect · Click to identify
-                </p>
-              </div>
-            </>
-          ) : (
-            <>
-              <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
-              <p className="font-mono text-xs text-muted-foreground/70 leading-relaxed">
-                <span className="text-primary font-semibold">✓ {activeComp.label} identified</span>
-                {' '}— read the component briefing below before advancing.
-              </p>
-            </>
-          )}
-        </motion.div>
-      </AnimatePresence>
-
-      {/* ── Two-column layout ── */}
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-5">
+      {/* ── Two-column layout: robot left, controls right ── */}
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-4 items-start">
 
         {/* Left: robot illustration */}
         <div className="relative w-full aspect-[4/3] rounded-sm border border-border/40 bg-[rgba(12,14,22,0.95)] overflow-hidden">
@@ -1316,57 +1275,98 @@ export function ComponentIdentificationChallenge() {
           />
         </div>
 
-        {/* Right: objectives */}
-        <ObjectivesPanel currentIndex={currentIndex} completedIds={completedIds} />
-      </div>
-
-      {/* ── Explanation panel ── */}
-      <AnimatePresence mode="wait">
-        {phase === 'explaining' && (
-          <motion.div
-            key={`${activeComp.id}-exp`}
-            variants={slideUp}
-            initial="hidden"
-            animate="show"
-            exit="exit"
-          >
-            <Card className="relative rounded-sm border-border/40 bg-card/50 overflow-hidden">
-              <div
-                className="absolute left-0 top-0 bottom-0 w-0.5"
-                style={{ background: activeComp.glow, boxShadow: `0 0 8px ${activeComp.glow.replace(/[\d.]+\)$/, '0.4)')}` }}
-              />
-              <div className="px-5 py-5 flex flex-col gap-4">
-                <div className="flex items-center gap-3">
-                  <div className={`shrink-0 inline-flex items-center justify-center rounded-sm border w-9 h-9 ${activeComp.badgeColor}`}>
-                    <activeComp.icon className="h-4 w-4" />
-                  </div>
+        {/* Right: hint + objectives OR explanation (always in the side panel) */}
+        <div className="flex flex-col gap-3">
+          <AnimatePresence mode="wait">
+            {phase === 'seeking' ? (
+              <motion.div
+                key="seeking-panel"
+                initial={{ opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 4 }}
+                transition={{ duration: 0.18 }}
+                className="flex flex-col gap-3"
+              >
+                {/* Hint bar */}
+                <div className="flex items-start gap-2.5 rounded-sm border border-border/30 bg-card/20 px-3 py-3">
+                  <HelpCircle className="h-3.5 w-3.5 text-muted-foreground/60 shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-mono text-[9px] uppercase tracking-[0.28em]" style={{ color: activeComp.glow }}>
-                      Component Briefing
+                    <p className="font-mono text-[9px] text-muted-foreground/50 uppercase tracking-[0.25em] mb-1">
+                      Find — {String(currentIndex + 1).padStart(2, '0')} of {COMPONENTS.length}
                     </p>
-                    <p className="font-mono text-sm font-bold uppercase tracking-wider text-foreground">
-                      {activeComp.label}
+                    <p className="text-xs text-muted-foreground/80 leading-relaxed">
+                      {activeComp.hint}
+                    </p>
+                    <p className="font-mono text-[9px] text-muted-foreground/35 uppercase tracking-widest mt-1.5">
+                      Hover to inspect · Click to identify
                     </p>
                   </div>
                 </div>
-                <p className="text-sm text-muted-foreground leading-relaxed border-t border-border/25 pt-4">
-                  {activeComp.explanation}
-                </p>
-                <div className="flex justify-end pt-1">
-                  <Button
-                    size="sm"
-                    className="h-9 px-6 font-mono uppercase tracking-widest text-xs rounded-sm bg-primary text-primary-foreground hover:brightness-110 hover:shadow-[0_0_18px_rgba(0,255,255,0.35)] transition-all duration-300 group"
-                    onClick={handleNext}
-                  >
-                    {isLast ? 'Begin Mission Check' : 'Next Component'}
-                    <ArrowRight className="ml-2 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                  </Button>
+
+                {/* Objectives */}
+                <ObjectivesPanel currentIndex={currentIndex} completedIds={completedIds} />
+              </motion.div>
+            ) : (
+              <motion.div
+                key={`${activeComp.id}-exp`}
+                variants={slideUp}
+                initial="hidden"
+                animate="show"
+                exit="exit"
+              >
+                {/* Confirmed bar */}
+                <div className="flex items-center gap-2 rounded-sm border border-primary/20 bg-primary/5 px-3 py-2 mb-3">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0" />
+                  <p className="font-mono text-xs text-primary font-semibold">
+                    ✓ {activeComp.label} identified
+                  </p>
                 </div>
-              </div>
-            </Card>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+                {/* Explanation card */}
+                <Card className="relative rounded-sm border-border/40 bg-card/50 overflow-hidden">
+                  <div
+                    className="absolute left-0 top-0 bottom-0 w-0.5"
+                    style={{ background: activeComp.glow, boxShadow: `0 0 8px ${activeComp.glow.replace(/[\d.]+\)$/, '0.4)')}` }}
+                  />
+                  <div className="px-4 py-4 flex flex-col gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className={`shrink-0 inline-flex items-center justify-center rounded-sm border w-8 h-8 ${activeComp.badgeColor}`}>
+                        <activeComp.icon className="h-3.5 w-3.5" />
+                      </div>
+                      <div>
+                        <p className="font-mono text-[9px] uppercase tracking-[0.28em]" style={{ color: activeComp.glow }}>
+                          Component Briefing
+                        </p>
+                        <p className="font-mono text-xs font-bold uppercase tracking-wider text-foreground">
+                          {activeComp.label}
+                        </p>
+                      </div>
+                    </div>
+                    <p className="text-xs text-muted-foreground leading-relaxed border-t border-border/25 pt-3">
+                      {activeComp.explanation}
+                    </p>
+                    <div className="flex justify-end pt-1">
+                      <Button
+                        size="sm"
+                        className="h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm bg-primary text-primary-foreground hover:brightness-110 hover:shadow-[0_0_18px_rgba(0,255,255,0.35)] transition-all duration-300 group"
+                        onClick={handleNext}
+                      >
+                        {isLast ? 'Begin Mission Check' : 'Next Component'}
+                        <ArrowRight className="ml-1.5 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                      </Button>
+                    </div>
+                  </div>
+                </Card>
+
+                {/* Compact objectives strip */}
+                <div className="mt-3">
+                  <ObjectivesPanel currentIndex={currentIndex} completedIds={completedIds} />
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
 
     </div>
   );

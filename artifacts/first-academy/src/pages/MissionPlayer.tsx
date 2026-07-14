@@ -52,7 +52,40 @@ export default function MissionPlayer() {
   const progressPercent = Math.round((completedCount / objectives.length) * 100);
 
   if (challengeStarted) {
-    return <ComponentIdentificationChallenge />;
+    return (
+      <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 selection:text-primary">
+        {/* Navbar */}
+        <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
+          <div className="container mx-auto flex h-14 items-center justify-between px-6">
+            <Link href="/" className="flex items-center gap-3 group">
+              <div className="h-7 w-7 rounded bg-primary flex items-center justify-center shadow-[0_0_10px_rgba(0,255,255,0.3)]">
+                <Wrench className="h-3.5 w-3.5 text-primary-foreground" />
+              </div>
+              <span className="font-mono font-bold text-base tracking-widest uppercase group-hover:text-primary transition-colors">
+                First Academy
+              </span>
+            </Link>
+            <div className="flex items-center gap-4">
+              <Link
+                href="/mission-control"
+                className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground/60 uppercase tracking-widest hover:text-primary transition-colors group"
+              >
+                <ChevronLeft className="h-3 w-3 transition-transform group-hover:-translate-x-0.5" />
+                Mission Control
+              </Link>
+              <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground uppercase tracking-wider">
+                <Radio className="h-3 w-3 text-primary animate-pulse" />
+                <span className="text-primary">MSN-001</span>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <main className="container mx-auto px-6 py-5 max-w-5xl">
+          <ComponentIdentificationChallenge />
+        </main>
+      </div>
+    );
   }
 
   return (
