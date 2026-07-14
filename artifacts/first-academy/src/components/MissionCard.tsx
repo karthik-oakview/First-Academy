@@ -139,7 +139,7 @@ export function MissionCard({ mission, status: statusProp }: MissionCardProps) {
                   size="sm"
                   variant="outline"
                   className="h-8 px-4 font-mono uppercase tracking-widest text-xs rounded-sm border-emerald-400/30 text-emerald-400/80 hover:border-emerald-400/60 hover:bg-emerald-400/10 hover:text-emerald-300 transition-all duration-200 group/btn"
-                  onClick={() => navigate('/mission-player')}
+                  onClick={() => navigate(`/mission-player?id=${mission.id}`)}
                 >
                   <RotateCcw className="mr-1.5 h-3 w-3 transition-transform group-hover/btn:rotate-[-45deg] duration-300" />
                   Replay
@@ -149,7 +149,7 @@ export function MissionCard({ mission, status: statusProp }: MissionCardProps) {
               <Button
                 size="sm"
                 className="h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm bg-primary text-primary-foreground hover:brightness-110 hover:shadow-[0_0_18px_rgba(0,255,255,0.35)] transition-all duration-300 group/btn"
-                onClick={() => navigate('/mission-player')}
+                onClick={() => navigate(`/mission-player?id=${mission.id}`)}
               >
                 {currentStatus === 'in-progress' ? 'Continue Mission' : 'Start Mission'}
                 <ChevronRight className="ml-1.5 h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5" />

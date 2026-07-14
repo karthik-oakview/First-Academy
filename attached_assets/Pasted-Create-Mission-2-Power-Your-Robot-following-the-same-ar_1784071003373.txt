@@ -1,0 +1,134 @@
+Create Mission 2: Power Your Robot following the same architecture, UI style, and learning flow as Mission 1.
+
+Do not modify Mission 1. Create Mission 2 as a new reusable module that integrates with the existing Mission Control, Student Progress System, XP system, badges, and localStorage.
+
+Mission Title
+
+Mission 2 – Power Your Robot
+
+Learning Objectives
+
+By the end of this mission, students should be able to:
+
+Identify the robot battery
+Understand battery safety
+Locate the robot power button
+Understand Control Hub LED status colors
+Know the correct robot startup sequence
+Know the proper shutdown sequence
+Interactive Lesson
+
+Create an interactive training experience rather than a static lesson.
+
+Include:
+
+Step 1
+Introduce the battery.
+Explain:
+
+What it does
+Why battery safety matters
+Why batteries should be charged before matches
+
+Step 2
+Show the robot power button.
+Student clicks the power button.
+Robot powers on with a smooth animation.
+
+Step 3
+Explain Control Hub LED colors.
+Show animated LEDs.
+
+Examples:
+
+Green = Ready
+Blue = Connected
+Red = Error
+
+Step 4
+Startup Sequence Challenge.
+
+Student drags the following steps into the correct order:
+
+Turn on robot
+Turn on Driver Station
+Select OpMode
+Press INIT
+Press PLAY
+
+Provide feedback after submission and explain the correct order.
+
+Mission Check
+
+After the interactive lesson, present a 5-question multiple-choice quiz.
+
+One question at a time.
+
+Show:
+
+Question number
+Four answer choices
+Immediate educational feedback
+Score tracking
+Review Answers
+
+If the student scores 3/5 or lower:
+
+Display:
+
+"Good effort! Review the explanations below before moving on."
+
+Show:
+
+Student's answer
+Correct answer
+Explanation
+
+Include:
+
+Retake Quiz
+Return to Mission Control
+Mission Complete
+
+On completion:
+
+Award:
+
++100 XP
+Badge: 🔋 Power Expert
+
+Save:
+
+Mission completed
+XP
+Badge
+Mission 3 unlocked
+
+using the existing Student Progress system and localStorage.
+
+Mission Control
+
+After Mission 2 completion:
+
+Display:
+
+Mission 2 as Completed
+Mission 3 as Available
+Updated XP
+Updated Badge collection
+UI
+
+Maintain the existing cyber-tech design language:
+
+Animations
+Typography
+Cards
+Mission transitions
+Buttons
+Progress indicators
+
+Reuse existing components whenever possible.
+
+Avoid duplicate code.
+
+Build Mission 2 using the same reusable architecture established for Mission 1.
