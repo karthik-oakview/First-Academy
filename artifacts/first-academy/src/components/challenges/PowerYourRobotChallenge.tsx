@@ -261,6 +261,8 @@ function PowerButtonVisual({ powered, onPower }: { powered: boolean; onPower: ()
         <motion.button
           onClick={onPower}
           disabled={powered}
+          aria-label={powered ? 'Robot powered on' : 'Click to power on robot'}
+          aria-pressed={powered}
           whileHover={!powered ? { scale: 1.05 } : {}}
           whileTap={!powered ? { scale: 0.95 } : {}}
           animate={powered
@@ -416,6 +418,20 @@ function SequenceBoard({ onComplete }: { onComplete: () => void }) {
     setDragOver(null);
   }
 
+  /** Keyboard alternative to drag-and-drop: ↑/↓ arrows move the focused item */
+  function handleItemKeyDown(e: React.KeyboardEvent, fromIndex: number) {
+    if (submitted) return;
+    const toIndex =
+      e.key === 'ArrowUp'   ? fromIndex - 1 :
+      e.key === 'ArrowDown' ? fromIndex + 1 : null;
+    if (toIndex === null || toIndex < 0 || toIndex >= items.length) return;
+    e.preventDefault();
+    const next = [...items];
+    const [moved] = next.splice(fromIndex, 1);
+    next.splice(toIndex, 0, moved);
+    setItems(next);
+  }
+
   function handleSubmit() {
     const correct = items.every((item, i) => item.id === CORRECT_ORDER[i]);
     setSubmitted(true);
@@ -430,35 +446,46 @@ function SequenceBoard({ onComplete }: { onComplete: () => void }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2 flex-wrap">
         <p className="font-mono text-[9px] text-muted-foreground/50 uppercase tracking-[0.3em]">
-          Drag to arrange in correct order
+          Drag to reorder · or use ↑↓ keys when focused
         </p>
         {submitted && !isCorrect && (
-          <button onClick={handleRetry}
-            className="font-mono text-[10px] text-primary/70 uppercase tracking-widest hover:text-primary transition-colors flex items-center gap-1">
-            <RotateCcw className="h-3 w-3" /> Try Again
-          </button>
+          <Button
+            variant="ghost" size="sm"
+            onClick={handleRetry}
+            className="font-mono text-[10px] text-primary/70 uppercase tracking-widest hover:text-primary hover:bg-transparent transition-colors h-auto py-0 px-0 gap-1"
+          >
+            <RotateCcw className="h-3 w-3" aria-hidden="true" /> Try Again
+          </Button>
         )}
       </div>
 
-      <div className="flex flex-col gap-2">
+      <div
+        className="flex flex-col gap-2"
+        role="list"
+        aria-label="Startup sequence steps — drag or use arrow keys to reorder"
+      >
         {items.map((item, i) => {
-          const correctAtPos = submitted && item.id === CORRECT_ORDER[i];
-          const wrongAtPos   = submitted && item.id !== CORRECT_ORDER[i];
+          const correctAtPos   = submitted && item.id === CORRECT_ORDER[i];
+          const wrongAtPos     = submitted && item.id !== CORRECT_ORDER[i];
           const isDraggingThis = dragging === i;
           const isDragTarget   = dragOver === i && dragging !== i;
 
           return (
             <motion.div
               key={item.id}
+              role="listitem"
               layout
               transition={{ type: 'spring', stiffness: 300, damping: 30 }}
               draggable={!submitted}
+              tabIndex={submitted ? -1 : 0}
+              aria-label={`Step ${i + 1}: ${item.label}. ${item.detail}${correctAtPos ? ' — correct position' : wrongAtPos ? ' — wrong position' : '. Press Up or Down arrow to move.'}`}
               onDragStart={() => handleDragStart(i)}
               onDragEnter={() => handleDragEnter(i)}
               onDragEnd={handleDragEnd}
               onDragOver={(e) => e.preventDefault()}
+              onKeyDown={(e) => handleItemKeyDown(e, i)}
               className={`rounded-sm border px-4 py-3 flex items-center gap-3 transition-all duration-200 ${
                 isDraggingThis  ? 'opacity-40 scale-[0.98]'
                 : isDragTarget  ? 'border-primary/60 bg-primary/10 shadow-[0_0_12px_rgba(0,255,255,0.15)]'
@@ -469,15 +496,18 @@ function SequenceBoard({ onComplete }: { onComplete: () => void }) {
             >
               {/* Drag handle */}
               {!submitted && (
-                <GripVertical className="h-4 w-4 text-muted-foreground/30 shrink-0" />
+                <GripVertical className="h-4 w-4 text-muted-foreground/30 shrink-0" aria-hidden="true" />
               )}
 
               {/* Step number badge */}
-              <span className={`shrink-0 w-6 h-6 rounded-sm border flex items-center justify-center font-mono text-[10px] font-bold ${
-                correctAtPos ? 'border-emerald-400/50 bg-emerald-400/15 text-emerald-400'
-                : wrongAtPos ? 'border-red-400/50 bg-red-400/15 text-red-400'
-                : 'border-border/40 bg-card/30 text-muted-foreground/40'
-              }`}>
+              <span
+                aria-hidden="true"
+                className={`shrink-0 w-6 h-6 rounded-sm border flex items-center justify-center font-mono text-[10px] font-bold ${
+                  correctAtPos ? 'border-emerald-400/50 bg-emerald-400/15 text-emerald-400'
+                  : wrongAtPos ? 'border-red-400/50 bg-red-400/15 text-red-400'
+                  : 'border-border/40 bg-card/30 text-muted-foreground/40'
+                }`}
+              >
                 {i + 1}
               </span>
 
@@ -494,8 +524,8 @@ function SequenceBoard({ onComplete }: { onComplete: () => void }) {
               </div>
 
               {/* Status icon */}
-              {correctAtPos && <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />}
-              {wrongAtPos    && <X           className="h-4 w-4 text-red-400 shrink-0" />}
+              {correctAtPos && <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" aria-hidden="true" />}
+              {wrongAtPos    && <X           className="h-4 w-4 text-red-400   shrink-0" aria-hidden="true" />}
             </motion.div>
           );
         })}

@@ -234,11 +234,22 @@ function RobotSVG({
   }
 
   function gProps(g: string) {
+    const comp = compFor(g);
     return {
       onMouseEnter: () => onGroupEnter(g),
       onMouseLeave: onGroupLeave,
       onClick: () => onGroupClick(g),
-      style: { cursor: 'pointer' },
+      onKeyDown: (e: React.KeyboardEvent<SVGGElement>) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onGroupClick(g);
+        }
+      },
+      tabIndex: 0,
+      role: 'button' as const,
+      'aria-label': comp ? `Identify: ${comp.label}` : 'Click to identify this component',
+      // Remove native outline — focus ring provided by global :focus-visible CSS
+      style: { cursor: 'pointer', outline: 'none' },
     };
   }
 

@@ -268,6 +268,18 @@
   body {
     @apply font-sans antialiased bg-background text-foreground;
   }
+
+  /* Consistent visible focus ring for keyboard navigation */
+  :focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Remove focus ring for mouse/pointer users; keep it for keyboard */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
 }
 
 @layer utilities {

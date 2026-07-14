@@ -56,36 +56,82 @@ const DEFAULT_STATE: ProgressState = {
   badges: [],
 };
 
-function load(): ProgressState {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as Partial<ProgressState>;
-      return { ...DEFAULT_STATE, ...parsed };
-    }
-  } catch {
-    // storage unavailable or corrupt
-  }
-  return { ...DEFAULT_STATE };
+/**
+ * Validates that a parsed value matches the expected ProgressState shape.
+ * Returns true only when all required fields have the correct types.
+ */
+function isValidProgressState(v: unknown): v is ProgressState {
+  if (!v || typeof v !== 'object') return false;
+  const p = v as Record<string, unknown>;
+  return (
+    typeof p.xp === 'number' &&
+    Array.isArray(p.completedMissions) &&
+    Array.isArray(p.unlockedMissions) &&
+    Array.isArray(p.badges)
+  );
 }
 
-function persist(state: ProgressState) {
+interface LoadResult {
+  state: ProgressState;
+  /** True when data was found but failed schema validation (i.e. corrupted) */
+  corrupted: boolean;
+}
+
+function load(): LoadResult {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { state: { ...DEFAULT_STATE }, corrupted: false };
+
+    const parsed: unknown = JSON.parse(raw);
+
+    if (isValidProgressState(parsed)) {
+      // Merge with defaults so any new fields added later are populated
+      return {
+        state: {
+          ...DEFAULT_STATE,
+          xp: parsed.xp,
+          completedMissions: parsed.completedMissions.filter((v) => typeof v === 'string'),
+          unlockedMissions:  parsed.unlockedMissions.filter((v)  => typeof v === 'string'),
+          badges:            parsed.badges.filter(
+            (b) => b && typeof (b as Badge).id === 'string'
+          ) as Badge[],
+        },
+        corrupted: false,
+      };
+    }
+
+    // Data exists but doesn't match the schema — treat as corrupted
+    return { state: { ...DEFAULT_STATE }, corrupted: true };
+  } catch {
+    // JSON.parse threw → data is corrupted
+    const hadData = (() => {
+      try { return localStorage.getItem(STORAGE_KEY) !== null; } catch { return false; }
+    })();
+    return { state: { ...DEFAULT_STATE }, corrupted: hadData };
+  }
+}
+
+function persist(state: ProgressState): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // silently ignore write failures
+    // Storage quota exceeded or storage unavailable — silently ignore
   }
 }
 
 // ─── Context shape ────────────────────────────────────────────────────────────
 
 export interface ProgressContextValue extends ProgressState {
-  completeMission: (id: string, xpReward: number) => void;
+  completeMission:  (id: string, xpReward: number) => void;
   isMissionComplete: (id: string) => boolean;
   isMissionUnlocked: (id: string) => boolean;
   getMissionStatus: (id: string) => 'locked' | 'available' | 'in-progress' | 'completed';
   currentObjective: string;
-  resetProgress: () => void;
+  resetProgress:    () => void;
+  /** True when localStorage data was found but failed schema validation */
+  storageError:     boolean;
+  /** Dismiss the storage-error banner */
+  dismissStorageError: () => void;
 }
 
 const ProgressContext = createContext<ProgressContextValue | null>(null);
@@ -93,7 +139,10 @@ const ProgressContext = createContext<ProgressContextValue | null>(null);
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<ProgressState>(load);
+  const { state: initialState, corrupted } = load();
+
+  const [state, setState]             = useState<ProgressState>(initialState);
+  const [storageError, setStorageError] = useState(corrupted);
 
   // Persist every time state changes
   useEffect(() => {
@@ -112,9 +161,9 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
           : prev.unlockedMissions;
 
       // Award any badges tied to this mission
-      const awardIds = MISSION_BADGES[id] ?? [];
+      const awardIds    = MISSION_BADGES[id] ?? [];
       const existingIds = new Set(prev.badges.map((b) => b.id));
-      const newBadges = [
+      const newBadges   = [
         ...prev.badges,
         ...awardIds
           .filter((bid) => !existingIds.has(bid))
@@ -125,8 +174,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       return {
         xp: prev.xp + xpReward,
         completedMissions: [...prev.completedMissions, id],
-        unlockedMissions: newUnlocked,
-        badges: newBadges,
+        unlockedMissions:  newUnlocked,
+        badges:            newBadges,
       };
     });
   }
@@ -141,15 +190,14 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
   /**
    * Derives a mission's display status from live progress:
-   * completed → 'completed'
-   * first unlocked+incomplete → 'in-progress'
-   * other unlocked+incomplete → 'available'
-   * not unlocked → 'locked'
+   *   completed → 'completed'
+   *   first unlocked+incomplete → 'in-progress'
+   *   other unlocked+incomplete → 'available'
+   *   not unlocked → 'locked'
    */
   function getMissionStatus(id: string): 'locked' | 'available' | 'in-progress' | 'completed' {
     if (state.completedMissions.includes(id)) return 'completed';
     if (!state.unlockedMissions.includes(id)) return 'locked';
-    // The earliest unlocked-but-incomplete mission is 'in-progress'
     const activeId = missions.find(
       (m) => state.unlockedMissions.includes(m.id) && !state.completedMissions.includes(m.id),
     )?.id;
@@ -161,13 +209,17 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     const next = missions.find(
       (m) => state.unlockedMissions.includes(m.id) && !state.completedMissions.includes(m.id),
     );
-    return next ? `Complete ${next.title}` : 'All missions complete!';
+    return next ? `Complete ${next.title}` : 'All missions complete! 🏆';
   })();
 
   function resetProgress() {
     const fresh = { ...DEFAULT_STATE };
     setState(fresh);
     persist(fresh);
+  }
+
+  function dismissStorageError() {
+    setStorageError(false);
   }
 
   return (
@@ -180,6 +232,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         getMissionStatus,
         currentObjective,
         resetProgress,
+        storageError,
+        dismissStorageError,
       }}
     >
       {children}

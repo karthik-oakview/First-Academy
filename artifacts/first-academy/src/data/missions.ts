@@ -1,5 +1,10 @@
 export type MissionStatus = 'locked' | 'available' | 'in-progress' | 'completed';
 
+export interface MissionObjective {
+  id: number;
+  label: string;
+}
+
 export interface Mission {
   id: string;
   title: string;
@@ -8,6 +13,8 @@ export interface Mission {
   difficulty: 'Beginner' | 'Intermediate' | 'Advanced';
   estimatedTime: string;
   status: MissionStatus;
+  category: string;
+  objectives: MissionObjective[];
 }
 
 export const missions: Mission[] = [
@@ -20,6 +27,13 @@ export const missions: Mission[] = [
     difficulty: 'Beginner',
     estimatedTime: '30 min',
     status: 'in-progress',
+    category: 'Rookie Training',
+    objectives: [
+      { id: 1, label: 'Identify the Control Hub and Expansion Hub' },
+      { id: 2, label: 'Locate and name all four drive motors' },
+      { id: 3, label: 'Connect a servo and test its range of motion' },
+      { id: 4, label: 'Complete the robot component checklist' },
+    ],
   },
   {
     id: 'MSN-002',
@@ -30,6 +44,13 @@ export const missions: Mission[] = [
     difficulty: 'Beginner',
     estimatedTime: '30 min',
     status: 'available',
+    category: 'Rookie Training',
+    objectives: [
+      { id: 1, label: 'Understand the robot battery system' },
+      { id: 2, label: 'Power on the robot correctly' },
+      { id: 3, label: 'Read Control Hub LED status indicators' },
+      { id: 4, label: 'Complete the startup sequence challenge' },
+    ],
   },
   {
     id: 'MSN-003',
@@ -40,6 +61,13 @@ export const missions: Mission[] = [
     difficulty: 'Beginner',
     estimatedTime: '60 min',
     status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Set up the FTC SDK development environment' },
+      { id: 2, label: 'Write a basic TeleOp OpMode in Java' },
+      { id: 3, label: 'Map gamepad inputs to motor outputs' },
+      { id: 4, label: 'Deploy and test the OpMode on the robot' },
+    ],
   },
   {
     id: 'MSN-004',
@@ -50,15 +78,29 @@ export const missions: Mission[] = [
     difficulty: 'Intermediate',
     estimatedTime: '75 min',
     status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Wire and configure a REV Color Sensor' },
+      { id: 2, label: 'Read IMU heading and use it in code' },
+      { id: 3, label: 'Build a simple sensor-triggered behavior' },
+      { id: 4, label: 'Test autonomous routines using sensor feedback' },
+    ],
   },
   {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:
-      'Learn what judges look for in a winning Engineering Notebook. Document your team\'s design process, iterations, and reflections to score big at judging.',
+      "Learn what judges look for in a winning Engineering Notebook. Document your team's design process, iterations, and reflections to score big at judging.",
     xp: 150,
     difficulty: 'Beginner',
     estimatedTime: '40 min',
     status: 'locked',
+    category: 'Strategy',
+    objectives: [
+      { id: 1, label: 'Understand Engineering Notebook judging criteria' },
+      { id: 2, label: 'Document a design decision with sketches' },
+      { id: 3, label: 'Write a team reflection entry' },
+      { id: 4, label: 'Review and score a sample notebook entry' },
+    ],
   },
 ];
