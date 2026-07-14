@@ -1,4 +1,4 @@
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import { motion, type Variants } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -74,6 +74,7 @@ function Navbar() {
 }
 
 function Hero() {
+  const [, navigate] = useLocation();
   return (
     <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden border-b border-border/50 bg-background">
       {/* Decorative tech background */}
@@ -115,7 +116,7 @@ function Hero() {
           </motion.p>
           
           <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-6 w-full sm:w-auto">
-            <Button size="lg" className="h-14 px-8 text-sm md:text-base font-mono uppercase tracking-widest bg-primary text-primary-foreground hover:bg-primary hover:brightness-110 hover:shadow-[0_0_25px_rgba(0,255,255,0.4)] transition-all duration-300 rounded-sm">
+            <Button size="lg" className="h-14 px-8 text-sm md:text-base font-mono uppercase tracking-widest bg-primary text-primary-foreground hover:bg-primary hover:brightness-110 hover:shadow-[0_0_25px_rgba(0,255,255,0.4)] transition-all duration-300 rounded-sm" onClick={() => navigate('/mission-control')}>
               Start Learning
             </Button>
             <Button size="lg" variant="outline" className="h-14 px-8 text-sm md:text-base font-mono uppercase tracking-widest border-primary/50 text-primary hover:bg-primary/10 hover:border-primary transition-all duration-300 rounded-sm">
