@@ -1,7 +1,9 @@
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
+import { useState } from 'react';
 import { motion, type Variants } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { ComponentIdentificationChallenge } from '@/components/challenges/ComponentIdentificationChallenge';
 import {
   Wrench,
   Radio,
@@ -45,7 +47,13 @@ const objectives = [
 const completedCount = 0;
 
 export default function MissionPlayer() {
+  const [, navigate] = useLocation();
+  const [challengeStarted, setChallengeStarted] = useState(false);
   const progressPercent = Math.round((completedCount / objectives.length) * 100);
+
+  if (challengeStarted) {
+    return <ComponentIdentificationChallenge />;
+  }
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 selection:text-primary">
@@ -231,6 +239,7 @@ export default function MissionPlayer() {
             <Button
               size="lg"
               className="h-14 flex-1 sm:flex-none sm:px-10 font-mono uppercase tracking-widest text-sm rounded-sm bg-primary text-primary-foreground hover:brightness-110 hover:shadow-[0_0_28px_rgba(0,255,255,0.4)] transition-all duration-300 group"
+              onClick={() => setChallengeStarted(true)}
             >
               <PlayCircle className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" />
               Begin Challenge
@@ -239,6 +248,7 @@ export default function MissionPlayer() {
               size="lg"
               variant="outline"
               className="h-14 flex-1 sm:flex-none sm:px-8 font-mono uppercase tracking-widest text-sm rounded-sm border-border/50 text-muted-foreground hover:border-primary/50 hover:text-primary hover:bg-primary/5 transition-all duration-300 group"
+              onClick={() => navigate('/mission-control')}
             >
               <ChevronLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
               Back to Mission Control

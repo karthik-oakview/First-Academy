@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Terminal, Cpu, Zap, Target, BookOpen, Layers, Users, Wrench, Menu, Star } from 'lucide-react';
 import { useState } from 'react';
+import { ComingSoonDialog } from '@/components/ComingSoonDialog';
 
 const staggerContainer: Variants = {
   hidden: { opacity: 0 },
@@ -22,54 +23,58 @@ const fadeUp: Variants = {
 
 function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [comingSoon, setComingSoon] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto flex h-16 items-center justify-between px-6">
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="h-8 w-8 rounded bg-primary flex items-center justify-center shadow-[0_0_10px_rgba(0,255,255,0.3)]">
-            <Wrench className="h-4 w-4 text-primary-foreground" />
+    <>
+      <ComingSoonDialog open={comingSoon} onClose={() => setComingSoon(false)} />
+      <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
+        <div className="container mx-auto flex h-16 items-center justify-between px-6">
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="h-8 w-8 rounded bg-primary flex items-center justify-center shadow-[0_0_10px_rgba(0,255,255,0.3)]">
+              <Wrench className="h-4 w-4 text-primary-foreground" />
+            </div>
+            <span className="font-mono font-bold text-lg tracking-widest uppercase group-hover:text-primary transition-colors">First Academy</span>
+          </Link>
+          <div className="hidden md:flex items-center gap-8 font-mono text-sm uppercase tracking-wider">
+            <Link href="/#lessons" className="text-muted-foreground hover:text-primary transition-colors">Lessons</Link>
+            <Link href="/#simulations" className="text-muted-foreground hover:text-primary transition-colors">Simulations</Link>
+            <Link href="/#training" className="text-muted-foreground hover:text-primary transition-colors">Training</Link>
           </div>
-          <span className="font-mono font-bold text-lg tracking-widest uppercase group-hover:text-primary transition-colors">First Academy</span>
-        </Link>
-        <div className="hidden md:flex items-center gap-8 font-mono text-sm uppercase tracking-wider">
-          <Link href="/#lessons" className="text-muted-foreground hover:text-primary transition-colors">Lessons</Link>
-          <Link href="/#simulations" className="text-muted-foreground hover:text-primary transition-colors">Simulations</Link>
-          <Link href="/#training" className="text-muted-foreground hover:text-primary transition-colors">Training</Link>
-        </div>
-        <div className="hidden md:flex items-center gap-4">
-          <Button variant="outline" size="sm" className="font-mono uppercase text-xs h-9 border-primary/30 hover:bg-primary/10 hover:text-primary">
-            Sign In
-          </Button>
-          <Button size="sm" className="font-mono uppercase text-xs h-9 bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-[0_0_15px_rgba(0,255,255,0.4)] transition-all">
-            Join
-          </Button>
-        </div>
-        <button 
-          className="md:hidden text-muted-foreground hover:text-foreground"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        >
-          <Menu className="h-6 w-6" />
-        </button>
-      </div>
-      
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden border-t border-border/40 bg-background px-6 py-4 flex flex-col gap-4 font-mono text-sm uppercase tracking-wider">
-          <Link href="/#lessons" className="text-muted-foreground hover:text-primary transition-colors py-2" onClick={() => setMobileMenuOpen(false)}>Lessons</Link>
-          <Link href="/#simulations" className="text-muted-foreground hover:text-primary transition-colors py-2" onClick={() => setMobileMenuOpen(false)}>Simulations</Link>
-          <Link href="/#training" className="text-muted-foreground hover:text-primary transition-colors py-2" onClick={() => setMobileMenuOpen(false)}>Training</Link>
-          <div className="flex flex-col gap-2 pt-2 border-t border-border/40">
-            <Button variant="outline" className="w-full font-mono uppercase text-xs border-primary/30 hover:bg-primary/10 hover:text-primary">
+          <div className="hidden md:flex items-center gap-4">
+            <Button variant="outline" size="sm" className="font-mono uppercase text-xs h-9 border-primary/30 hover:bg-primary/10 hover:text-primary" onClick={() => setComingSoon(true)}>
               Sign In
             </Button>
-            <Button className="w-full font-mono uppercase text-xs bg-primary text-primary-foreground hover:bg-primary/90">
+            <Button size="sm" className="font-mono uppercase text-xs h-9 bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-[0_0_15px_rgba(0,255,255,0.4)] transition-all" onClick={() => setComingSoon(true)}>
               Join
             </Button>
           </div>
+          <button 
+            className="md:hidden text-muted-foreground hover:text-foreground"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          >
+            <Menu className="h-6 w-6" />
+          </button>
         </div>
-      )}
-    </nav>
+        
+        {/* Mobile Menu */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-border/40 bg-background px-6 py-4 flex flex-col gap-4 font-mono text-sm uppercase tracking-wider">
+            <Link href="/#lessons" className="text-muted-foreground hover:text-primary transition-colors py-2" onClick={() => setMobileMenuOpen(false)}>Lessons</Link>
+            <Link href="/#simulations" className="text-muted-foreground hover:text-primary transition-colors py-2" onClick={() => setMobileMenuOpen(false)}>Simulations</Link>
+            <Link href="/#training" className="text-muted-foreground hover:text-primary transition-colors py-2" onClick={() => setMobileMenuOpen(false)}>Training</Link>
+            <div className="flex flex-col gap-2 pt-2 border-t border-border/40">
+              <Button variant="outline" className="w-full font-mono uppercase text-xs border-primary/30 hover:bg-primary/10 hover:text-primary" onClick={() => setComingSoon(true)}>
+                Sign In
+              </Button>
+              <Button className="w-full font-mono uppercase text-xs bg-primary text-primary-foreground hover:bg-primary/90" onClick={() => setComingSoon(true)}>
+                Join
+              </Button>
+            </div>
+          </div>
+        )}
+      </nav>
+    </>
   );
 }
 
@@ -119,7 +124,7 @@ function Hero() {
             <Button size="lg" className="h-14 px-8 text-sm md:text-base font-mono uppercase tracking-widest bg-primary text-primary-foreground hover:bg-primary hover:brightness-110 hover:shadow-[0_0_25px_rgba(0,255,255,0.4)] transition-all duration-300 rounded-sm" onClick={() => navigate('/mission-control')}>
               Start Learning
             </Button>
-            <Button size="lg" variant="outline" className="h-14 px-8 text-sm md:text-base font-mono uppercase tracking-widest border-primary/50 text-primary hover:bg-primary/10 hover:border-primary transition-all duration-300 rounded-sm">
+            <Button size="lg" variant="outline" className="h-14 px-8 text-sm md:text-base font-mono uppercase tracking-widest border-primary/50 text-primary hover:bg-primary/10 hover:border-primary transition-all duration-300 rounded-sm" onClick={() => setComingSoon(true)}>
               Create Team
             </Button>
           </motion.div>

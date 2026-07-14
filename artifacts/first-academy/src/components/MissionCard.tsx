@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useLocation } from 'wouter';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Terminal, Zap, Clock, Lock, ChevronRight, CheckCircle, PlayCircle } from 'lucide-react';
@@ -25,6 +26,7 @@ const statusConfig: Record<
 };
 
 export function MissionCard({ mission }: MissionCardProps) {
+  const [, navigate] = useLocation();
   const status = statusConfig[mission.status];
   const StatusIcon = status.icon;
   const isLocked = mission.status === 'locked';
@@ -112,6 +114,7 @@ export function MissionCard({ mission }: MissionCardProps) {
               <Button
                 size="sm"
                 className="h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm bg-primary text-primary-foreground hover:brightness-110 hover:shadow-[0_0_18px_rgba(0,255,255,0.35)] transition-all duration-300 group/btn"
+                onClick={() => navigate('/mission-player')}
               >
                 {mission.status === 'in-progress' ? 'Continue Mission' : 'Start Mission'}
                 <ChevronRight className="ml-1.5 h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5" />
