@@ -23,12 +23,12 @@ export const missions: Mission[] = [
   },
   {
     id: 'MSN-002',
-    title: 'Drive Train Basics',
+    title: 'Power Your Robot',
     description:
-      'Explore the fundamentals of robot drive trains. Learn the difference between tank drive and mecanum drive, and understand when to use each configuration.',
-    xp: 150,
+      'Learn how to safely power your FTC robot. Master the battery system, read Control Hub LED indicators, and practice the correct startup and shutdown sequences.',
+    xp: 100,
     difficulty: 'Beginner',
-    estimatedTime: '45 min',
+    estimatedTime: '30 min',
     status: 'available',
   },
   {
