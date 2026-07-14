@@ -424,39 +424,39 @@ function RobotSVG({
       >
         {/* PCB body */}
         <rect x="100" y="76" width="100" height="56" rx="3"
-          fill={groupFill('ctrl-hub', 'rgba(0,38,18,0.97)')}
-          stroke={groupStroke('ctrl-hub', 'rgba(0,110,55,0.65)')}
+          fill={groupFill('ctrl-hub', 'rgba(18,20,30,0.97)')}
+          stroke={groupStroke('ctrl-hub', 'rgba(48,52,75,0.65)')}
           strokeWidth={strokeWidth('ctrl-hub', 1.3)} />
 
         {/* Port headers — top edge (motor ports) */}
         {[0, 1, 2, 3].map((i) => (
           <rect key={`mp${i}`} x={104 + i * 14} y={76} width={10} height={5} rx={1}
-            fill={isHovered('ctrl-hub') ? 'rgba(0,200,80,0.4)' : 'rgba(0,60,25,0.8)'}
-            stroke={isHovered('ctrl-hub') ? 'rgba(0,200,80,0.6)' : 'rgba(0,90,38,0.5)'}
+            fill={isHovered('ctrl-hub') ? 'rgba(0,200,80,0.4)' : 'rgba(30,33,50,0.8)'}
+            stroke={isHovered('ctrl-hub') ? 'rgba(0,200,80,0.6)' : 'rgba(48,52,75,0.5)'}
             strokeWidth="0.5" />
         ))}
         {/* Port headers — right edge (servo ports) */}
         {[0, 1, 2, 3].map((i) => (
           <rect key={`sp${i}`} x={196} y={80 + i * 10} width={4} height={7} rx={1}
-            fill={isHovered('ctrl-hub') ? 'rgba(0,200,80,0.4)' : 'rgba(0,60,25,0.8)'}
-            stroke={isHovered('ctrl-hub') ? 'rgba(0,200,80,0.6)' : 'rgba(0,90,38,0.5)'}
+            fill={isHovered('ctrl-hub') ? 'rgba(0,200,80,0.4)' : 'rgba(30,33,50,0.8)'}
+            stroke={isHovered('ctrl-hub') ? 'rgba(0,200,80,0.6)' : 'rgba(48,52,75,0.5)'}
             strokeWidth="0.5" />
         ))}
 
         {/* USB-C port (bottom edge) */}
         <rect x="130" y="128" width="18" height="4" rx="1"
-          fill={isHovered('ctrl-hub') ? 'rgba(0,200,80,0.35)' : 'rgba(0,50,22,0.8)'}
-          stroke={isHovered('ctrl-hub') ? 'rgba(0,200,80,0.55)' : 'rgba(0,80,36,0.5)'}
+          fill={isHovered('ctrl-hub') ? 'rgba(0,200,80,0.35)' : 'rgba(25,28,42,0.8)'}
+          stroke={isHovered('ctrl-hub') ? 'rgba(0,200,80,0.55)' : 'rgba(42,46,68,0.5)'}
           strokeWidth="0.5" />
 
         {/* Android processor chip */}
         <rect x="118" y="90" width="28" height="28" rx="2"
-          fill={isHovered('ctrl-hub') ? 'rgba(0,130,55,0.35)' : 'rgba(0,30,14,0.85)'}
-          stroke={isHovered('ctrl-hub') ? 'rgba(0,200,80,0.5)' : 'rgba(0,70,30,0.5)'}
+          fill={isHovered('ctrl-hub') ? 'rgba(0,130,55,0.35)' : 'rgba(15,17,28,0.85)'}
+          stroke={isHovered('ctrl-hub') ? 'rgba(0,200,80,0.5)' : 'rgba(38,42,62,0.5)'}
           strokeWidth="0.8" />
         {/* Chip label */}
         <text x="132" y="107" textAnchor="middle"
-          fill={isHovered('ctrl-hub') ? 'rgba(0,200,80,0.85)' : 'rgba(0,120,50,0.6)'}
+          fill={isHovered('ctrl-hub') ? 'rgba(0,200,80,0.85)' : 'rgba(70,75,110,0.6)'}
           fontSize="5.5" fontFamily="ui-monospace,monospace" fontWeight="700" letterSpacing="0.05em">
           REV
         </text>
@@ -464,16 +464,16 @@ function RobotSVG({
         {/* Status LEDs row */}
         {[0, 1, 2].map((i) => (
           <circle key={`led${i}`} cx={160 + i * 8} cy={90} r={2.5}
-            fill={isHovered('ctrl-hub') ? `rgba(0,${160 + i * 20},${50 + i * 10},0.9)` : 'rgba(0,50,22,0.8)'} />
+            fill={isHovered('ctrl-hub') ? `rgba(0,${160 + i * 20},${50 + i * 10},0.9)` : 'rgba(28,31,48,0.8)'} />
         ))}
 
         {/* IMU label */}
         <rect x="155" y="104" width="30" height="14" rx="2"
-          fill={isHovered('ctrl-hub') ? 'rgba(0,100,42,0.30)' : 'rgba(0,25,12,0.7)'}
-          stroke={isHovered('ctrl-hub') ? 'rgba(0,160,65,0.4)' : 'rgba(0,55,25,0.4)'}
+          fill={isHovered('ctrl-hub') ? 'rgba(0,100,42,0.30)' : 'rgba(20,22,35,0.7)'}
+          stroke={isHovered('ctrl-hub') ? 'rgba(0,160,65,0.4)' : 'rgba(40,44,65,0.4)'}
           strokeWidth="0.6" />
         <text x="170" y="113" textAnchor="middle"
-          fill={isHovered('ctrl-hub') ? 'rgba(0,180,72,0.80)' : 'rgba(0,100,42,0.55)'}
+          fill={isHovered('ctrl-hub') ? 'rgba(0,180,72,0.80)' : 'rgba(60,65,95,0.55)'}
           fontSize="4.5" fontFamily="ui-monospace,monospace" letterSpacing="0.04em">
           IMU
         </text>
@@ -498,34 +498,34 @@ function RobotSVG({
       >
         {/* Battery casing */}
         <rect x="100" y="144" width="100" height="54" rx="3"
-          fill={groupFill('battery', 'rgba(7,14,45,0.97)')}
-          stroke={groupStroke('battery', 'rgba(28,56,160,0.65)')}
+          fill={groupFill('battery', 'rgba(18,20,30,0.97)')}
+          stroke={groupStroke('battery', 'rgba(48,52,75,0.65)')}
           strokeWidth={strokeWidth('battery', 1.3)} />
 
         {/* Cell bars (visual representation of cells) */}
         {[0, 1, 2, 3].map((i) => (
           <rect key={`cell${i}`} x={105 + i * 22} y={150} width={16} height={34} rx={2}
-            fill={isHovered('battery') ? 'rgba(56,130,246,0.20)' : 'rgba(10,22,72,0.8)'}
-            stroke={isHovered('battery') ? 'rgba(56,130,246,0.45)' : 'rgba(22,44,130,0.45)'}
+            fill={isHovered('battery') ? 'rgba(56,130,246,0.20)' : 'rgba(28,31,48,0.8)'}
+            stroke={isHovered('battery') ? 'rgba(56,130,246,0.45)' : 'rgba(48,52,75,0.45)'}
             strokeWidth="0.7" />
         ))}
 
         {/* Connector block (top edge) */}
         <rect x="126" y="140" width="48" height="8" rx="2"
-          fill={isHovered('battery') ? 'rgba(56,130,246,0.25)' : 'rgba(10,18,58,0.9)'}
-          stroke={isHovered('battery') ? 'rgba(56,130,246,0.55)' : 'rgba(24,48,145,0.55)'}
+          fill={isHovered('battery') ? 'rgba(56,130,246,0.25)' : 'rgba(22,25,38,0.9)'}
+          stroke={isHovered('battery') ? 'rgba(56,130,246,0.55)' : 'rgba(45,50,72,0.55)'}
           strokeWidth="0.8" />
         {/* Connector pins */}
         <rect x="136" y="138" width="6" height="4" rx="1"
-          fill={isHovered('battery') ? 'rgba(56,130,246,0.45)' : 'rgba(15,25,80,0.9)'}
-          stroke={isHovered('battery') ? 'rgba(56,130,246,0.7)' : 'rgba(30,55,160,0.55)'} strokeWidth="0.6" />
+          fill={isHovered('battery') ? 'rgba(56,130,246,0.45)' : 'rgba(25,28,44,0.9)'}
+          stroke={isHovered('battery') ? 'rgba(56,130,246,0.7)' : 'rgba(45,50,72,0.55)'} strokeWidth="0.6" />
         <rect x="158" y="138" width="6" height="4" rx="1"
-          fill={isHovered('battery') ? 'rgba(56,130,246,0.45)' : 'rgba(15,25,80,0.9)'}
-          stroke={isHovered('battery') ? 'rgba(56,130,246,0.7)' : 'rgba(30,55,160,0.55)'} strokeWidth="0.6" />
+          fill={isHovered('battery') ? 'rgba(56,130,246,0.45)' : 'rgba(25,28,44,0.9)'}
+          stroke={isHovered('battery') ? 'rgba(56,130,246,0.7)' : 'rgba(45,50,72,0.55)'} strokeWidth="0.6" />
 
         {/* 12V label */}
         <text x="150" y="175" textAnchor="middle"
-          fill={isHovered('battery') ? 'rgba(56,130,246,0.90)' : 'rgba(30,72,200,0.60)'}
+          fill={isHovered('battery') ? 'rgba(56,130,246,0.90)' : 'rgba(65,70,100,0.60)'}
           fontSize="9" fontFamily="ui-monospace,monospace" fontWeight="800" letterSpacing="0.04em">
           12V
         </text>
