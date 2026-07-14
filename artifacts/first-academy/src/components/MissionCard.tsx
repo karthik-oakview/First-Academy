@@ -3,20 +3,22 @@ import { useLocation } from 'wouter';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Terminal, Zap, Clock, Lock, ChevronRight, CheckCircle, PlayCircle } from 'lucide-react';
-import type { Mission } from '@/data/missions';
+import type { Mission, MissionStatus } from '@/data/missions';
 
 interface MissionCardProps {
   mission: Mission;
+  /** Status derived from live progress — overrides the static value in mission data */
+  status?: MissionStatus;
 }
 
 const difficultyColor: Record<Mission['difficulty'], string> = {
-  Beginner: 'text-primary border-primary/30 bg-primary/10',
+  Beginner:     'text-primary border-primary/30 bg-primary/10',
   Intermediate: 'text-amber-400 border-amber-400/30 bg-amber-400/10',
-  Advanced: 'text-rose-400 border-rose-400/30 bg-rose-400/10',
+  Advanced:     'text-rose-400 border-rose-400/30 bg-rose-400/10',
 };
 
 const statusConfig: Record<
-  Mission['status'],
+  MissionStatus,
   { label: string; icon: React.ElementType; color: string }
 > = {
   'locked':      { label: 'Locked',      icon: Lock,        color: 'text-muted-foreground/50' },
@@ -25,11 +27,15 @@ const statusConfig: Record<
   'completed':   { label: 'Completed',   icon: CheckCircle, color: 'text-emerald-400' },
 };
 
-export function MissionCard({ mission }: MissionCardProps) {
+export function MissionCard({ mission, status: statusProp }: MissionCardProps) {
   const [, navigate] = useLocation();
-  const status = statusConfig[mission.status];
-  const StatusIcon = status.icon;
-  const isLocked = mission.status === 'locked';
+
+  // Use the live-derived status when provided; fall back to static data
+  const currentStatus = statusProp ?? mission.status;
+  const status        = statusConfig[currentStatus];
+  const StatusIcon    = status.icon;
+  const isLocked      = currentStatus === 'locked';
+  const isCompleted   = currentStatus === 'completed';
 
   return (
     <motion.div
@@ -40,12 +46,19 @@ export function MissionCard({ mission }: MissionCardProps) {
     >
       <Card
         className={`relative overflow-hidden rounded-sm border-border/40 bg-card/40 transition-colors duration-300 group ${
-          isLocked ? 'opacity-60' : 'hover:border-primary/50'
+          isLocked    ? 'opacity-60'
+          : isCompleted ? 'border-emerald-400/20 bg-emerald-400/[0.03]'
+          : 'hover:border-primary/50'
         }`}
       >
         {/* Hover glow — only for unlocked */}
-        {!isLocked && (
+        {!isLocked && !isCompleted && (
           <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+        )}
+
+        {/* Completed left accent */}
+        {isCompleted && (
+          <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-emerald-400/50" />
         )}
 
         {/* Corner accents */}
@@ -79,7 +92,13 @@ export function MissionCard({ mission }: MissionCardProps) {
 
           {/* Title + description */}
           <div>
-            <h3 className="font-mono text-lg font-bold uppercase tracking-wider mb-2 group-hover:text-primary transition-colors duration-300">
+            <h3
+              className={`font-mono text-lg font-bold uppercase tracking-wider mb-2 transition-colors duration-300 ${
+                isCompleted
+                  ? 'text-muted-foreground/60'
+                  : 'group-hover:text-primary'
+              }`}
+            >
               {mission.title}
             </h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
@@ -90,9 +109,9 @@ export function MissionCard({ mission }: MissionCardProps) {
           {/* Meta: XP + time */}
           <div className="flex items-center gap-5 pt-1">
             <div className="flex items-center gap-1.5">
-              <Zap className="h-3.5 w-3.5 text-primary" />
-              <span className="font-mono text-xs text-primary font-medium">
-                {mission.xp} XP
+              <Zap className={`h-3.5 w-3.5 ${isCompleted ? 'text-emerald-400' : 'text-primary'}`} />
+              <span className={`font-mono text-xs font-medium ${isCompleted ? 'text-emerald-400' : 'text-primary'}`}>
+                {mission.xp} XP {isCompleted && '✓'}
               </span>
             </div>
             <div className="flex items-center gap-1.5">
@@ -110,13 +129,18 @@ export function MissionCard({ mission }: MissionCardProps) {
                 <Lock className="h-3.5 w-3.5" />
                 Complete previous missions to unlock
               </div>
+            ) : isCompleted ? (
+              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-emerald-400/70">
+                <CheckCircle className="h-3.5 w-3.5" />
+                Mission Complete
+              </div>
             ) : (
               <Button
                 size="sm"
                 className="h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm bg-primary text-primary-foreground hover:brightness-110 hover:shadow-[0_0_18px_rgba(0,255,255,0.35)] transition-all duration-300 group/btn"
                 onClick={() => navigate('/mission-player')}
               >
-                {mission.status === 'in-progress' ? 'Continue Mission' : 'Start Mission'}
+                {currentStatus === 'in-progress' ? 'Continue Mission' : 'Start Mission'}
                 <ChevronRight className="ml-1.5 h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5" />
               </Button>
             )}

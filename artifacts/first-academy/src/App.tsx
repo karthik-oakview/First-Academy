@@ -6,6 +6,7 @@ import Home from '@/pages/Home';
 import MissionControl from '@/pages/MissionControl';
 import MissionPlayer from '@/pages/MissionPlayer';
 import { Route, Switch, Router as WouterRouter } from 'wouter';
+import { ProgressProvider } from '@/context/ProgressContext';
 
 const queryClient = new QueryClient();
 
@@ -23,12 +24,14 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-          <Router />
-        </WouterRouter>
-        <Toaster />
-      </TooltipProvider>
+      <ProgressProvider>
+        <TooltipProvider>
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+            <Router />
+          </WouterRouter>
+          <Toaster />
+        </TooltipProvider>
+      </ProgressProvider>
     </QueryClientProvider>
   );
 }
