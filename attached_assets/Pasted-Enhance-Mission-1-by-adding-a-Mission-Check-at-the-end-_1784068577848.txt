@@ -1,0 +1,115 @@
+Enhance Mission 1 by adding a Mission Check at the end of the Robot Component Identification challenge.
+
+Requirements
+Do not change the existing interactive robot component identification experience. Keep it exactly as it is.
+After the student successfully identifies all robot components, automatically transition to a new Mission Check screen.
+The Mission Check should contain 5 multiple-choice questions that reinforce what the student just learned.
+Display one question at a time with four answer choices.
+Show a progress indicator (e.g., Question 3 of 5).
+Keep track of the student's score.
+Answer Feedback
+
+After each answer:
+
+If correct:
+Display a green success message.
+Show a short educational explanation (1–2 sentences).
+Continue to the next question.
+If incorrect:
+Display the correct answer.
+Show a short explanation of why it is correct.
+Continue to the next question.
+Quiz Results
+
+At the end of the quiz display:
+
+Mission Complete
+Quiz Score (e.g. 4/5)
+XP Earned (+100 XP)
+Badge Earned: Robot Explorer
+Mission 2 Unlocked
+
+Include two buttons:
+
+Return to Mission Control
+Review Answers (only shown when appropriate)
+Review Answers Feature
+
+If the student scores 3/5 or less, automatically encourage review instead of simply finishing.
+
+Display a message such as:
+
+Great effort! Review the explanations below before moving on. Understanding these robot components will help you in future missions.
+
+Enable a Review Answers button.
+
+The Review screen should:
+
+Show all 5 questions.
+Highlight the student's selected answer.
+Highlight the correct answer.
+Display the educational explanation for each question.
+Allow the student to navigate through the review at their own pace.
+Include a Retake Quiz button.
+Include a Return to Mission Control button.
+
+Reviewing answers does not change the original score.
+
+Quiz Questions
+
+1. Which component is considered the brain of an FTC robot?
+
+Battery
+Drive Motor
+Servo
+✅ Control Hub
+
+Explanation:
+The Control Hub runs your robot program and controls motors and sensors.
+
+2. Which component provides electrical power to the robot?
+
+Color Sensor
+Servo
+✅ Battery
+Webcam
+
+Explanation:
+The battery supplies power to every electronic component.
+
+3. Which component spins continuously to move wheels and mechanisms?
+
+Servo
+Control Hub
+✅ Drive Motor
+IMU
+
+Explanation:
+Drive motors provide continuous rotation for driving and powering mechanisms.
+
+4. Which component is best used for moving to a specific angle or position?
+
+Drive Motor
+Battery
+Control Hub
+✅ Servo
+
+Explanation:
+Servos move to precise positions, making them ideal for claws, arms, and manipulators.
+
+5. Which sensor detects colors on the FTC field?
+
+Webcam
+Distance Sensor
+Control Hub
+✅ Color Sensor
+
+Explanation:
+The Color Sensor detects colors and can also measure reflected light for autonomous programming.
+
+UI Requirements
+Keep the existing cyber-tech visual style.
+Maintain the current animations and typography.
+Use the existing React components and architecture.
+Do not break any existing navigation or routing.
+Keep transitions smooth between the identification activity, quiz, results, and review screens.

@@ -17,11 +17,63 @@ import {
   Lock,
   Camera,
   Circle,
+  X,
+  RotateCcw,
+  BookOpen,
 } from 'lucide-react';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 type Phase = 'seeking' | 'explaining';
+type AppScreen = 'challenge' | 'quiz' | 'results' | 'review';
+
+interface QuizQuestion {
+  id: string;
+  question: string;
+  choices: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
+// ─── Quiz Data ────────────────────────────────────────────────────────────────
+
+const QUIZ_QUESTIONS: QuizQuestion[] = [
+  {
+    id: 'q1',
+    question: 'Which component is considered the brain of an FTC robot?',
+    choices: ['Battery', 'Drive Motor', 'Servo', 'Control Hub'],
+    correctIndex: 3,
+    explanation: 'The Control Hub runs your robot program and controls motors and sensors.',
+  },
+  {
+    id: 'q2',
+    question: 'Which component provides electrical power to the robot?',
+    choices: ['Color Sensor', 'Servo', 'Battery', 'Webcam'],
+    correctIndex: 2,
+    explanation: 'The battery supplies power to every electronic component.',
+  },
+  {
+    id: 'q3',
+    question: 'Which component spins continuously to move wheels and mechanisms?',
+    choices: ['Servo', 'Control Hub', 'Drive Motor', 'IMU'],
+    correctIndex: 2,
+    explanation: 'Drive motors provide continuous rotation for driving and powering mechanisms.',
+  },
+  {
+    id: 'q4',
+    question: 'Which component is best used for moving to a specific angle or position?',
+    choices: ['Drive Motor', 'Battery', 'Control Hub', 'Servo'],
+    correctIndex: 3,
+    explanation: 'Servos move to precise positions, making them ideal for claws, arms, and manipulators.',
+  },
+  {
+    id: 'q5',
+    question: 'Which sensor detects colors on the FTC field?',
+    choices: ['Webcam', 'Distance Sensor', 'Control Hub', 'Color Sensor'],
+    correctIndex: 3,
+    explanation: 'The Color Sensor detects colors and can also measure reflected light for autonomous programming.',
+  },
+];
 
 interface ChallengeComponent {
   id: string;
@@ -674,9 +726,415 @@ function ObjectivesPanel({
   );
 }
 
+// ─── Mission Check Quiz ───────────────────────────────────────────────────────
+
+function MissionCheckQuiz({ onFinish }: { onFinish: (answers: number[]) => void }) {
+  const [qIndex, setQIndex]     = useState(0);
+  const [answers, setAnswers]   = useState<(number | null)[]>(Array(QUIZ_QUESTIONS.length).fill(null));
+  const [selected, setSelected] = useState<number | null>(null);
+  const [answered, setAnswered] = useState(false);
+
+  const q       = QUIZ_QUESTIONS[qIndex];
+  const isLast  = qIndex === QUIZ_QUESTIONS.length - 1;
+  const correct = answered && selected === q.correctIndex;
+
+  function handleSelect(i: number) {
+    if (answered) return;
+    const next = [...answers];
+    next[qIndex] = i;
+    setAnswers(next);
+    setSelected(i);
+    setAnswered(true);
+  }
+
+  function handleNext() {
+    if (isLast) { onFinish(answers as number[]); return; }
+    setQIndex((qi) => qi + 1);
+    setSelected(null);
+    setAnswered(false);
+  }
+
+  return (
+    <motion.div
+      key={qIndex}
+      variants={slideUp} initial="hidden" animate="show" exit="exit"
+      className="flex flex-col gap-5 w-full"
+    >
+      {/* Header */}
+      <div className="flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <p className="font-mono text-[9px] text-muted-foreground/50 uppercase tracking-[0.3em] mb-0.5">
+            Mission Check // MSN-001
+          </p>
+          <h2 className="font-mono text-xl font-bold uppercase tracking-wider">Knowledge Check</h2>
+        </div>
+        <div className="flex items-center gap-2.5">
+          <span className="font-mono text-xs text-muted-foreground/60 uppercase tracking-wider tabular-nums">
+            {qIndex + 1}/{QUIZ_QUESTIONS.length}
+          </span>
+          <div className="flex gap-1">
+            {QUIZ_QUESTIONS.map((_, i) => (
+              <div key={i} className={`h-1.5 w-5 rounded-[2px] transition-all duration-500 ${
+                i < qIndex
+                  ? 'bg-primary shadow-[0_0_6px_rgba(0,255,255,0.5)]'
+                  : i === qIndex
+                  ? 'bg-primary/60'
+                  : 'bg-primary/10 border border-primary/15'
+              }`} />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Question card */}
+      <Card className="rounded-sm border-border/40 bg-card/50">
+        <div className="px-5 py-6 flex flex-col gap-5">
+          <div>
+            <p className="font-mono text-[9px] text-primary/70 uppercase tracking-[0.28em] mb-2">
+              Question {qIndex + 1} of {QUIZ_QUESTIONS.length}
+            </p>
+            <p className="font-mono text-base font-semibold text-foreground leading-snug">{q.question}</p>
+          </div>
+
+          {/* Choices */}
+          <div className="flex flex-col gap-2">
+            {q.choices.map((choice, i) => {
+              const isSel     = selected === i;
+              const isCorr    = i === q.correctIndex;
+              type ChoiceState = 'default' | 'correct' | 'wrong' | 'reveal';
+              let state: ChoiceState = 'default';
+              if (answered) {
+                if (isSel && correct)   state = 'correct';
+                else if (isSel)         state = 'wrong';
+                else if (isCorr)        state = 'reveal';
+              }
+
+              return (
+                <button
+                  key={i}
+                  onClick={() => handleSelect(i)}
+                  disabled={answered}
+                  className={`w-full text-left rounded-sm border px-4 py-3 flex items-center gap-3 transition-all duration-200 font-mono text-sm ${
+                    state === 'correct' ? 'border-emerald-400/60 bg-emerald-400/10 text-emerald-300'
+                    : state === 'wrong'  ? 'border-red-400/60 bg-red-400/10 text-red-300'
+                    : state === 'reveal' ? 'border-emerald-400/40 bg-emerald-400/5 text-emerald-400/80'
+                    : answered           ? 'border-border/15 bg-card/10 text-muted-foreground/30 cursor-default'
+                    : 'border-border/30 bg-card/20 text-muted-foreground/80 hover:border-primary/40 hover:bg-primary/5 hover:text-foreground cursor-pointer'
+                  }`}
+                >
+                  <span className={`shrink-0 w-5 h-5 rounded-sm border flex items-center justify-center text-[10px] font-bold ${
+                    state === 'correct' ? 'border-emerald-400/60 bg-emerald-400/20 text-emerald-400'
+                    : state === 'wrong'  ? 'border-red-400/60 bg-red-400/20 text-red-400'
+                    : state === 'reveal' ? 'border-emerald-400/50 bg-emerald-400/10 text-emerald-400'
+                    : 'border-border/40 bg-card/30 text-muted-foreground/40'
+                  }`}>
+                    {String.fromCharCode(65 + i)}
+                  </span>
+                  {choice}
+                  {state === 'correct' && <CheckCircle2 className="ml-auto h-4 w-4 text-emerald-400 shrink-0" />}
+                  {state === 'wrong'   && <X            className="ml-auto h-4 w-4 text-red-400 shrink-0" />}
+                  {state === 'reveal'  && <CheckCircle2 className="ml-auto h-4 w-4 text-emerald-400/70 shrink-0" />}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Feedback */}
+          <AnimatePresence>
+            {answered && (
+              <motion.div
+                variants={slideUp} initial="hidden" animate="show" exit="exit"
+                className={`rounded-sm border px-4 py-3 flex items-start gap-3 ${
+                  correct ? 'border-emerald-400/30 bg-emerald-400/5' : 'border-red-400/30 bg-red-400/5'
+                }`}
+              >
+                {correct
+                  ? <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                  : <X            className="h-4 w-4 text-red-400 shrink-0 mt-0.5" />}
+                <div className="flex flex-col gap-1">
+                  <p className={`font-mono text-xs font-semibold uppercase tracking-wider ${correct ? 'text-emerald-400' : 'text-red-400'}`}>
+                    {correct ? '✓ Correct!' : `✗ Incorrect — Correct answer: ${q.choices[q.correctIndex]}`}
+                  </p>
+                  <p className="text-sm text-muted-foreground/80 leading-relaxed">{q.explanation}</p>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Next button */}
+          <AnimatePresence>
+            {answered && (
+              <motion.div
+                variants={slideUp} initial="hidden" animate="show" exit="exit"
+                className="flex justify-end pt-1"
+              >
+                <Button
+                  size="sm" onClick={handleNext}
+                  className="h-9 px-6 font-mono uppercase tracking-widest text-xs rounded-sm bg-primary text-primary-foreground hover:brightness-110 hover:shadow-[0_0_18px_rgba(0,255,255,0.35)] transition-all duration-300 group"
+                >
+                  {isLast ? 'See Results' : 'Next Question'}
+                  <ArrowRight className="ml-2 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </Button>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </Card>
+    </motion.div>
+  );
+}
+
+// ─── Quiz Results ─────────────────────────────────────────────────────────────
+
+function QuizResults({ answers, onReview }: { answers: number[]; onReview: () => void }) {
+  const score    = answers.filter((a, i) => a === QUIZ_QUESTIONS[i].correctIndex).length;
+  const total    = QUIZ_QUESTIONS.length;
+  const lowScore = score <= 3;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+      transition={{ type: 'spring', stiffness: 120, damping: 20 }}
+      className="flex flex-col gap-5 w-full"
+    >
+      <div>
+        <p className="font-mono text-[9px] text-muted-foreground/50 uppercase tracking-[0.3em] mb-0.5">
+          Mission Check // MSN-001
+        </p>
+        <h2 className="font-mono text-xl font-bold uppercase tracking-wider">Mission Complete</h2>
+      </div>
+
+      <Card className="relative rounded-sm border-primary/30 bg-card/60 overflow-hidden">
+        <div className="absolute top-0 left-0 right-0 h-0.5 bg-primary shadow-[0_0_12px_rgba(0,255,255,0.6)]" />
+        <div className="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-primary/60" />
+        <div className="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-primary/60" />
+        <div className="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-primary/60" />
+        <div className="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-primary/60" />
+
+        <div className="px-6 py-8 flex flex-col gap-6">
+          {/* Score */}
+          <div className="flex flex-col items-center gap-3 text-center">
+            <span className="text-4xl select-none" role="img" aria-label="trophy">🏆</span>
+            <div>
+              <p className="font-mono text-[10px] text-primary uppercase tracking-[0.35em] mb-1">&gt;_ All Systems Identified</p>
+              <p className="font-mono text-3xl font-bold text-foreground tracking-wider">
+                {score}<span className="text-muted-foreground/40">/{total}</span>
+              </p>
+              <p className="font-mono text-xs text-muted-foreground/50 uppercase tracking-wider mt-1">Quiz Score</p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span className="h-px flex-1 bg-border/40" />
+            <span className="font-mono text-[10px] text-muted-foreground/40 uppercase tracking-widest">Rewards</span>
+            <span className="h-px flex-1 bg-border/40" />
+          </div>
+
+          {/* Rewards */}
+          <motion.div
+            className="flex flex-col gap-3"
+            initial="hidden" animate="show"
+            variants={{ show: { transition: { staggerChildren: 0.1, delayChildren: 0.2 } } }}
+          >
+            {([
+              { icon: Zap,   color: 'primary', label: 'XP Earned',       value: '+100 XP'        },
+              { icon: Award, color: 'amber',   label: 'Badge Earned',     value: 'Robot Explorer' },
+              { icon: Lock,  color: 'green',   label: 'Mission Unlocked', value: 'Mission 2'      },
+            ] as const).map(({ icon: Icon, color, label, value }) => (
+              <motion.div
+                key={label}
+                variants={{ hidden: { opacity: 0, x: -12 }, show: { opacity: 1, x: 0, transition: { type: 'spring', stiffness: 120 } } }}
+                className={`flex items-center gap-3 rounded-sm border px-4 py-3 ${
+                  color === 'primary' ? 'border-primary/20 bg-primary/5'
+                  : color === 'amber'  ? 'border-amber-400/20 bg-amber-400/5'
+                  : 'border-emerald-400/20 bg-emerald-400/5'
+                }`}
+              >
+                <div className={`h-8 w-8 rounded-sm border flex items-center justify-center shrink-0 ${
+                  color === 'primary' ? 'border-primary/30 bg-primary/10'
+                  : color === 'amber'  ? 'border-amber-400/30 bg-amber-400/10'
+                  : 'border-emerald-400/30 bg-emerald-400/10'
+                }`}>
+                  <Icon className={`h-4 w-4 ${
+                    color === 'primary' ? 'text-primary' : color === 'amber' ? 'text-amber-400' : 'text-emerald-400'
+                  }`} />
+                </div>
+                <div>
+                  <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">{label}</p>
+                  <p className={`font-mono font-bold ${
+                    color === 'primary' ? 'text-lg text-primary' : color === 'amber' ? 'text-sm text-amber-400' : 'text-sm text-emerald-400'
+                  }`}>{value}</p>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          {/* Low-score encouragement */}
+          {lowScore && (
+            <motion.div
+              initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
+              className="rounded-sm border border-amber-400/25 bg-amber-400/5 px-4 py-3 flex items-start gap-3"
+            >
+              <HelpCircle className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+              <p className="text-sm text-muted-foreground/80 leading-relaxed">
+                <span className="text-amber-400 font-semibold font-mono text-xs uppercase tracking-wider">Great effort! </span>
+                Review the explanations below before moving on. Understanding these robot components will help you in future missions.
+              </p>
+            </motion.div>
+          )}
+
+          {/* Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6, type: 'spring', stiffness: 120 }}
+            className="flex flex-col gap-3 pt-1"
+          >
+            {lowScore && (
+              <Button
+                size="lg" variant="outline" onClick={onReview}
+                className="w-full h-11 font-mono uppercase tracking-widest text-sm rounded-sm border-amber-400/40 text-amber-400 hover:bg-amber-400/10 transition-all duration-300"
+              >
+                <BookOpen className="mr-2 h-4 w-4" />
+                Review Answers
+              </Button>
+            )}
+            <Link href="/mission-control">
+              <Button size="lg" className="w-full h-11 font-mono uppercase tracking-widest text-sm rounded-sm bg-primary text-primary-foreground hover:brightness-110 hover:shadow-[0_0_24px_rgba(0,255,255,0.4)] transition-all duration-300 group">
+                <ChevronLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
+                Return to Mission Control
+              </Button>
+            </Link>
+            {!lowScore && (
+              <button
+                onClick={onReview}
+                className="w-full h-9 font-mono text-[11px] uppercase tracking-widest text-muted-foreground/40 hover:text-muted-foreground/70 transition-colors"
+              >
+                Review Answers
+              </button>
+            )}
+          </motion.div>
+        </div>
+      </Card>
+    </motion.div>
+  );
+}
+
+// ─── Review Answers ───────────────────────────────────────────────────────────
+
+function ReviewAnswers({ answers, onRetake }: { answers: number[]; onRetake: () => void }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
+      transition={{ type: 'spring', stiffness: 110, damping: 20 }}
+      className="flex flex-col gap-5 w-full"
+    >
+      <div>
+        <p className="font-mono text-[9px] text-muted-foreground/50 uppercase tracking-[0.3em] mb-0.5">
+          Mission Check // MSN-001
+        </p>
+        <h2 className="font-mono text-xl font-bold uppercase tracking-wider">Answer Review</h2>
+      </div>
+
+      <div className="flex flex-col gap-4">
+        {QUIZ_QUESTIONS.map((q, qi) => {
+          const studentAnswer = answers[qi];
+          const wasCorrect    = studentAnswer === q.correctIndex;
+
+          return (
+            <motion.div
+              key={q.id}
+              initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: qi * 0.07, type: 'spring', stiffness: 120 }}
+            >
+              <Card className={`relative rounded-sm overflow-hidden border ${
+                wasCorrect ? 'border-emerald-400/25 bg-card/40' : 'border-red-400/25 bg-card/40'
+              }`}>
+                <div
+                  className={`absolute left-0 top-0 bottom-0 w-0.5 ${wasCorrect ? 'bg-emerald-400' : 'bg-red-400'}`}
+                  style={{ boxShadow: wasCorrect ? '0 0 6px rgba(52,211,153,0.5)' : '0 0 6px rgba(248,113,113,0.5)' }}
+                />
+                <div className="px-5 py-4 flex flex-col gap-3">
+                  <div className="flex items-start gap-3">
+                    {wasCorrect
+                      ? <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                      : <X            className="h-4 w-4 text-red-400 shrink-0 mt-0.5" />}
+                    <div className="flex-1">
+                      <p className="font-mono text-[9px] text-muted-foreground/40 uppercase tracking-widest mb-1">
+                        Question {qi + 1}
+                      </p>
+                      <p className="font-mono text-sm font-semibold text-foreground leading-snug">{q.question}</p>
+                    </div>
+                  </div>
+
+                  {/* Choices */}
+                  <div className="flex flex-col gap-1.5 pl-7">
+                    {q.choices.map((choice, ci) => {
+                      const isStudent  = ci === studentAnswer;
+                      const isCorrectC = ci === q.correctIndex;
+                      return (
+                        <div
+                          key={ci}
+                          className={`rounded-sm border px-3 py-2 flex items-center gap-2 font-mono text-xs ${
+                            isCorrectC
+                              ? 'border-emerald-400/50 bg-emerald-400/10 text-emerald-300'
+                              : isStudent
+                              ? 'border-red-400/50 bg-red-400/10 text-red-300'
+                              : 'border-border/15 bg-transparent text-muted-foreground/30'
+                          }`}
+                        >
+                          <span className={`w-4 h-4 rounded-sm border flex items-center justify-center text-[9px] shrink-0 ${
+                            isCorrectC ? 'border-emerald-400/50 bg-emerald-400/15 text-emerald-400'
+                            : isStudent ? 'border-red-400/50 bg-red-400/15 text-red-400'
+                            : 'border-border/30 text-muted-foreground/25'
+                          }`}>
+                            {String.fromCharCode(65 + ci)}
+                          </span>
+                          {choice}
+                          {isCorrectC && <CheckCircle2 className="ml-auto h-3 w-3 text-emerald-400 shrink-0" />}
+                          {isStudent && !isCorrectC && <X className="ml-auto h-3 w-3 text-red-400 shrink-0" />}
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Explanation */}
+                  <div className="pl-7 pt-1 border-t border-border/20">
+                    <p className="font-mono text-[9px] text-muted-foreground/40 uppercase tracking-widest mb-1">Explanation</p>
+                    <p className="text-xs text-muted-foreground/70 leading-relaxed">{q.explanation}</p>
+                  </div>
+                </div>
+              </Card>
+            </motion.div>
+          );
+        })}
+      </div>
+
+      {/* Buttons */}
+      <div className="flex flex-col gap-3 pt-1">
+        <Button
+          size="lg" variant="outline" onClick={onRetake}
+          className="w-full h-11 font-mono uppercase tracking-widest text-sm rounded-sm border-primary/30 text-primary hover:bg-primary/10 transition-all duration-300"
+        >
+          <RotateCcw className="mr-2 h-4 w-4" />
+          Retake Quiz
+        </Button>
+        <Link href="/mission-control">
+          <Button size="lg" className="w-full h-11 font-mono uppercase tracking-widest text-sm rounded-sm bg-primary text-primary-foreground hover:brightness-110 hover:shadow-[0_0_24px_rgba(0,255,255,0.4)] transition-all duration-300 group">
+            <ChevronLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
+            Return to Mission Control
+          </Button>
+        </Link>
+      </div>
+    </motion.div>
+  );
+}
+
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 export function ComponentIdentificationChallenge() {
+  const [screen, setScreen]                 = useState<AppScreen>('challenge');
+  const [quizAnswers, setQuizAnswers]       = useState<number[] | null>(null);
   const [currentIndex, setCurrentIndex]     = useState(0);
   const [completedIds, setCompletedIds]     = useState<Set<string>>(new Set());
   const [phase, setPhase]                   = useState<Phase>('seeking');
@@ -686,32 +1144,65 @@ export function ComponentIdentificationChallenge() {
 
   const activeComp  = COMPONENTS[currentIndex];
   const isLast      = currentIndex === COMPONENTS.length - 1;
-  const allDone     = completedIds.size === COMPONENTS.length;
   const completedN  = completedIds.size;
-
-  useEffect(() => {
-    if (allDone) completeMission('MSN-001', 100);
-  }, [allDone]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function handleGroupClick(groupId: string) {
     if (phase !== 'seeking') return;
     const clickedCompId = GROUP_TO_COMP[groupId];
     if (clickedCompId === activeComp.id) {
-      // ✓ Correct
       setCompletedIds((prev) => new Set([...prev, activeComp.id]));
       setPhase('explaining');
       setHoveredGroup(null);
     } else {
-      // ✗ Wrong — brief flash, do nothing else
       setWrongFlash(groupId);
       setTimeout(() => setWrongFlash(null), 600);
     }
   }
 
   function handleNext() {
-    if (isLast) return; // allDone overlay takes over
+    if (isLast) {
+      setScreen('quiz');
+      return;
+    }
     setCurrentIndex((i) => i + 1);
     setPhase('seeking');
+  }
+
+  function handleQuizFinish(answers: number[]) {
+    setQuizAnswers(answers);
+    setScreen('results');
+    completeMission('MSN-001', 100);
+  }
+
+  // ── Screen routing ──────────────────────────────────────────────────────────
+  if (screen === 'quiz') {
+    return (
+      <AnimatePresence mode="wait">
+        <MissionCheckQuiz key="quiz" onFinish={handleQuizFinish} />
+      </AnimatePresence>
+    );
+  }
+  if (screen === 'results' && quizAnswers) {
+    return (
+      <AnimatePresence mode="wait">
+        <QuizResults
+          key="results"
+          answers={quizAnswers}
+          onReview={() => setScreen('review')}
+        />
+      </AnimatePresence>
+    );
+  }
+  if (screen === 'review' && quizAnswers) {
+    return (
+      <AnimatePresence mode="wait">
+        <ReviewAnswers
+          key="review"
+          answers={quizAnswers}
+          onRetake={() => setScreen('quiz')}
+        />
+      </AnimatePresence>
+    );
   }
 
   return (
@@ -867,7 +1358,7 @@ export function ComponentIdentificationChallenge() {
                     className="h-9 px-6 font-mono uppercase tracking-widest text-xs rounded-sm bg-primary text-primary-foreground hover:brightness-110 hover:shadow-[0_0_18px_rgba(0,255,255,0.35)] transition-all duration-300 group"
                     onClick={handleNext}
                   >
-                    {isLast ? 'Complete Mission' : 'Next Component'}
+                    {isLast ? 'Begin Mission Check' : 'Next Component'}
                     <ArrowRight className="ml-2 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                   </Button>
                 </div>
@@ -877,96 +1368,6 @@ export function ComponentIdentificationChallenge() {
         )}
       </AnimatePresence>
 
-      {/* ── Mission Complete overlay ── */}
-      <AnimatePresence>
-        {allDone && (
-          <motion.div
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 backdrop-blur-md"
-          >
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff04_1px,transparent_1px),linear-gradient(to_bottom,#ffffff04_1px,transparent_1px)] bg-[size:3rem_3rem] pointer-events-none" />
-            <div className="absolute h-[400px] w-[400px] rounded-full bg-primary/10 blur-[120px] pointer-events-none" />
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.92, y: 24 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 12 }}
-              transition={{ type: 'spring', stiffness: 120, damping: 20, delay: 0.1 }}
-              className="relative w-full max-w-md mx-4"
-            >
-              <Card className="relative overflow-hidden rounded-sm border-primary/30 bg-card/80">
-                <div className="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-primary/60" />
-                <div className="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-primary/60" />
-                <div className="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-primary/60" />
-                <div className="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-primary/60" />
-                <div className="absolute top-0 left-0 right-0 h-0.5 bg-primary shadow-[0_0_12px_rgba(0,255,255,0.6)]" />
-                <div className="px-8 py-10 flex flex-col items-center text-center gap-6">
-                  <motion.div
-                    initial={{ scale: 0.5, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ type: 'spring', stiffness: 200, damping: 15, delay: 0.25 }}
-                    className="flex flex-col items-center gap-3"
-                  >
-                    <span className="text-5xl select-none" role="img" aria-label="trophy">🏆</span>
-                    <div>
-                      <p className="font-mono text-[10px] text-primary uppercase tracking-[0.35em] mb-1">&gt;_ All Systems Identified</p>
-                      <h2 className="font-mono text-3xl font-bold uppercase tracking-wider text-foreground">Mission Complete</h2>
-                    </div>
-                  </motion.div>
-                  <div className="flex items-center gap-3 w-full">
-                    <span className="h-px flex-1 bg-border/40" />
-                    <span className="font-mono text-[10px] text-muted-foreground/40 uppercase tracking-widest">Rewards</span>
-                    <span className="h-px flex-1 bg-border/40" />
-                  </div>
-                  <motion.div
-                    className="flex flex-col gap-3 w-full"
-                    initial="hidden" animate="show"
-                    variants={{ show: { transition: { staggerChildren: 0.1, delayChildren: 0.4 } } }}
-                  >
-                    {[
-                      { icon: Zap, color: 'primary', label: 'XP Earned', value: '+100 XP' },
-                      { icon: Award, color: 'amber', label: 'Badge Unlocked', value: 'Robot Explorer' },
-                    ].map(({ icon: Icon, color, label, value }) => (
-                      <motion.div
-                        key={label}
-                        variants={{ hidden: { opacity: 0, x: -12 }, show: { opacity: 1, x: 0, transition: { type: 'spring', stiffness: 120 } } }}
-                        className={`flex items-center gap-3 rounded-sm border px-4 py-3 ${
-                          color === 'primary'
-                            ? 'border-primary/20 bg-primary/5'
-                            : 'border-amber-400/20 bg-amber-400/5'
-                        }`}
-                      >
-                        <div className={`h-8 w-8 rounded-sm border flex items-center justify-center shrink-0 ${
-                          color === 'primary' ? 'border-primary/30 bg-primary/10' : 'border-amber-400/30 bg-amber-400/10'
-                        }`}>
-                          <Icon className={`h-4 w-4 ${color === 'primary' ? 'text-primary' : 'text-amber-400'}`} />
-                        </div>
-                        <div className="text-left">
-                          <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">{label}</p>
-                          <p className={`font-mono font-bold leading-tight ${color === 'primary' ? 'text-lg text-primary' : 'text-sm text-amber-400'}`}>{value}</p>
-                        </div>
-                      </motion.div>
-                    ))}
-                  </motion.div>
-                  <motion.div
-                    initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.7, type: 'spring', stiffness: 120 }}
-                    className="w-full pt-1"
-                  >
-                    <Link href="/mission-control">
-                      <Button size="lg" className="w-full h-12 font-mono uppercase tracking-widest text-sm rounded-sm bg-primary text-primary-foreground hover:brightness-110 hover:shadow-[0_0_24px_rgba(0,255,255,0.4)] transition-all duration-300 group">
-                        <ChevronLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
-                        Return to Mission Control
-                      </Button>
-                    </Link>
-                  </motion.div>
-                </div>
-              </Card>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }
