@@ -24,7 +24,6 @@ function ExerciseContent({
   onPass:    (p: boolean) => void;
   resetKey:  number;
 }) {
-  // read-only always passes immediately
   useEffect(() => {
     if (exercise.kind === 'read-only') onPass(true);
   }, [exercise.id, exercise.kind, onPass]);
@@ -38,7 +37,6 @@ function ExerciseContent({
           showLineNumbers
         />
       );
-
     case 'drag-blocks':
       return (
         <BlockWorkspace
@@ -48,7 +46,6 @@ function ExerciseContent({
           resetKey={resetKey}
         />
       );
-
     case 'fill-blanks':
       return (
         <FillBlanksEditor
@@ -58,7 +55,6 @@ function ExerciseContent({
           resetKey={resetKey}
         />
       );
-
     case 'editable':
       return (
         <EditableCodePanel
@@ -70,7 +66,6 @@ function ExerciseContent({
           resetKey={resetKey}
         />
       );
-
     default:
       return <p className="text-muted-foreground font-mono text-sm">Unknown exercise type.</p>;
   }
@@ -119,19 +114,18 @@ interface PlaygroundRunnerProps {
 export function PlaygroundRunner({ lesson, onComplete }: PlaygroundRunnerProps) {
   const exercises = lesson.exercises;
 
-  const [exIdx,    setExIdx]    = useState(0);
-  const [passed,   setPassed]   = useState<Set<number>>(new Set());
-  const [isPassed, setIsPassed] = useState(false);
-  const [showHint, setShowHint] = useState(false);
-  const [showExpl, setShowExpl] = useState(false);
-  const [resetKey, setResetKey] = useState(0);
+  const [exIdx,        setExIdx]        = useState(0);
+  const [passed,       setPassed]       = useState<Set<number>>(new Set());
+  const [isPassed,     setIsPassed]     = useState(false);
+  const [showHint,     setShowHint]     = useState(false);
+  const [showExpl,     setShowExpl]     = useState(false);
+  const [resetKey,     setResetKey]     = useState(0);
   const [robotRunning, setRobotRunning] = useState(false);
 
   const robotRef = useRef<RobotPreviewHandle>(null);
-
   const exercise = exercises[exIdx];
+  const isLast   = exIdx === exercises.length - 1;
 
-  // Reset per-exercise state whenever the exercise index changes
   useEffect(() => {
     setIsPassed(exercise.kind === 'read-only');
     setShowHint(false);
@@ -165,183 +159,175 @@ export function PlaygroundRunner({ lesson, onComplete }: PlaygroundRunnerProps) 
     robotRef.current?.reset();
   }
 
-  function handleRun() {
-    robotRef.current?.run();
-  }
-
-  const isLast = exIdx === exercises.length - 1;
-
   return (
-    <div className="h-full flex flex-col gap-4">
+    <div className="h-full flex flex-col">
 
-      {/* ── Header card: question + actions ────────────────────────────── */}
-      <CornerCard size="sm" className="px-5 py-4 shrink-0">
-
-        {/* Top row: progress left / actions right */}
-        <div className="flex items-center justify-between gap-3 flex-wrap">
-          <div className="flex items-center gap-4">
-            <ProgressDots
-              total={exercises.length}
-              current={exIdx}
-              passed={passed}
-            />
-            <span className="font-mono text-[10px] text-muted-foreground/50 uppercase tracking-widest">
-              {exIdx + 1} / {exercises.length}
-            </span>
-            <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground/50 border border-border/30 rounded-sm px-2 py-0.5">
-              {exercise.kind === 'read-only'   && 'Read'}
-              {exercise.kind === 'drag-blocks' && 'Drag & Drop'}
-              {exercise.kind === 'fill-blanks' && 'Fill Blanks'}
-              {exercise.kind === 'editable'    && 'Edit Code'}
-            </span>
+      {/* ── Pinned action bar: always visible at top ───────────────────── */}
+      <div className="shrink-0 flex items-center justify-between gap-3 pb-3 border-b border-border/20 flex-wrap">
+        {/* Left: progress */}
+        <div className="flex items-center gap-3">
+          <ProgressDots total={exercises.length} current={exIdx} passed={passed} />
+          <span className="font-mono text-[10px] text-muted-foreground/50 uppercase tracking-widest">
+            {exIdx + 1} / {exercises.length}
+          </span>
+          <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground/50 border border-border/30 rounded-sm px-2 py-0.5">
+            {exercise.kind === 'read-only'   && 'Read'}
+            {exercise.kind === 'drag-blocks' && 'Drag & Drop'}
+            {exercise.kind === 'fill-blanks' && 'Fill Blanks'}
+            {exercise.kind === 'editable'    && 'Edit Code'}
+          </span>
+          <AnimatePresence>
             {isPassed && (
               <motion.span
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 0, scale: 0.4 }}
                 animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.4 }}
                 className="text-emerald-400"
                 aria-label="Exercise passed"
               >
                 <CheckCircle2 className="h-4 w-4" />
               </motion.span>
             )}
-          </div>
-
-          {/* Action buttons — top right */}
-          <div className="flex items-center gap-2">
-            {exercise.hint && (
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={() => setShowHint((v) => !v)}
-                className="font-mono text-xs uppercase tracking-widest rounded-sm text-amber-400/70 hover:text-amber-400 hover:bg-amber-400/5 px-3 h-8"
-              >
-                <Lightbulb className="h-3.5 w-3.5 mr-1.5" aria-hidden />
-                {showHint ? 'Hide Hint' : 'Hint'}
-              </Button>
-            )}
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={handleReset}
-              className="font-mono text-xs uppercase tracking-widest rounded-sm text-muted-foreground/60 hover:text-muted-foreground hover:bg-muted/10 px-3 h-8"
-            >
-              <RotateCcw className="h-3.5 w-3.5 mr-1.5" aria-hidden />
-              Reset
-            </Button>
-            <Button
-              size="sm"
-              onClick={handleNext}
-              disabled={!isPassed}
-              className={cn(
-                'font-mono text-xs uppercase tracking-widest rounded-sm px-5 h-8',
-                'bg-primary text-primary-foreground hover:brightness-110',
-                'disabled:opacity-25 transition-all',
-                isPassed && 'shadow-[0_0_16px_rgba(0,220,255,0.25)]',
-              )}
-            >
-              {isLast ? 'Finish' : 'Next'}
-              <ChevronRight className="h-3.5 w-3.5 ml-1.5" aria-hidden />
-            </Button>
-          </div>
-        </div>
-
-        {/* Question text */}
-        <h2 className="font-mono text-base font-bold uppercase tracking-wide mt-3 text-foreground">
-          {exercise.title}
-        </h2>
-        <p className="text-sm text-muted-foreground leading-relaxed mt-1">
-          {exercise.description}
-        </p>
-
-        {/* Hint panel (inline, below description) */}
-        <AnimatePresence>
-          {showHint && exercise.hint && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="overflow-hidden mt-3"
-            >
-              <div className="flex items-start gap-3 rounded-sm border border-amber-400/20 bg-amber-400/5 px-4 py-3">
-                <Lightbulb className="h-4 w-4 text-amber-400 mt-0.5 shrink-0" aria-hidden />
-                <p className="font-mono text-xs text-amber-300/80 leading-relaxed">
-                  {exercise.hint}
-                </p>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Explanation panel (shown after passing) */}
-        <AnimatePresence>
-          {showExpl && exercise.explanation && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="overflow-hidden mt-3"
-            >
-              <div className="flex items-start gap-3 rounded-sm border border-primary/20 bg-primary/5 px-4 py-3">
-                <span className="text-primary text-lg shrink-0" aria-hidden>💡</span>
-                <p className="font-mono text-xs text-primary/80 leading-relaxed">
-                  {exercise.explanation}
-                </p>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-      </CornerCard>
-
-      {/* ── Body: exercise widget + robot preview (no scroll) ──────────── */}
-      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-5 items-start">
-
-        {/* Exercise widget fills remaining height */}
-        <div className="h-full">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`${exIdx}-${resetKey}`}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2 }}
-              className="h-full"
-            >
-              <ExerciseContent
-                exercise={exercise}
-                onPass={handlePass}
-                resetKey={resetKey}
-              />
-            </motion.div>
           </AnimatePresence>
         </div>
 
-        {/* Robot preview panel */}
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-full max-w-[260px]">
-            <p className="font-mono text-[10px] text-muted-foreground/40 uppercase tracking-widest mb-2 text-center">
-              Robot Preview
+        {/* Right: Hint + Reset + Next */}
+        <div className="flex items-center gap-2">
+          {exercise.hint && (
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => setShowHint((v) => !v)}
+              className="font-mono text-xs uppercase tracking-widest rounded-sm text-amber-400/70 hover:text-amber-400 hover:bg-amber-400/5 px-3 h-8"
+            >
+              <Lightbulb className="h-3.5 w-3.5 mr-1.5" aria-hidden />
+              {showHint ? 'Hide Hint' : 'Hint'}
+            </Button>
+          )}
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={handleReset}
+            className="font-mono text-xs uppercase tracking-widest rounded-sm text-muted-foreground/60 hover:text-muted-foreground hover:bg-muted/10 px-3 h-8"
+          >
+            <RotateCcw className="h-3.5 w-3.5 mr-1.5" aria-hidden />
+            Reset
+          </Button>
+          <Button
+            size="sm"
+            onClick={handleNext}
+            disabled={!isPassed}
+            className={cn(
+              'font-mono text-xs uppercase tracking-widest rounded-sm px-5 h-8',
+              'bg-primary text-primary-foreground hover:brightness-110',
+              'disabled:opacity-25 transition-all',
+              isPassed && 'shadow-[0_0_16px_rgba(0,220,255,0.25)]',
+            )}
+          >
+            {isLast ? 'Finish' : 'Next'}
+            <ChevronRight className="h-3.5 w-3.5 ml-1.5" aria-hidden />
+          </Button>
+        </div>
+      </div>
+
+      {/* ── Scrollable body: question + exercise + robot ────────────────── */}
+      <div className="flex-1 min-h-0 overflow-y-auto">
+        <div className="pt-4 flex flex-col gap-4">
+
+          {/* Question card */}
+          <CornerCard size="sm" className="px-5 py-4">
+            <h2 className="font-mono text-base font-bold uppercase tracking-wide text-foreground">
+              {exercise.title}
+            </h2>
+            <p className="text-sm text-muted-foreground leading-relaxed mt-1">
+              {exercise.description}
             </p>
-            <RobotPreviewCanvas
-              ref={robotRef}
-              moves={exercise.robotBehavior}
-              onRunningChange={setRobotRunning}
-            />
+
+            {/* Hint panel */}
+            <AnimatePresence>
+              {showHint && exercise.hint && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  className="overflow-hidden mt-3"
+                >
+                  <div className="flex items-start gap-3 rounded-sm border border-amber-400/20 bg-amber-400/5 px-4 py-3">
+                    <Lightbulb className="h-4 w-4 text-amber-400 mt-0.5 shrink-0" aria-hidden />
+                    <p className="font-mono text-xs text-amber-300/80 leading-relaxed">
+                      {exercise.hint}
+                    </p>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* Explanation panel */}
+            <AnimatePresence>
+              {showExpl && exercise.explanation && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  className="overflow-hidden mt-3"
+                >
+                  <div className="flex items-start gap-3 rounded-sm border border-primary/20 bg-primary/5 px-4 py-3">
+                    <span className="text-primary text-lg shrink-0" aria-hidden>💡</span>
+                    <p className="font-mono text-xs text-primary/80 leading-relaxed">
+                      {exercise.explanation}
+                    </p>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </CornerCard>
+
+          {/* Exercise widget + robot preview side by side */}
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-5 items-start">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`${exIdx}-${resetKey}`}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2 }}
+              >
+                <ExerciseContent
+                  exercise={exercise}
+                  onPass={handlePass}
+                  resetKey={resetKey}
+                />
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Robot preview */}
+            <div className="flex flex-col items-center gap-3">
+              <div className="w-full max-w-[260px]">
+                <p className="font-mono text-[10px] text-muted-foreground/40 uppercase tracking-widest mb-2 text-center">
+                  Robot Preview
+                </p>
+                <RobotPreviewCanvas
+                  ref={robotRef}
+                  moves={exercise.robotBehavior}
+                  onRunningChange={setRobotRunning}
+                />
+              </div>
+              <Button
+                onClick={() => robotRef.current?.run()}
+                disabled={robotRunning || !exercise.robotBehavior?.length}
+                className={cn(
+                  'w-full max-w-[260px] font-mono text-xs uppercase tracking-widest rounded-sm h-9',
+                  'bg-primary/15 border border-primary/40 text-primary hover:bg-primary/25 hover:border-primary/60',
+                  'disabled:opacity-30 transition-all',
+                )}
+                variant="ghost"
+              >
+                <Play className="h-3.5 w-3.5 mr-2" aria-hidden />
+                {robotRunning ? 'Running…' : 'Run'}
+              </Button>
+            </div>
           </div>
 
-          <Button
-            onClick={handleRun}
-            disabled={robotRunning || !exercise.robotBehavior?.length}
-            className={cn(
-              'w-full max-w-[260px] font-mono text-xs uppercase tracking-widest rounded-sm h-9',
-              'bg-primary/15 border border-primary/40 text-primary hover:bg-primary/25 hover:border-primary/60',
-              'disabled:opacity-30 transition-all',
-            )}
-            variant="ghost"
-          >
-            <Play className="h-3.5 w-3.5 mr-2" aria-hidden />
-            {robotRunning ? 'Running…' : 'Run'}
-          </Button>
         </div>
       </div>
 
