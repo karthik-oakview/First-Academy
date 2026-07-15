@@ -15,7 +15,6 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { SectionDivider } from '@/components/SectionDivider';
 import { CornerCard }     from '@/components/CornerCard';
 import { useProgress }    from '@/hooks/useProgress';
 import { useStudioProgress } from './useStudioProgress';
@@ -183,23 +182,14 @@ export function StudioRunner({ lesson }: { lesson: StudioLesson }) {
   return (
     <div className="h-full flex flex-col gap-3">
 
-      {/* Section label (pinned) */}
-      <div className="shrink-0">
-        <SectionDivider label={`${lesson.title} — ${lesson.missionId}`} />
-      </div>
-
-      {/* Phase pipeline + intro banner (pinned, hidden once complete) */}
+      {/* Phase pipeline (pinned, hidden once complete) */}
       {phase !== 'complete' && (
-        <div className="shrink-0 flex flex-col gap-3">
-          <div className="flex items-center justify-between flex-wrap gap-3">
-            <PhasePipeline
-              phase={phase}
-              exIdx={exIdx}
-              totalEx={lesson.exercises.length}
-            />
-          </div>
-
-          {phase === 'exercises' && <IntroBanner lesson={lesson} />}
+        <div className="shrink-0">
+          <PhasePipeline
+            phase={phase}
+            exIdx={exIdx}
+            totalEx={lesson.exercises.length}
+          />
         </div>
       )}
 
