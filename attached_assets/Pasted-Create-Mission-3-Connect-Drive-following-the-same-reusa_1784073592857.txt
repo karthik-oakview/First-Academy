@@ -1,0 +1,168 @@
+Create Mission 3 – Connect & Drive following the same reusable architecture, UI style, and learning flow as Missions 1 and 2.
+
+Do not modify existing missions. Integrate Mission 3 with the existing Student Progress system, XP system, badges, mission unlocking, and localStorage.
+
+Mission Title
+
+Mission 3 – Connect & Drive
+
+Badge Awarded:
+
+🎮 Driver Ready
+
+XP Reward:
+
++100 XP
+
+Learning Objectives
+
+By the end of this mission students should understand:
+
+What the Driver Station (Driver Hub) is
+How the robot connects to the Driver Station
+The purpose of the gamepads
+What an OpMode is
+The difference between INIT and PLAY
+The basic TeleOp workflow
+Interactive Lesson
+
+Build the lesson as a sequence of interactive activities rather than static text.
+
+Step 1 – Meet the Driver Station
+
+Show an illustration of the Driver Hub/Driver Station.
+
+Explain:
+
+This is what drivers use during a match.
+It communicates wirelessly with the robot.
+
+Student clicks highlighted hotspots to learn each part.
+
+Step 2 – Gamepad Controls
+
+Display a gamepad diagram.
+
+Student clicks:
+
+Left joystick
+Right joystick
+A
+B
+X
+Y
+Triggers
+Bumpers
+
+Show a short explanation for each.
+
+Step 3 – Robot Connection
+
+Show:
+
+Driver Station
+
+↓
+
+Robot
+
+Student presses Connect.
+
+Animate the connection.
+
+Show status:
+
+🔴 Not Connected
+
+↓
+
+🟢 Connected
+
+Explain what happened.
+
+Step 4 – TeleOp Workflow Challenge
+
+Student must place these steps into the correct order:
+
+Connect to Robot
+Select TeleOp OpMode
+Press INIT
+Wait for Match Start
+Press PLAY
+Drive Robot
+
+Provide immediate feedback with explanations.
+
+Mission Check
+
+After the lesson, present a 5-question multiple-choice quiz.
+
+Show:
+
+One question at a time
+Four answer choices
+Immediate feedback
+Educational explanation
+Running score
+Quiz Questions
+
+1. What device do FTC drivers use to control the robot?
+
+Laptop
+Control Hub
+Battery
+✅ Driver Hub / Driver Station
+
+2. What button prepares the robot before the match begins?
+
+PLAY
+STOP
+RESET
+✅ INIT
+
+3. Which button actually starts the robot program?
+
+CONNECT
+INIT
+POWER
+✅ PLAY
+
+4. What is an OpMode?
+
+A battery type
+A robot motor
+A sensor
+✅ A robot program that the robot runs
+
+5. Before pressing PLAY, what should happen first?
+
+Disconnect the robot
+Turn off the Driver Station
+Remove the battery
+✅ Press INIT
+Review Answers
+
+If the student scores 3/5 or lower:
+
+Show Review Answers.
+Highlight the student's answer.
+Highlight the correct answer.
+Show educational explanations.
+Allow quiz retake.
+Mission Complete
+
+Award:
+
++100 XP
+Badge: 🎮 Driver Ready
+Unlock Mission 4
+
+Save progress using the existing Student Progress system.
+
+UI Requirements
+Reuse existing mission architecture.
+Maintain the cyber-tech visual theme.
+Use existing animations, transitions, cards, and typography.
+Keep the experience interactive.
+Avoid duplicate code.
+Do not break existing navigation or previous missions.

@@ -31,12 +31,14 @@ export interface ProgressState {
 const BADGE_CATALOG: Record<string, Badge> = {
   'robot-explorer': { id: 'robot-explorer', label: 'Robot Explorer', icon: '🤖' },
   'power-expert':   { id: 'power-expert',   label: 'Power Expert',   icon: '🔋' },
+  'driver-ready':   { id: 'driver-ready',   label: 'Driver Ready',   icon: '🎮' },
 };
 
 /** Badges awarded when a mission is completed */
 const MISSION_BADGES: Record<string, string[]> = {
   'MSN-001': ['robot-explorer'],
   'MSN-002': ['power-expert'],
+  'MSN-003': ['driver-ready'],
 };
 
 /** Which mission each mission unlocks on completion */

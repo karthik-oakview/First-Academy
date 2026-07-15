@@ -7,6 +7,7 @@ import { SectionDivider } from '@/components/SectionDivider';
 import { PageTransition } from '@/components/PageTransition';
 import { ComponentIdentificationChallenge } from '@/components/challenges/ComponentIdentificationChallenge';
 import { PowerYourRobotChallenge } from '@/components/challenges/PowerYourRobotChallenge';
+import { ConnectAndDriveChallenge } from '@/components/challenges/ConnectAndDriveChallenge';
 import { missions } from '@/data/missions';
 import {
   Wrench, Radio, Zap, Clock, ChevronLeft, PlayCircle, Circle, CheckCircle2,
@@ -66,8 +67,8 @@ function ChallengeScreen({ missionId }: { missionId: string }) {
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 selection:text-primary">
       <MissionNav missionId={mission.id} label={mission.id} />
       <main className="container mx-auto px-4 sm:px-6 py-5 max-w-5xl">
-        {missionId === 'MSN-002'
-          ? <PowerYourRobotChallenge />
+        {missionId === 'MSN-002' ? <PowerYourRobotChallenge />
+          : missionId === 'MSN-003' ? <ConnectAndDriveChallenge />
           : <ComponentIdentificationChallenge />}
       </main>
     </div>
