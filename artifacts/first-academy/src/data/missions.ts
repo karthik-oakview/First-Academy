@@ -89,6 +89,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-006',
+    title: 'Programming Academy',
+    description:
+      'Write your first real FTC Java code! Learn how OpModes work, use the gamepad API, ' +
+      'build an autonomous sequence, and tune motor power — all through interactive coding exercises.',
+    xp: 200,
+    difficulty: 'Intermediate',
+    estimatedTime: '50 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Understand the structure of a LinearOpMode' },
+      { id: 2, label: 'Use annotations to register TeleOp and Autonomous programs' },
+      { id: 3, label: 'Drive motors using hardwareMap and setPower()' },
+      { id: 4, label: 'Read gamepad input for tank drive control' },
+      { id: 5, label: 'Build a timed autonomous sequence' },
+      { id: 6, label: 'Pass the Programming Mission Check quiz' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:

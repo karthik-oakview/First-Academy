@@ -1,1 +1,2 @@
 - [First Academy architecture](first-academy-arch.md) — Vite+React+Wouter+Tailwind+Framer Motion; missions.ts is the single source of truth; progress via ProgressContext/localStorage.
+- [Programming Playground framework](playground-framework.md) — 7-file reusable system under src/components/playground/; new lessons are pure data files; MSN-006 is the first consumer.

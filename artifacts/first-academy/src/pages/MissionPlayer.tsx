@@ -9,6 +9,7 @@ import { ComponentIdentificationChallenge } from '@/components/challenges/Compon
 import { PowerYourRobotChallenge } from '@/components/challenges/PowerYourRobotChallenge';
 import { ConnectAndDriveChallenge } from '@/components/challenges/ConnectAndDriveChallenge';
 import { DrivingAcademyChallenge } from '@/components/challenges/DrivingAcademyChallenge';
+import { ProgrammingAcademyChallenge } from '@/components/challenges/ProgrammingAcademyChallenge';
 import { missions } from '@/data/missions';
 import {
   Wrench, Radio, Zap, Clock, ChevronLeft, PlayCircle, Circle, CheckCircle2,
@@ -71,6 +72,7 @@ function ChallengeScreen({ missionId }: { missionId: string }) {
         {missionId === 'MSN-002' ? <PowerYourRobotChallenge />
           : missionId === 'MSN-003' ? <ConnectAndDriveChallenge />
           : missionId === 'MSN-004' ? <DrivingAcademyChallenge />
+          : missionId === 'MSN-006' ? <ProgrammingAcademyChallenge />
           : <ComponentIdentificationChallenge />}
       </main>
     </div>
