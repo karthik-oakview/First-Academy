@@ -29,9 +29,10 @@ export interface ProgressState {
 // ─── Static mission data ──────────────────────────────────────────────────────
 
 const BADGE_CATALOG: Record<string, Badge> = {
-  'robot-explorer': { id: 'robot-explorer', label: 'Robot Explorer', icon: '🤖' },
-  'power-expert':   { id: 'power-expert',   label: 'Power Expert',   icon: '🔋' },
-  'driver-ready':   { id: 'driver-ready',   label: 'Driver Ready',   icon: '🎮' },
+  'robot-explorer':  { id: 'robot-explorer',  label: 'Robot Explorer',  icon: '🤖' },
+  'power-expert':    { id: 'power-expert',    label: 'Power Expert',    icon: '🔋' },
+  'driver-ready':    { id: 'driver-ready',    label: 'Driver Ready',    icon: '🎮' },
+  'driver-operator': { id: 'driver-operator', label: 'Driver Operator', icon: '🏎' },
 };
 
 /** Badges awarded when a mission is completed */
@@ -39,6 +40,7 @@ const MISSION_BADGES: Record<string, string[]> = {
   'MSN-001': ['robot-explorer'],
   'MSN-002': ['power-expert'],
   'MSN-003': ['driver-ready'],
+  'MSN-004': ['driver-operator'],
 };
 
 /** Which mission each mission unlocks on completion */
