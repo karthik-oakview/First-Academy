@@ -256,23 +256,27 @@ export function updateRobotPhysics(
   dt:    number,
 ) {
   const FORWARD = 24;
-  const REVERSE = 12;
+  const REVERSE = 13;
   const TURN    = 130;
-  const LERP    = 1 - Math.pow(0.05, dt);
+  // Fast ramp-up (~50 ms to full speed) — feels immediately responsive
+  const ACCEL   = Math.min(1, 20 * dt);
+  // Slower ramp-down when key released — smooth glide to stop
+  const DECEL   = Math.pow(0.80, dt * 60);
 
   const fwd   = keys.has('ArrowUp')    || keys.has('w') || keys.has('W') || touch.up;
   const back  = keys.has('ArrowDown')  || keys.has('s') || keys.has('S') || touch.down;
   const left  = keys.has('ArrowLeft')  || keys.has('a') || keys.has('A') || touch.left;
   const right = keys.has('ArrowRight') || keys.has('d') || keys.has('D') || touch.right;
 
-  const tFwd = fwd ? FORWARD : back ? -REVERSE : 0;
-  const tAng = right ? TURN  : left ? -TURN    : 0;
+  // Forward / reverse
+  if (fwd)        robot.vForward += (FORWARD  - robot.vForward) * ACCEL;
+  else if (back)  robot.vForward += (-REVERSE - robot.vForward) * ACCEL;
+  else            robot.vForward *= DECEL;
 
-  robot.vForward += (tFwd - robot.vForward) * LERP;
-  robot.vAngular += (tAng - robot.vAngular) * LERP;
-
-  if (!fwd && !back)   robot.vForward *= Math.pow(0.88, dt * 60);
-  if (!left && !right) robot.vAngular *= Math.pow(0.86, dt * 60);
+  // Turning — only apply angular velocity when moving
+  const tAng = right ? TURN : left ? -TURN : 0;
+  if (right || left) robot.vAngular += (tAng - robot.vAngular) * ACCEL;
+  else               robot.vAngular *= DECEL;
 
   const rad    = robot.angle * (Math.PI / 180);
   robot.x     += Math.sin(rad) * robot.vForward * dt;

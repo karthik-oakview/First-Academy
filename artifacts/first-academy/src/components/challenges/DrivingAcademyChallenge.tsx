@@ -399,7 +399,7 @@ function ReviewScreen({
         const given   = answers[qi];
         const correct = given === q.correctIndex;
         return (
-          <CornerCard key={qi} size="sm" accent={correct ? 'cyan' : 'red'}>
+          <CornerCard key={qi} size="sm" accent={correct ? 'primary' : 'muted'}>
             <p className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Q{qi + 1}</p>
             <p className="font-semibold text-sm leading-snug mb-3">{q.question}</p>
             <div className="space-y-1.5">

@@ -126,14 +126,6 @@ export function DrivingSimulator({
 
   // ── Notify parent once ───────────────────────────────────────────────────
 
-  const notifyComplete = useCallback(() => {
-    if (completedRef.current) return;
-    completedRef.current = true;
-    setRunning(false);
-    const r = runtimeRef.current;
-    onComplete({ collisions: r.collisions, timeSeconds: r.timeElapsed });
-  }, [onComplete]);
-
   // ── Game loop ────────────────────────────────────────────────────────────
 
   useGameLoop((dt, now) => {
@@ -161,10 +153,12 @@ export function DrivingSimulator({
       setHud(makeSnapshot(runtime));
     }
 
-    // Completion — delay 400ms so last draw is visible
+    // Completion — fire once, then stop loop + notify parent
     if (runtime.complete && !completedRef.current) {
-      completedRef.current = true; // guard against double fire
-      setTimeout(() => notifyComplete(), 900);
+      completedRef.current = true;
+      setRunning(false);
+      const r = runtimeRef.current;
+      setTimeout(() => onComplete({ collisions: r.collisions, timeSeconds: r.timeElapsed }), 900);
     }
   }, running);
 
