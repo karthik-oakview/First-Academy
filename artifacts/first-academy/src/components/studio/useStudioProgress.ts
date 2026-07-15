@@ -62,31 +62,27 @@ export interface StudioProgressActions {
  * - Saves on every relevant state change.
  * - Clears the save when the lesson reaches 'complete' (mission completion is
  *   separately tracked by ProgressContext under fa_progress_v2).
- * - If isAlreadyComplete is true, boots straight into 'complete' phase.
+ * - Always starts from 'exercises' if no save exists, so replay works correctly
+ *   for missions that have already been completed.
  */
 export function useStudioProgress(
   missionId: string,
-  isAlreadyComplete: boolean,
 ): StudioProgressState & StudioProgressActions {
 
   const [phase, setPhaseRaw] = useState<StudioPhase>(() => {
-    if (isAlreadyComplete) return 'complete';
     return loadSaved(missionId)?.phase ?? 'exercises';
   });
 
   const [exIdx, setExIdxRaw] = useState<number>(() => {
-    if (isAlreadyComplete) return 0;
     return loadSaved(missionId)?.exIdx ?? 0;
   });
 
   const [passedSet, setPassedSet] = useState<Set<number>>(() => {
-    if (isAlreadyComplete) return new Set();
     const saved = loadSaved(missionId);
     return new Set<number>(saved?.passedSet ?? []);
   });
 
   const [answers, setAnswersRaw] = useState<boolean[]>(() => {
-    if (isAlreadyComplete) return [];
     return loadSaved(missionId)?.answers ?? [];
   });
 

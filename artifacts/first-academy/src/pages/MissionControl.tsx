@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import { motion, type Variants } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import {
   Terminal, Wrench, Zap, Shield, Star, Radio,
   Target, Award, RotateCcw, AlertTriangle, X,
+  Code2, ChevronRight, CheckCircle, Lock, PlayCircle,
 } from 'lucide-react';
 import { MissionCard } from '@/components/MissionCard';
 import { CornerCard } from '@/components/CornerCard';
@@ -12,6 +13,9 @@ import { SectionDivider } from '@/components/SectionDivider';
 import { PageTransition } from '@/components/PageTransition';
 import { missions } from '@/data/missions';
 import { useProgress } from '@/context/ProgressContext';
+
+// Mission IDs that belong to the Programming Academy hub (hidden from main list)
+const PROGRAMMING_IDS = new Set(['MSN-007', 'MSN-006']);
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -26,12 +30,30 @@ const staggerContainer: Variants = {
 const XP_PER_LEVEL = 500;
 
 export default function MissionControl() {
+  const [, navigate] = useLocation();
   const {
     xp, completedMissions, badges, currentObjective,
     getMissionStatus, resetProgress, storageError, dismissStorageError,
   } = useProgress();
 
   const [confirmReset, setConfirmReset] = useState(false);
+
+  // Missions shown directly in the main list (excludes programming hub missions)
+  const mainMissions = missions.filter(m => !PROGRAMMING_IDS.has(m.id));
+
+  // Programming Academy group summary
+  const programmingMissions = missions.filter(m => PROGRAMMING_IDS.has(m.id));
+  const progCompleted = programmingMissions.filter(m => completedMissions.includes(m.id)).length;
+  const progTotal     = programmingMissions.length;
+  const progXP        = programmingMissions.reduce((s, m) => s + m.xp, 0);
+  // Group is "unlocked" if any lesson in it is unlocked or completed
+  const progUnlocked  = programmingMissions.some(m => {
+    const s = getMissionStatus(m.id);
+    return s !== 'locked';
+  });
+  const progAllDone   = progCompleted === progTotal;
+  // Insert position: after MSN-004 in the display list (index 3)
+  const PROG_INSERT_AFTER = 'MSN-004';
 
   const level       = 1 + Math.floor(xp / XP_PER_LEVEL);
   const xpIntoLevel = xp % XP_PER_LEVEL;
@@ -278,12 +300,111 @@ export default function MissionControl() {
                 </span>
               </div>
               <div className="flex flex-col gap-4" role="list" aria-label="Mission list">
-                {missions.map((mission) => (
-                  <MissionCard
-                    key={mission.id}
-                    mission={mission}
-                    status={getMissionStatus(mission.id)}
-                  />
+                {mainMissions.map((mission) => (
+                  <div key={mission.id}>
+                    <MissionCard
+                      mission={mission}
+                      status={getMissionStatus(mission.id)}
+                    />
+                    {/* Programming Academy group card — inserted after MSN-004 */}
+                    {mission.id === PROG_INSERT_AFTER && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 16 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: '-60px' }}
+                        transition={{ type: 'spring', stiffness: 100, damping: 20 }}
+                        className="mt-4"
+                        role="listitem"
+                      >
+                        <CornerCard className={!progUnlocked ? 'opacity-60' : progAllDone ? '!border-emerald-400/20 !bg-emerald-400/[0.03]' : 'hover:!border-primary/50'}>
+                          {progAllDone && (
+                            <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-emerald-400/50" aria-hidden />
+                          )}
+                          <div className="absolute top-3 right-4 font-mono text-[10px] text-muted-foreground/30 tracking-wider" aria-hidden>
+                            TRACK
+                          </div>
+                          <div className="relative z-10 p-4 sm:p-6 flex flex-col gap-4">
+                            {/* Badges */}
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span className="inline-flex items-center rounded-sm border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-[10px] text-primary uppercase tracking-widest">
+                                Programming
+                              </span>
+                              <span className={`inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest ${
+                                progAllDone   ? 'text-emerald-400' :
+                                progUnlocked  ? 'text-primary' :
+                                               'text-muted-foreground/40'
+                              }`}>
+                                {progAllDone  ? <CheckCircle className="h-3 w-3" /> :
+                                 progUnlocked ? <PlayCircle  className="h-3 w-3" /> :
+                                                <Lock        className="h-3 w-3" />}
+                                {progAllDone ? 'Completed' : progUnlocked ? `${progCompleted}/${progTotal} lessons` : 'Locked'}
+                              </span>
+                            </div>
+
+                            {/* Title + description */}
+                            <div>
+                              <div className="flex items-center gap-2 mb-2">
+                                <Code2 className="h-4 w-4 text-primary" aria-hidden />
+                                <h3 className="font-mono text-base sm:text-lg font-bold uppercase tracking-wider">
+                                  Programming Academy
+                                </h3>
+                              </div>
+                              <p className="text-sm text-muted-foreground leading-relaxed">
+                                Learn to think like a programmer and write real FTC Java code.
+                                Contains {progTotal} lessons — complete them in order.
+                              </p>
+                            </div>
+
+                            {/* Sub-lesson previews */}
+                            <div className="flex flex-col gap-1.5 pl-1">
+                              {programmingMissions.map((pm, i) => {
+                                const s = getMissionStatus(pm.id);
+                                return (
+                                  <div key={pm.id} className="flex items-center gap-2 font-mono text-xs text-muted-foreground/50">
+                                    <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${
+                                      s === 'completed'   ? 'bg-emerald-400' :
+                                      s !== 'locked'      ? 'bg-primary animate-pulse' :
+                                                            'bg-border/40'
+                                    }`} aria-hidden />
+                                    <span className={s === 'completed' ? 'text-emerald-400/70 line-through' : s !== 'locked' ? 'text-primary/70' : ''}>
+                                      P{i + 1} — {pm.title}
+                                    </span>
+                                    <span className="text-muted-foreground/30">· {pm.xp} XP</span>
+                                  </div>
+                                );
+                              })}
+                            </div>
+
+                            {/* Meta + action */}
+                            <div className="flex items-center justify-between flex-wrap gap-3 pt-1">
+                              <div className="flex items-center gap-1.5">
+                                <Zap className={`h-3.5 w-3.5 ${progAllDone ? 'text-emerald-400' : 'text-primary'}`} aria-hidden />
+                                <span className={`font-mono text-xs font-medium ${progAllDone ? 'text-emerald-400' : 'text-primary'}`}>
+                                  {progAllDone ? progXP : `${programmingMissions.filter(m => completedMissions.includes(m.id)).reduce((s, m) => s + m.xp, 0)} / ${progXP}`} XP
+                                  {progAllDone && ' ✓'}
+                                </span>
+                              </div>
+                              <Button
+                                size="sm"
+                                variant={progAllDone ? 'outline' : !progUnlocked ? 'outline' : 'default'}
+                                className={
+                                  progAllDone
+                                    ? 'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm border-emerald-400/30 text-emerald-400/80 hover:border-emerald-400/60 hover:bg-emerald-400/10'
+                                    : !progUnlocked
+                                      ? 'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm border-border/30 text-muted-foreground/50 hover:border-primary/40 hover:text-primary/70 hover:bg-primary/5'
+                                      : 'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm bg-primary text-primary-foreground hover:brightness-110 hover:shadow-[0_0_18px_rgba(0,255,255,0.35)]'
+                                }
+                                onClick={() => navigate('/programming-academy')}
+                              >
+                                {progAllDone ? 'Review' : !progUnlocked ? 'Preview' : progCompleted > 0 ? 'Continue' : 'Enter Academy'}
+                                <ChevronRight className="h-3.5 w-3.5 ml-1.5" aria-hidden />
+                              </Button>
+                            </div>
+                          </div>
+                        </CornerCard>
+                      </motion.div>
+                    )}
+                  </div>
                 ))}
               </div>
             </motion.div>

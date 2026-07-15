@@ -3,15 +3,14 @@
 // Owns: hint visibility, explanation visibility, resetKey, robot running state.
 // Owned by parent: exIdx, passedSet (persisted via useStudioProgress).
 
-import { useState, useRef, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { CornerCard } from '@/components/CornerCard';
-import { RobotPreviewCanvas, type RobotPreviewHandle } from '@/components/playground/RobotPreviewCanvas';
 import { ExerciseContent } from './ExerciseContent';
 import type { Exercise } from '@/components/playground/types';
 import {
-  Play, RotateCcw, Lightbulb, ChevronRight, CheckCircle2,
+  RotateCcw, Lightbulb, ChevronRight, CheckCircle2,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -82,13 +81,10 @@ export function ExerciseRunner({
   const isLast   = exIdx === exercises.length - 1;
 
   // ── Local state (not persisted — cheap to re-derive) ──────────────────────
-  const [isPassed,      setIsPassed]      = useState(() => passedSet.has(exIdx) || exercise.kind === 'read-only');
-  const [showHint,      setShowHint]      = useState(false);
-  const [showExpl,      setShowExpl]      = useState(false);
-  const [resetKey,      setResetKey]      = useState(0);
-  const [robotRunning,  setRobotRunning]  = useState(false);
-
-  const robotRef = useRef<RobotPreviewHandle>(null);
+  const [isPassed,  setIsPassed]  = useState(() => passedSet.has(exIdx) || exercise.kind === 'read-only');
+  const [showHint,  setShowHint]  = useState(false);
+  const [showExpl,  setShowExpl]  = useState(false);
+  const [resetKey,  setResetKey]  = useState(0);
 
   // Reset transient state whenever exercise changes
   useEffect(() => {
@@ -96,7 +92,6 @@ export function ExerciseRunner({
     setIsPassed(alreadyPassed);
     setShowHint(false);
     setShowExpl(alreadyPassed && !!exercise.explanation);
-    robotRef.current?.reset();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [exIdx]);
 
@@ -124,7 +119,6 @@ export function ExerciseRunner({
     setIsPassed(exercise.kind === 'read-only');
     setShowHint(false);
     setShowExpl(false);
-    robotRef.current?.reset();
   }
 
   // ── Render ────────────────────────────────────────────────────────────────
@@ -172,93 +166,61 @@ export function ExerciseRunner({
         </p>
       </CornerCard>
 
-      {/* ── Body: exercise left, robot right ──────────────────────────── */}
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-5 items-start">
-
-        {/* Left: exercise content + feedback panels */}
-        <div className="flex flex-col gap-4">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`${exIdx}-${resetKey}`}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.18 }}
-            >
-              <ExerciseContent
-                exercise={exercise}
-                onPass={handlePass}
-                resetKey={resetKey}
-              />
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Explanation (shown after passing) */}
-          <AnimatePresence>
-            {showExpl && exercise.explanation && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                className="overflow-hidden"
-              >
-                <div className="flex items-start gap-3 rounded-sm border border-primary/20 bg-primary/5 px-4 py-3">
-                  <span className="text-primary text-base shrink-0" aria-hidden>💡</span>
-                  <p className="font-mono text-xs text-primary/80 leading-relaxed">
-                    {exercise.explanation}
-                  </p>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* Hint */}
-          <AnimatePresence>
-            {showHint && exercise.hint && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                className="overflow-hidden"
-              >
-                <div className="flex items-start gap-3 rounded-sm border border-amber-400/20 bg-amber-400/5 px-4 py-3">
-                  <Lightbulb className="h-4 w-4 text-amber-400 mt-0.5 shrink-0" aria-hidden />
-                  <p className="font-mono text-xs text-amber-300/80 leading-relaxed">
-                    {exercise.hint}
-                  </p>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-
-        {/* Right: robot preview (sticky on desktop) */}
-        <div className="flex flex-col items-center gap-3 lg:sticky lg:top-20">
-          <div className="w-full max-w-[260px]">
-            <p className="font-mono text-[10px] text-muted-foreground/40 uppercase tracking-widest mb-2 text-center">
-              Robot Preview
-            </p>
-            <RobotPreviewCanvas
-              ref={robotRef}
-              moves={exercise.robotBehavior}
-              onRunningChange={setRobotRunning}
-            />
-          </div>
-
-          <Button
-            onClick={() => robotRef.current?.run()}
-            disabled={robotRunning || !exercise.robotBehavior?.length}
-            className={cn(
-              'w-full max-w-[260px] font-mono text-xs uppercase tracking-widest rounded-sm h-9',
-              'bg-primary/10 border border-primary/30 text-primary hover:bg-primary/20 hover:border-primary/50',
-              'disabled:opacity-30 transition-all',
-            )}
-            variant="ghost"
+      {/* ── Body: exercise content (full width) ───────────────────────── */}
+      <div className="flex flex-col gap-4">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`${exIdx}-${resetKey}`}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
           >
-            <Play className="h-3.5 w-3.5 mr-2" aria-hidden />
-            {robotRunning ? 'Running…' : 'Run'}
-          </Button>
-        </div>
+            <ExerciseContent
+              exercise={exercise}
+              onPass={handlePass}
+              resetKey={resetKey}
+            />
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Explanation (shown after passing) */}
+        <AnimatePresence>
+          {showExpl && exercise.explanation && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="overflow-hidden"
+            >
+              <div className="flex items-start gap-3 rounded-sm border border-primary/20 bg-primary/5 px-4 py-3">
+                <span className="text-primary text-base shrink-0" aria-hidden>💡</span>
+                <p className="font-mono text-xs text-primary/80 leading-relaxed">
+                  {exercise.explanation}
+                </p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Hint */}
+        <AnimatePresence>
+          {showHint && exercise.hint && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="overflow-hidden"
+            >
+              <div className="flex items-start gap-3 rounded-sm border border-amber-400/20 bg-amber-400/5 px-4 py-3">
+                <Lightbulb className="h-4 w-4 text-amber-400 mt-0.5 shrink-0" aria-hidden />
+                <p className="font-mono text-xs text-amber-300/80 leading-relaxed">
+                  {exercise.hint}
+                </p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* ── Footer controls ────────────────────────────────────────────── */}

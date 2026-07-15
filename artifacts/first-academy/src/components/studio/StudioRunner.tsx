@@ -137,13 +137,13 @@ function IntroBanner({ lesson }: { lesson: StudioLesson }) {
 // ─── StudioRunner ─────────────────────────────────────────────────────────────
 
 export function StudioRunner({ lesson }: { lesson: StudioLesson }) {
-  const { completeMission, isMissionComplete } = useProgress();
+  const { completeMission } = useProgress();
 
   // Persistent lesson state (backed by localStorage)
   const {
     phase, exIdx, passedSet, answers,
     setPhase, setExIdx, addPassed, setAnswers,
-  } = useStudioProgress(lesson.missionId, isMissionComplete(lesson.missionId));
+  } = useStudioProgress(lesson.missionId);
 
   // Quiz state (local — cheap to reset; quizKey forces QuestionCard re-mount on retake)
   const [quizKey, setQuizKey] = useState(0);

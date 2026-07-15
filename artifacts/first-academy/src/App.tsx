@@ -5,6 +5,7 @@ import NotFound from '@/pages/not-found';
 import Home from '@/pages/Home';
 import MissionControl from '@/pages/MissionControl';
 import MissionPlayer from '@/pages/MissionPlayer';
+import ProgrammingAcademy from '@/pages/ProgrammingAcademy';
 import { Route, Switch, Router as WouterRouter } from 'wouter';
 import { ProgressProvider } from '@/context/ProgressContext';
 
@@ -16,6 +17,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/mission-control" component={MissionControl} />
       <Route path="/mission-player" component={MissionPlayer} />
+      <Route path="/programming-academy" component={ProgrammingAcademy} />
       <Route component={NotFound} />
     </Switch>
   );
