@@ -1,0 +1,241 @@
+Create Mission 4 – Driving Academy as the first interactive robot driving simulator in First Academy.
+
+Continue using the existing mission architecture, Student Progress system, XP system, badges, mission unlocking, quizzes, review answers, and localStorage.
+
+Do not modify Missions 1–3.
+
+Maintain the existing cyber-tech UI, animations, typography, and reusable components.
+
+Mission Information
+
+Mission Title
+
+Driving Academy
+
+Badge:
+
+🏎 Driver Operator
+
+XP Reward:
+
++150 XP
+
+Unlock:
+
+Mission 5
+
+Learning Objectives
+
+By the end of this mission students should:
+
+Drive forward and backward
+Turn left and right
+Control speed
+Navigate around obstacles
+Park accurately
+Understand smooth driving techniques used during FTC matches
+Driving Simulator
+
+Create the first reusable Driving Simulator for First Academy.
+
+The simulator should display a top-down FTC-inspired practice field.
+
+Include:
+
+Robot
+Grid floor
+Checkpoints
+Obstacles (cones)
+Parking zone
+Collectible game elements
+
+Use simple vector-style graphics that match the existing cyber-tech theme.
+
+The simulator should work on desktop and mobile.
+
+Controls
+
+Desktop:
+
+W / A / S / D
+Arrow Keys
+
+Mobile:
+
+On-screen directional buttons
+
+Display a short tutorial before driving begins.
+
+Lesson 1 – Basic Driving
+
+Teach:
+
+Forward
+Reverse
+Left
+Right
+
+Challenge:
+
+Drive to a glowing checkpoint.
+
+Display:
+
+✓ Checkpoint Reached
+
+Lesson 2 – Precision Driving
+
+Add cones.
+
+Student drives through a path without hitting them.
+
+If a cone is hit:
+
+Show warning
+Increment collision counter
+Allow retry
+Lesson 3 – Collect Game Elements
+
+Place five game elements around the field.
+
+Student must collect all five.
+
+Display:
+
+Collected
+
+0 / 5
+
+Update in real time.
+
+Lesson 4 – Parking Challenge
+
+Highlight a parking zone.
+
+Student must stop completely inside it.
+
+Show Mission Complete.
+
+Driving Physics
+
+Keep movement simple but responsive.
+
+Requirements:
+
+Smooth movement
+Smooth turning
+Collision detection
+Stay inside field boundaries
+Consistent movement speed
+Responsive keyboard controls
+Responsive mobile controls
+
+Do not use a heavy physics engine.
+
+Mission Check
+
+After completing the simulator, present a 5-question multiple-choice quiz.
+
+Show:
+
+One question at a time
+Four answer choices
+Immediate educational feedback
+Running score
+Quiz Questions
+
+1. Why is smooth driving important during an FTC match?
+
+It looks cooler
+It uses less battery
+✅ It improves accuracy and reduces mistakes
+It makes the robot faster
+
+2. What should you do if you hit an obstacle?
+
+Continue driving as fast as possible
+Quit the match
+Turn off the robot
+✅ Slow down and carefully recover
+
+3. Which control is commonly used to drive an FTC robot?
+
+Keyboard only
+Touch screen only
+Voice commands
+✅ Gamepad joysticks
+
+4. Why is precision driving important?
+
+It saves battery
+✅ It helps score game elements accurately
+It increases Wi-Fi speed
+It changes robot programming
+
+5. Before a match, drivers should...
+
+Ignore practice
+Only watch other teams
+Turn off the Driver Station
+✅ Practice controlling the robot smoothly
+Review Answers
+
+If the student scores 3/5 or lower:
+
+Show Review Answers.
+Highlight the student's answer.
+Highlight the correct answer.
+Display educational explanations.
+Allow quiz retake.
+Mission Complete
+
+Award:
+
++150 XP
+🏎 Driver Operator badge
+Mark Mission 4 complete
+Unlock Mission 5
+
+Save all progress using the existing Student Progress system and localStorage.
+
+Reusable Simulator Architecture (Important)
+
+Build this as a reusable framework, not just a one-off mission.
+
+Create reusable components such as:
+
+DrivingSimulator
+RobotController
+GamepadControls
+MobileControls
+PracticeField
+Checkpoint
+Obstacle
+ParkingZone
+CollectibleGameElement
+CollisionManager
+MissionObjectives
+DrivingHUD
+
+Keep simulator logic separate from UI components.
+
+The simulator should support configuration through data rather than hardcoded values.
+
+For example:
+
+Different field layouts
+Different checkpoint locations
+Different obstacle placements
+Different objectives
+Different robot starting positions
+
+This architecture should allow future missions to reuse the same simulator with different configurations instead of duplicating code.
+
+Code Quality
+Follow React and TypeScript best practices.
+Keep components small and reusable.
+Avoid duplicate code.
+Use existing UI components where possible.
+Do not break existing missions or navigation.
+Maintain the existing cyber-tech design language.
+Keep the codebase organized and scalable for future missions.
