@@ -40,7 +40,7 @@ export function MissionCard({ mission, status: statusProp }: MissionCardProps) {
   const isCompleted   = currentStatus === 'completed';
 
   function goToMission() {
-    if (!isLocked) navigate(`/mission-player?id=${mission.id}`);
+    navigate(`/mission-player?id=${mission.id}`);
   }
 
   return (
@@ -120,10 +120,16 @@ export function MissionCard({ mission, status: statusProp }: MissionCardProps) {
           {/* CTA */}
           <div className="pt-1">
             {isLocked ? (
-              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground/40" aria-label="Mission locked. Complete previous missions to unlock.">
-                <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                Complete previous missions to unlock
-              </div>
+              <Button
+                size="sm" variant="outline"
+                className="h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm border-border/30 text-muted-foreground/50 hover:border-primary/40 hover:text-primary/70 hover:bg-primary/5 transition-all duration-300 group/btn"
+                onClick={goToMission}
+                aria-label={`Preview locked mission: ${mission.title}`}
+              >
+                <Lock className="mr-1.5 h-3 w-3" aria-hidden="true" />
+                Preview Mission
+                <ChevronRight className="ml-1.5 h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5" aria-hidden="true" />
+              </Button>
             ) : isCompleted ? (
               <div className="flex items-center gap-3">
                 <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-emerald-400/70" aria-label="Mission completed">
