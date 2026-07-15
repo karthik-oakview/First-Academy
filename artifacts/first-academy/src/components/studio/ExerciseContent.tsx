@@ -1,0 +1,75 @@
+// ─── ExerciseContent ─────────────────────────────────────────────────────────
+// Renders the correct interactive component for a given exercise kind.
+// Shared between PlaygroundRunner (legacy) and the new Studio.
+
+import { useEffect } from 'react';
+import { JavaHighlight }     from '@/components/playground/JavaHighlight';
+import { BlockWorkspace }    from '@/components/playground/BlockWorkspace';
+import { FillBlanksEditor }  from '@/components/playground/FillBlanksEditor';
+import { EditableCodePanel } from '@/components/playground/EditableCodePanel';
+import type { Exercise } from '@/components/playground/types';
+
+interface ExerciseContentProps {
+  exercise: Exercise;
+  /** Called with true when the student solves the exercise, false when reverted. */
+  onPass:   (passed: boolean) => void;
+  /** Increment to hard-reset the exercise (shuffles tray, clears blanks, etc.). */
+  resetKey: number;
+}
+
+export function ExerciseContent({ exercise, onPass, resetKey }: ExerciseContentProps) {
+  // read-only exercises auto-pass on mount / exercise change
+  useEffect(() => {
+    if (exercise.kind === 'read-only') onPass(true);
+  }, [exercise.id, exercise.kind, onPass]);
+
+  switch (exercise.kind) {
+    case 'read-only':
+      return (
+        <JavaHighlight
+          code={exercise.code ?? '// (no code)'}
+          highlightLines={exercise.highlightLines}
+          showLineNumbers
+        />
+      );
+
+    case 'drag-blocks':
+      return (
+        <BlockWorkspace
+          blocks={exercise.blocks ?? []}
+          solution={exercise.solution ?? []}
+          onPass={onPass}
+          resetKey={resetKey}
+        />
+      );
+
+    case 'fill-blanks':
+      return (
+        <FillBlanksEditor
+          codeTemplate={exercise.codeTemplate ?? ''}
+          blanks={exercise.blanks ?? {}}
+          onPass={onPass}
+          resetKey={resetKey}
+        />
+      );
+
+    case 'editable':
+      return (
+        <EditableCodePanel
+          code={exercise.code ?? ''}
+          editableLines={exercise.editableLines ?? []}
+          validatePattern={exercise.validatePattern ?? '.*'}
+          highlightLines={exercise.highlightLines}
+          onPass={onPass}
+          resetKey={resetKey}
+        />
+      );
+
+    default:
+      return (
+        <p className="font-mono text-sm text-muted-foreground/60 px-4 py-8 text-center">
+          Unknown exercise type.
+        </p>
+      );
+  }
+}
