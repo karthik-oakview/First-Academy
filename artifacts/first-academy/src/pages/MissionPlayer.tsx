@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { motion, type Variants } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { CornerCard } from '@/components/CornerCard';
+import { cn } from '@/lib/utils';
 import { SectionDivider } from '@/components/SectionDivider';
 import { PageTransition } from '@/components/PageTransition';
 import { ComponentIdentificationChallenge } from '@/components/challenges/ComponentIdentificationChallenge';
@@ -66,17 +67,43 @@ function MissionNav({ missionId, label }: { missionId: string; label: string }) 
 function ChallengeScreen({ missionId }: { missionId: string }) {
   const mission = missions.find((m) => m.id === missionId) ?? missions[0];
 
+  // Studio missions use a fixed viewport layout (no page scroll; exercises scroll internally).
+  // Other challenges use a normal scrollable page.
+  const isStudio = missionId === 'MSN-006' || missionId === 'MSN-007';
+
+  const challengeContent =
+    missionId === 'MSN-002' ? <PowerYourRobotChallenge />
+    : missionId === 'MSN-003' ? <ConnectAndDriveChallenge />
+    : missionId === 'MSN-004' ? <DrivingAcademyChallenge />
+    : missionId === 'MSN-006' ? <ProgrammingAcademyChallenge />
+    : missionId === 'MSN-007' ? <ThinkLikeAProgrammerChallenge />
+    : <ComponentIdentificationChallenge />;
+
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 selection:text-primary">
+    <div
+      className={cn(
+        'bg-background text-foreground selection:bg-primary/30 selection:text-primary',
+        isStudio ? 'h-dvh flex flex-col' : 'min-h-screen',
+      )}
+    >
       <MissionNav missionId={mission.id} label={mission.id} />
-      <main className="container mx-auto px-4 sm:px-6 py-5 max-w-5xl">
-        {missionId === 'MSN-002' ? <PowerYourRobotChallenge />
-          : missionId === 'MSN-003' ? <ConnectAndDriveChallenge />
-          : missionId === 'MSN-004' ? <DrivingAcademyChallenge />
-          : missionId === 'MSN-006' ? <ProgrammingAcademyChallenge />
-          : missionId === 'MSN-007' ? <ThinkLikeAProgrammerChallenge />
-          : <ComponentIdentificationChallenge />}
-      </main>
+
+      {isStudio ? (
+        /* Fixed-height shell: content fills remaining space, exercises scroll internally */
+        <main className="flex-1 min-h-0 overflow-hidden flex flex-col">
+          <div className="mx-auto px-4 sm:px-6 py-5 max-w-5xl w-full h-full flex flex-col">
+            {/* flex-1 + min-h-0 so h-full inside challenge fills computed height */}
+            <div className="flex-1 min-h-0">
+              {challengeContent}
+            </div>
+          </div>
+        </main>
+      ) : (
+        /* Standard scrollable page for non-studio challenges */
+        <main className="container mx-auto px-4 sm:px-6 py-5 max-w-5xl">
+          {challengeContent}
+        </main>
+      )}
     </div>
   );
 }

@@ -1,3 +1,4 @@
 - [First Academy architecture](first-academy-arch.md) — Vite+React+Wouter+Tailwind+Framer Motion; missions.ts is the single source of truth; progress via ProgressContext/localStorage.
+- [Viewport-fit layout pattern](viewport-fit-layout.md) — studio/playground challenge screens use h-dvh shell with pinned header+footer and internal scroll; non-studio briefing pages stay min-h-screen.
 - [Programming Playground framework](playground-framework.md) — 7-file reusable system under src/components/playground/; new lessons are pure data files; MSN-006 is the first consumer.
 - [Programming Studio framework](studio-framework.md) — 10-file multi-phase lesson environment under src/components/studio/; StudioRunner + StudioLesson are the only two imports a lesson needs.

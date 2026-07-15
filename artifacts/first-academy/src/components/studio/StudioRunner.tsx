@@ -181,14 +181,16 @@ export function StudioRunner({ lesson }: { lesson: StudioLesson }) {
 
   // ── Render ────────────────────────────────────────────────────────────────
   return (
-    <div className="flex flex-col gap-6">
+    <div className="h-full flex flex-col gap-3">
 
-      {/* Section label */}
-      <SectionDivider label={`${lesson.title} — ${lesson.missionId}`} />
+      {/* Section label (pinned) */}
+      <div className="shrink-0">
+        <SectionDivider label={`${lesson.title} — ${lesson.missionId}`} />
+      </div>
 
-      {/* Phase pipeline + intro banner (hidden once complete) */}
+      {/* Phase pipeline + intro banner (pinned, hidden once complete) */}
       {phase !== 'complete' && (
-        <>
+        <div className="shrink-0 flex flex-col gap-3">
           <div className="flex items-center justify-between flex-wrap gap-3">
             <PhasePipeline
               phase={phase}
@@ -198,102 +200,109 @@ export function StudioRunner({ lesson }: { lesson: StudioLesson }) {
           </div>
 
           {phase === 'exercises' && <IntroBanner lesson={lesson} />}
-        </>
+        </div>
       )}
 
-      {/* ── Main content (phase-gated) ──────────────────────────────────── */}
-      <AnimatePresence mode="wait">
+      {/* ── Main content area (fills remaining height) ───────────────────── */}
+      <div className="flex-1 min-h-0 overflow-hidden">
+        <AnimatePresence mode="wait">
 
-        {phase === 'exercises' && (
-          <motion.div
-            key="exercises"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <ExerciseRunner
-              exercises={lesson.exercises}
-              exIdx={exIdx}
-              passedSet={passedSet}
-              onExIdxChange={setExIdx}
-              onPassed={addPassed}
-              onComplete={handleExercisesComplete}
-            />
-          </motion.div>
-        )}
+          {phase === 'exercises' && (
+            <motion.div
+              key="exercises"
+              className="h-full"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+            >
+              <ExerciseRunner
+                exercises={lesson.exercises}
+                exIdx={exIdx}
+                passedSet={passedSet}
+                onExIdxChange={setExIdx}
+                onPassed={addPassed}
+                onComplete={handleExercisesComplete}
+              />
+            </motion.div>
+          )}
 
-        {phase === 'quiz' && (
-          <motion.div
-            key={`quiz-${quizKey}`}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-          >
-            <QuizModule
-              questions={lesson.quiz}
-              passThreshold={lesson.passThreshold}
-              qIndex={qIndex}
-              quizKey={quizKey}
-              onAnswer={handleAnswer}
-            />
-          </motion.div>
-        )}
+          {phase === 'quiz' && (
+            <motion.div
+              key={`quiz-${quizKey}`}
+              className="h-full overflow-y-auto"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+            >
+              <QuizModule
+                questions={lesson.quiz}
+                passThreshold={lesson.passThreshold}
+                qIndex={qIndex}
+                quizKey={quizKey}
+                onAnswer={handleAnswer}
+              />
+            </motion.div>
+          )}
 
-        {phase === 'results' && (
-          <motion.div
-            key="results"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-          >
-            <ResultsCard
-              score={score}
-              total={lesson.quiz.length}
-              passThreshold={lesson.passThreshold}
-              answers={answers}
-              xp={lesson.xp}
-              badgeEmoji={lesson.badgeEmoji}
-              badgeLabel={lesson.badgeLabel}
-              onReview={() => setPhase('review')}
-              onRetake={handleRetake}
-              onComplete={handleComplete}
-            />
-          </motion.div>
-        )}
+          {phase === 'results' && (
+            <motion.div
+              key="results"
+              className="h-full overflow-y-auto"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+            >
+              <ResultsCard
+                score={score}
+                total={lesson.quiz.length}
+                passThreshold={lesson.passThreshold}
+                answers={answers}
+                xp={lesson.xp}
+                badgeEmoji={lesson.badgeEmoji}
+                badgeLabel={lesson.badgeLabel}
+                onReview={() => setPhase('review')}
+                onRetake={handleRetake}
+                onComplete={handleComplete}
+              />
+            </motion.div>
+          )}
 
-        {phase === 'review' && (
-          <motion.div
-            key="review"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <ReviewPanel
-              questions={lesson.quiz}
-              answers={answers}
-              onBack={() => setPhase('results')}
-            />
-          </motion.div>
-        )}
+          {phase === 'review' && (
+            <motion.div
+              key="review"
+              className="h-full overflow-y-auto"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+            >
+              <ReviewPanel
+                questions={lesson.quiz}
+                answers={answers}
+                onBack={() => setPhase('results')}
+              />
+            </motion.div>
+          )}
 
-        {phase === 'complete' && (
-          <motion.div
-            key="complete"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <CompletionScreen
-              title={lesson.title}
-              xp={lesson.xp}
-              badgeEmoji={lesson.badgeEmoji}
-              badgeLabel={lesson.badgeLabel}
-              completionMessage={lesson.completionMessage}
-            />
-          </motion.div>
-        )}
+          {phase === 'complete' && (
+            <motion.div
+              key="complete"
+              className="h-full overflow-y-auto"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+            >
+              <CompletionScreen
+                title={lesson.title}
+                xp={lesson.xp}
+                badgeEmoji={lesson.badgeEmoji}
+                badgeLabel={lesson.badgeLabel}
+                completionMessage={lesson.completionMessage}
+              />
+            </motion.div>
+          )}
 
-      </AnimatePresence>
+        </AnimatePresence>
+      </div>
     </div>
   );
 }

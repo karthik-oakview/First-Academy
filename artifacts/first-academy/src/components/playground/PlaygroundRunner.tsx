@@ -172,10 +172,10 @@ export function PlaygroundRunner({ lesson, onComplete }: PlaygroundRunnerProps) 
   const isLast = exIdx === exercises.length - 1;
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="h-full flex flex-col">
 
-      {/* ── Header ─────────────────────────────────────────────── */}
-      <CornerCard size="sm" className="px-5 py-4">
+      {/* ── Header (pinned) ─────────────────────────────────────── */}
+      <CornerCard size="sm" className="px-5 py-4 shrink-0">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-4">
             <ProgressDots
@@ -215,97 +215,99 @@ export function PlaygroundRunner({ lesson, onComplete }: PlaygroundRunnerProps) 
         </p>
       </CornerCard>
 
-      {/* ── Body (2-column) ─────────────────────────────────────── */}
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-5 items-start">
+      {/* ── Body (scrollable, 2-column) ─────────────────────────── */}
+      <div className="flex-1 min-h-0 overflow-y-auto py-4">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-5 items-start">
 
-        {/* ── Left: exercise ──────────────────────────────────────── */}
-        <div className="flex flex-col gap-4">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`${exIdx}-${resetKey}`}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2 }}
-            >
-              <ExerciseContent
-                exercise={exercise}
-                onPass={handlePass}
-                resetKey={resetKey}
-              />
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Explanation (after passing) */}
-          <AnimatePresence>
-            {showExpl && exercise.explanation && (
+          {/* ── Left: exercise ────────────────────────────────────── */}
+          <div className="flex flex-col gap-4">
+            <AnimatePresence mode="wait">
               <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                className="overflow-hidden"
+                key={`${exIdx}-${resetKey}`}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2 }}
               >
-                <div className="flex items-start gap-3 rounded-sm border border-primary/20 bg-primary/5 px-4 py-3">
-                  <span className="text-primary text-lg shrink-0" aria-hidden>💡</span>
-                  <p className="font-mono text-xs text-primary/80 leading-relaxed">
-                    {exercise.explanation}
-                  </p>
-                </div>
+                <ExerciseContent
+                  exercise={exercise}
+                  onPass={handlePass}
+                  resetKey={resetKey}
+                />
               </motion.div>
-            )}
-          </AnimatePresence>
+            </AnimatePresence>
 
-          {/* Hint */}
-          <AnimatePresence>
-            {showHint && exercise.hint && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                className="overflow-hidden"
-              >
-                <div className="flex items-start gap-3 rounded-sm border border-amber-400/20 bg-amber-400/5 px-4 py-3">
-                  <Lightbulb className="h-4 w-4 text-amber-400 mt-0.5 shrink-0" aria-hidden />
-                  <p className="font-mono text-xs text-amber-300/80 leading-relaxed">
-                    {exercise.hint}
-                  </p>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+            {/* Explanation (after passing) */}
+            <AnimatePresence>
+              {showExpl && exercise.explanation && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  className="overflow-hidden"
+                >
+                  <div className="flex items-start gap-3 rounded-sm border border-primary/20 bg-primary/5 px-4 py-3">
+                    <span className="text-primary text-lg shrink-0" aria-hidden>💡</span>
+                    <p className="font-mono text-xs text-primary/80 leading-relaxed">
+                      {exercise.explanation}
+                    </p>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
-        {/* ── Right: robot preview ────────────────────────────────── */}
-        <div className="flex flex-col items-center gap-3 lg:sticky lg:top-20">
-          <div className="w-full max-w-[260px]">
-            <p className="font-mono text-[10px] text-muted-foreground/40 uppercase tracking-widest mb-2 text-center">
-              Robot Preview
-            </p>
-            <RobotPreviewCanvas
-              ref={robotRef}
-              moves={exercise.robotBehavior}
-              onRunningChange={setRobotRunning}
-            />
+            {/* Hint */}
+            <AnimatePresence>
+              {showHint && exercise.hint && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  className="overflow-hidden"
+                >
+                  <div className="flex items-start gap-3 rounded-sm border border-amber-400/20 bg-amber-400/5 px-4 py-3">
+                    <Lightbulb className="h-4 w-4 text-amber-400 mt-0.5 shrink-0" aria-hidden />
+                    <p className="font-mono text-xs text-amber-300/80 leading-relaxed">
+                      {exercise.hint}
+                    </p>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
-          <Button
-            onClick={handleRun}
-            disabled={robotRunning || !exercise.robotBehavior?.length}
-            className={cn(
-              'w-full max-w-[260px] font-mono text-xs uppercase tracking-widest rounded-sm h-9',
-              'bg-primary/15 border border-primary/40 text-primary hover:bg-primary/25 hover:border-primary/60',
-              'disabled:opacity-30 transition-all',
-            )}
-            variant="ghost"
-          >
-            <Play className="h-3.5 w-3.5 mr-2" aria-hidden />
-            {robotRunning ? 'Running…' : 'Run'}
-          </Button>
+          {/* ── Right: robot preview ──────────────────────────────── */}
+          <div className="flex flex-col items-center gap-3 lg:sticky lg:top-4">
+            <div className="w-full max-w-[260px]">
+              <p className="font-mono text-[10px] text-muted-foreground/40 uppercase tracking-widest mb-2 text-center">
+                Robot Preview
+              </p>
+              <RobotPreviewCanvas
+                ref={robotRef}
+                moves={exercise.robotBehavior}
+                onRunningChange={setRobotRunning}
+              />
+            </div>
+
+            <Button
+              onClick={handleRun}
+              disabled={robotRunning || !exercise.robotBehavior?.length}
+              className={cn(
+                'w-full max-w-[260px] font-mono text-xs uppercase tracking-widest rounded-sm h-9',
+                'bg-primary/15 border border-primary/40 text-primary hover:bg-primary/25 hover:border-primary/60',
+                'disabled:opacity-30 transition-all',
+              )}
+              variant="ghost"
+            >
+              <Play className="h-3.5 w-3.5 mr-2" aria-hidden />
+              {robotRunning ? 'Running…' : 'Run'}
+            </Button>
+          </div>
         </div>
       </div>
 
-      {/* ── Footer controls ─────────────────────────────────────── */}
-      <div className="flex items-center gap-3 pt-2 border-t border-border/20">
+      {/* ── Footer controls (always visible) ────────────────────── */}
+      <div className="shrink-0 flex items-center gap-3 pt-2 border-t border-border/20">
         {exercise.hint && (
           <Button
             size="sm"

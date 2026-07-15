@@ -371,12 +371,16 @@ export function ProgrammingAcademyChallenge() {
   // ── Render ────────────────────────────────────────────────────────────────
 
   return (
-    <div className="flex flex-col gap-6">
-      <SectionDivider label="Programming Academy — MSN-006" />
+    <div className="h-full flex flex-col gap-3">
 
-      {/* Intro banner */}
+      {/* Section label (pinned) */}
+      <div className="shrink-0">
+        <SectionDivider label="Programming Academy — MSN-006" />
+      </div>
+
+      {/* Intro banner (pinned, exercises phase only) */}
       {phase === 'exercises' && (
-        <CornerCard size="sm">
+        <CornerCard size="sm" className="shrink-0">
           <div className="px-5 py-4 flex flex-wrap items-center gap-4">
             <div className="flex-1 min-w-0">
               <h2 className="font-mono text-lg font-bold uppercase tracking-wide">
@@ -402,80 +406,82 @@ export function ProgrammingAcademyChallenge() {
         </CornerCard>
       )}
 
-      {/* Main content */}
-      <AnimatePresence mode="wait">
-        {phase === 'exercises' && (
-          <motion.div key="exercises" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <PlaygroundRunner
-              lesson={PROGRAMMING_LESSON_1}
-              onComplete={handleExercisesComplete}
-            />
-          </motion.div>
-        )}
+      {/* Main content (fills remaining height) */}
+      <div className="flex-1 min-h-0 overflow-hidden">
+        <AnimatePresence mode="wait">
+          {phase === 'exercises' && (
+            <motion.div key="exercises" className="h-full" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <PlaygroundRunner
+                lesson={PROGRAMMING_LESSON_1}
+                onComplete={handleExercisesComplete}
+              />
+            </motion.div>
+          )}
 
-        {phase === 'quiz' && (
-          <motion.div key={`quiz-${quizKey}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <CornerCard>
-              <div className="p-6 md:p-8 flex flex-col gap-5">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-2xl">📋</span>
-                  <div>
-                    <h3 className="font-mono text-lg font-bold uppercase tracking-wide">Mission Check</h3>
-                    <p className="text-sm text-muted-foreground">Answer {PASS_THRESHOLD}/{questions.length} correctly to pass.</p>
+          {phase === 'quiz' && (
+            <motion.div key={`quiz-${quizKey}`} className="h-full overflow-y-auto" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <CornerCard>
+                <div className="p-6 md:p-8 flex flex-col gap-5">
+                  <div className="flex items-center gap-3 mb-2">
+                    <span className="text-2xl">📋</span>
+                    <div>
+                      <h3 className="font-mono text-lg font-bold uppercase tracking-wide">Mission Check</h3>
+                      <p className="text-sm text-muted-foreground">Answer {PASS_THRESHOLD}/{questions.length} correctly to pass.</p>
+                    </div>
                   </div>
+
+                  <AnimatePresence mode="wait">
+                    <QuizCard
+                      key={`${quizKey}-${qIndex}`}
+                      question={questions[qIndex]}
+                      qIndex={qIndex}
+                      totalQ={questions.length}
+                      onAnswer={handleAnswer}
+                    />
+                  </AnimatePresence>
                 </div>
+              </CornerCard>
+            </motion.div>
+          )}
 
-                <AnimatePresence mode="wait">
-                  <QuizCard
-                    key={`${quizKey}-${qIndex}`}
-                    question={questions[qIndex]}
-                    qIndex={qIndex}
-                    totalQ={questions.length}
-                    onAnswer={handleAnswer}
+          {phase === 'results' && (
+            <motion.div key="results" className="h-full overflow-y-auto" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <CornerCard>
+                <div className="p-6 md:p-8">
+                  <ResultsScreen
+                    score={score}
+                    total={questions.length}
+                    answers={answers}
+                    onReview={() => setPhase('review')}
+                    onRetake={handleRetake}
+                    onComplete={handleComplete}
                   />
-                </AnimatePresence>
-              </div>
-            </CornerCard>
-          </motion.div>
-        )}
+                </div>
+              </CornerCard>
+            </motion.div>
+          )}
 
-        {phase === 'results' && (
-          <motion.div key="results" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <CornerCard>
-              <div className="p-6 md:p-8">
-                <ResultsScreen
-                  score={score}
-                  total={questions.length}
-                  answers={answers}
-                  onReview={() => setPhase('review')}
-                  onRetake={handleRetake}
-                  onComplete={handleComplete}
-                />
-              </div>
-            </CornerCard>
-          </motion.div>
-        )}
+          {phase === 'review' && (
+            <motion.div key="review" className="h-full overflow-y-auto" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <ReviewScreen
+                answers={answers}
+                questions={questions}
+                onBack={() => setPhase('results')}
+              />
+            </motion.div>
+          )}
 
-        {phase === 'review' && (
-          <motion.div key="review" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <ReviewScreen
-              answers={answers}
-              questions={questions}
-              onBack={() => setPhase('results')}
-            />
-          </motion.div>
-        )}
-
-        {phase === 'complete' && (
-          <motion.div key="complete" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <CornerCard>
-              <div className="p-6 md:p-8">
-                <MissionCompleteScreen />
-              </div>
-            </CornerCard>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          {phase === 'complete' && (
+            <motion.div key="complete" className="h-full overflow-y-auto" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <CornerCard>
+                <div className="p-6 md:p-8">
+                  <MissionCompleteScreen />
+                </div>
+              </CornerCard>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }

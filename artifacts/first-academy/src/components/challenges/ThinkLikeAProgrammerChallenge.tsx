@@ -5,5 +5,9 @@ import { STUDIO_LESSON_P1 } from '@/data/studioLessonP1';
 // Challenge shell for Lesson P1. All lesson logic lives in studioLessonP1.ts.
 
 export function ThinkLikeAProgrammerChallenge() {
-  return <StudioRunner lesson={STUDIO_LESSON_P1} />;
+  return (
+    <div className="h-full">
+      <StudioRunner lesson={STUDIO_LESSON_P1} />
+    </div>
+  );
 }

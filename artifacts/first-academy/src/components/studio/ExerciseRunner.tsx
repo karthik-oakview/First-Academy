@@ -123,10 +123,10 @@ export function ExerciseRunner({
 
   // ── Render ────────────────────────────────────────────────────────────────
   return (
-    <div className="flex flex-col gap-5">
+    <div className="h-full flex flex-col">
 
-      {/* ── Exercise header card ──────────────────────────────────────── */}
-      <CornerCard size="sm" className="px-5 py-4">
+      {/* ── Exercise header card (pinned) ─────────────────────────────── */}
+      <CornerCard size="sm" className="px-5 py-4 shrink-0">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-4">
             <ProgressDots
@@ -166,8 +166,8 @@ export function ExerciseRunner({
         </p>
       </CornerCard>
 
-      {/* ── Body: exercise content (full width) ───────────────────────── */}
-      <div className="flex flex-col gap-4">
+      {/* ── Body: scrollable exercise content ─────────────────────────── */}
+      <div className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-4 py-4">
         <AnimatePresence mode="wait">
           <motion.div
             key={`${exIdx}-${resetKey}`}
@@ -223,8 +223,8 @@ export function ExerciseRunner({
         </AnimatePresence>
       </div>
 
-      {/* ── Footer controls ────────────────────────────────────────────── */}
-      <div className="flex items-center gap-3 pt-3 border-t border-border/20">
+      {/* ── Footer controls (always visible) ──────────────────────────── */}
+      <div className="shrink-0 flex items-center gap-3 pt-3 border-t border-border/20">
         {exercise.hint && (
           <Button
             size="sm"
