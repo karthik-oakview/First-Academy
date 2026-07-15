@@ -123,11 +123,13 @@ export function ExerciseRunner({
 
   // ── Render ────────────────────────────────────────────────────────────────
   return (
-    <div className="h-full flex flex-col">
+    <div className="h-full flex flex-col gap-4">
 
-      {/* ── Exercise header card (pinned) ─────────────────────────────── */}
+      {/* ── Header card: question + actions ────────────────────────────── */}
       <CornerCard size="sm" className="px-5 py-4 shrink-0">
-        <div className="flex items-center justify-between flex-wrap gap-3">
+
+        {/* Top row: progress left / actions right */}
+        <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-4">
             <ProgressDots
               total={exercises.length}
@@ -137,8 +139,6 @@ export function ExerciseRunner({
             <span className="font-mono text-[10px] text-muted-foreground/40 uppercase tracking-widest">
               {exIdx + 1} / {exercises.length}
             </span>
-          </div>
-          <div className="flex items-center gap-2">
             <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground/50 border border-border/30 rounded-sm px-2 py-0.5">
               {KIND_LABELS[exercise.kind] ?? exercise.kind}
             </span>
@@ -156,42 +156,81 @@ export function ExerciseRunner({
               )}
             </AnimatePresence>
           </div>
+
+          {/* Action buttons — top right */}
+          <div className="flex items-center gap-2">
+            {exercise.hint && (
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => setShowHint((v) => !v)}
+                className="font-mono text-xs uppercase tracking-widest rounded-sm text-amber-400/70 hover:text-amber-400 hover:bg-amber-400/5 px-3 h-8"
+              >
+                <Lightbulb className="h-3.5 w-3.5 mr-1.5" aria-hidden />
+                {showHint ? 'Hide Hint' : 'Hint'}
+              </Button>
+            )}
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={handleReset}
+              className="font-mono text-xs uppercase tracking-widest rounded-sm text-muted-foreground/50 hover:text-muted-foreground hover:bg-muted/10 px-3 h-8"
+            >
+              <RotateCcw className="h-3.5 w-3.5 mr-1.5" aria-hidden />
+              Reset
+            </Button>
+            <Button
+              size="sm"
+              onClick={handleNext}
+              disabled={!isPassed}
+              className={cn(
+                'font-mono text-xs uppercase tracking-widest rounded-sm px-5 h-8',
+                'bg-primary text-primary-foreground hover:brightness-110',
+                'disabled:opacity-25 transition-all',
+                isPassed && 'shadow-[0_0_16px_rgba(0,220,255,0.2)]',
+              )}
+            >
+              {isLast ? 'Finish' : 'Next'}
+              <ChevronRight className="h-3.5 w-3.5 ml-1.5" aria-hidden />
+            </Button>
+          </div>
         </div>
 
+        {/* Question text */}
         <h2 className="font-mono text-base font-bold uppercase tracking-wide mt-3">
           {exercise.title}
         </h2>
         <p className="text-sm text-muted-foreground leading-relaxed mt-1">
           {exercise.description}
         </p>
-      </CornerCard>
 
-      {/* ── Body: scrollable exercise content ─────────────────────────── */}
-      <div className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-4 py-4">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={`${exIdx}-${resetKey}`}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.18 }}
-          >
-            <ExerciseContent
-              exercise={exercise}
-              onPass={handlePass}
-              resetKey={resetKey}
-            />
-          </motion.div>
+        {/* Hint panel (inline, below description) */}
+        <AnimatePresence>
+          {showHint && exercise.hint && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="overflow-hidden mt-3"
+            >
+              <div className="flex items-start gap-3 rounded-sm border border-amber-400/20 bg-amber-400/5 px-4 py-3">
+                <Lightbulb className="h-4 w-4 text-amber-400 mt-0.5 shrink-0" aria-hidden />
+                <p className="font-mono text-xs text-amber-300/80 leading-relaxed">
+                  {exercise.hint}
+                </p>
+              </div>
+            </motion.div>
+          )}
         </AnimatePresence>
 
-        {/* Explanation (shown after passing) */}
+        {/* Explanation panel (shown after passing) */}
         <AnimatePresence>
           {showExpl && exercise.explanation && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="overflow-hidden"
+              className="overflow-hidden mt-3"
             >
               <div className="flex items-start gap-3 rounded-sm border border-primary/20 bg-primary/5 px-4 py-3">
                 <span className="text-primary text-base shrink-0" aria-hidden>💡</span>
@@ -203,67 +242,28 @@ export function ExerciseRunner({
           )}
         </AnimatePresence>
 
-        {/* Hint */}
-        <AnimatePresence>
-          {showHint && exercise.hint && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="overflow-hidden"
-            >
-              <div className="flex items-start gap-3 rounded-sm border border-amber-400/20 bg-amber-400/5 px-4 py-3">
-                <Lightbulb className="h-4 w-4 text-amber-400 mt-0.5 shrink-0" aria-hidden />
-                <p className="font-mono text-xs text-amber-300/80 leading-relaxed">
-                  {exercise.hint}
-                </p>
-              </div>
-            </motion.div>
-          )}
+      </CornerCard>
+
+      {/* ── Exercise widget (fills remaining space, no scroll) ──────────── */}
+      <div className="flex-1 min-h-0">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`${exIdx}-${resetKey}`}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
+            className="h-full"
+          >
+            <ExerciseContent
+              exercise={exercise}
+              onPass={handlePass}
+              resetKey={resetKey}
+            />
+          </motion.div>
         </AnimatePresence>
       </div>
 
-      {/* ── Footer controls (always visible) ──────────────────────────── */}
-      <div className="shrink-0 flex items-center gap-3 pt-3 border-t border-border/20">
-        {exercise.hint && (
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={() => setShowHint((v) => !v)}
-            className="font-mono text-xs uppercase tracking-widest rounded-sm text-amber-400/70 hover:text-amber-400 hover:bg-amber-400/5 px-3"
-          >
-            <Lightbulb className="h-3.5 w-3.5 mr-1.5" aria-hidden />
-            {showHint ? 'Hide Hint' : 'Hint'}
-          </Button>
-        )}
-
-        <Button
-          size="sm"
-          variant="ghost"
-          onClick={handleReset}
-          className="font-mono text-xs uppercase tracking-widest rounded-sm text-muted-foreground/50 hover:text-muted-foreground hover:bg-muted/10 px-3"
-        >
-          <RotateCcw className="h-3.5 w-3.5 mr-1.5" aria-hidden />
-          Reset
-        </Button>
-
-        <div className="flex-1" />
-
-        <Button
-          size="sm"
-          onClick={handleNext}
-          disabled={!isPassed}
-          className={cn(
-            'font-mono text-xs uppercase tracking-widest rounded-sm px-5 h-9',
-            'bg-primary text-primary-foreground hover:brightness-110',
-            'disabled:opacity-25 transition-all',
-            isPassed && 'shadow-[0_0_16px_rgba(0,220,255,0.2)]',
-          )}
-        >
-          {isLast ? 'Finish Exercises' : 'Next'}
-          <ChevronRight className="h-3.5 w-3.5 ml-1.5" aria-hidden />
-        </Button>
-      </div>
     </div>
   );
 }
