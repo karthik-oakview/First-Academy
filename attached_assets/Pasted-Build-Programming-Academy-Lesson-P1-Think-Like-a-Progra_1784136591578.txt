@@ -1,0 +1,132 @@
+Build Programming Academy Lesson P1 – Think Like a Programmer using the existing Programming Studio.
+
+Do not build new frameworks or infrastructure. Reuse the existing Programming Studio, Student Progress, XP, badges, quizzes, review answers, and localStorage systems.
+
+Lesson Goal
+
+Teach students what an algorithm is and why computers require precise, step-by-step instructions.
+
+The lesson should take approximately 15–20 minutes.
+
+Award 100 XP and the Algorithm Explorer badge upon completion.
+
+Lesson Flow
+1. Introduction
+
+Briefly explain:
+
+A computer only follows instructions.
+A program is a list of instructions.
+An algorithm is a step-by-step solution to a problem.
+
+Keep this under one minute of reading.
+
+2. Interactive Exercise – Make a Sandwich
+
+Students arrange these steps in the correct order:
+
+Get two slices of bread
+Open the peanut butter jar
+Spread peanut butter
+Put slices together
+
+When they click Run, execute each step one at a time.
+
+If the order is wrong, explain exactly why.
+
+3. Interactive Exercise – Robot Pickup
+
+The robot must pick up a game element.
+
+Students arrange these commands:
+
+Drive Forward
+Open Claw
+Close Claw
+Lift Arm
+Stop
+
+Clicking Run should animate each step and display console messages.
+
+If incorrect, explain the mistake and allow retry.
+
+4. Interactive Exercise – Debug the Program
+
+Show this sequence:
+
+Lift Arm
+Drive Forward
+Close Claw
+Stop
+
+Ask:
+
+Which step is incorrect?
+
+Provide immediate feedback with an explanation.
+
+5. Interactive Exercise – Missing Step
+
+Complete the sequence:
+
+Drive Forward
+
+Lift Arm
+
+Stop
+
+Options:
+
+Close Claw
+Reverse
+Wait
+Turn Right
+
+Explain why the correct answer is correct.
+
+6. Knowledge Check
+
+Ask three quick questions with immediate feedback:
+
+What is an algorithm?
+Does instruction order matter?
+Can computers guess missing steps?
+7. Final Quiz
+
+Create a 5-question multiple-choice quiz.
+
+Include scenario-based questions, not just definitions.
+
+If the score is:
+
+4/5 or 5/5: Award completion immediately.
+3/5 or lower: Show Review Answers, explain each answer, and allow the student to retry.
+
+Save the highest score.
+
+8. Completion
+
+Award:
+
+100 XP
+Algorithm Explorer badge
+
+Update Student Progress and localStorage.
+
+Unlock Programming Lesson P2.
+
+UI Requirements
+Match the existing First Academy cyber-tech style.
+Keep interactions fast and engaging.
+Use animations and visual feedback.
+Avoid long paragraphs.
+Mobile friendly.
+Success Criteria
+
+By the end of the lesson, students should:
+
+Know what an algorithm is.
+Understand that computers follow instructions exactly.
+Recognize why order matters.
+Successfully build and debug a simple algorithm.
+Feel ready to begin learning programming.

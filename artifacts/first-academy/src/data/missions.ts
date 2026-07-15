@@ -89,6 +89,27 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-007',
+    title: 'Think Like a Programmer',
+    description:
+      'Before writing code, learn to think like a programmer. Master algorithms, ' +
+      'understand why order matters, debug broken sequences, and fill in missing steps — ' +
+      'the mental skills every great programmer starts with.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Understand what an algorithm is' },
+      { id: 2, label: 'Arrange a sandwich-making algorithm in correct order' },
+      { id: 3, label: 'Build a robot pickup sequence step by step' },
+      { id: 4, label: 'Identify the bug in a broken algorithm' },
+      { id: 5, label: 'Identify the missing step in an incomplete sequence' },
+      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-006',
     title: 'Programming Academy',
     description:
