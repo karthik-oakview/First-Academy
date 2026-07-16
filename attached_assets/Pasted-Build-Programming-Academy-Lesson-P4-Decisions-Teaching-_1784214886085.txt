@@ -1,0 +1,282 @@
+Build Programming Academy Lesson P4 – Decisions: Teaching Robots to Make Choices using the existing Programming Studio.
+
+Reuse all existing systems including Programming Studio, Student Progress, XP, badges, quizzes, review answers, localStorage, and the existing cyber-tech UI. Do not build new infrastructure.
+
+Lesson Goal
+
+Teach students how programs make decisions using if and else statements.
+
+Students should understand that robots do not think—they simply evaluate conditions and choose a predefined action.
+
+Estimated lesson time: 20–25 minutes
+
+Reward:
+
+100 XP
+Logic Builder badge
+Learning Objectives
+
+By the end of this lesson, students should be able to:
+
+Explain what an if statement does.
+Understand true vs. false conditions.
+Predict which code branch will execute.
+Build simple decision logic.
+Relate decisions to FTC robot behavior.
+Lesson Flow
+1. Introduction
+
+Explain:
+
+Programs can make decisions by checking conditions.
+
+Example:
+
+"If the battery is low, stop the robot."
+
+Show a simple flowchart:
+
+Battery < 12V?
+
+      │
+   Yes│No
+      │
+ Stop Robot
+      │
+ Continue Driving
+
+Keep explanations short and visual.
+
+2. Interactive Exercise – Everyday Decisions
+
+Present everyday scenarios.
+
+Example:
+
+IF it is raining
+
+↓
+
+Take an umbrella
+
+ELSE
+
+Wear sunglasses
+
+Students choose the correct outcome for different situations.
+
+Examples:
+
+Hungry?
+Homework finished?
+Light is green?
+Phone battery low?
+
+Immediate feedback after each answer.
+
+3. Interactive Exercise – FTC Robot Decisions
+
+Show a robot dashboard.
+
+Battery = 13.2V
+
+Color Sensor = Blue
+
+Distance = 18 cm
+
+Touch Sensor = Pressed
+
+Students are given simple rules.
+
+Example:
+
+IF Battery < 12V
+
+Stop Robot
+
+ELSE
+
+Continue Driving
+
+Allow students to change the battery voltage using sliders.
+
+Watch the robot response update instantly.
+
+4. Interactive Exercise – Which Branch Runs?
+
+Display:
+
+motorPower = 0.8
+
+IF motorPower > 0.5
+
+High Speed
+
+ELSE
+
+Low Speed
+
+Ask:
+
+"What will happen?"
+
+Students choose the output.
+
+Then animate execution.
+
+Repeat with several examples.
+
+5. Interactive Exercise – Build Your Own If Statement
+
+Students complete simple logic using dropdowns.
+
+Example:
+
+IF _______
+
+Drive Forward
+
+ELSE
+
+Stop
+
+Choices:
+
+battery > 12
+battery < 12
+battery == 12
+
+Run the simulation.
+
+Explain the result.
+
+6. FTC Challenge – Sensor Decisions
+
+Display:
+
+Color Sensor = Red
+
+Students choose:
+
+IF color == ?
+
+Turn Left
+
+ELSE
+
+Turn Right
+
+Run the example.
+
+Repeat using:
+
+Distance Sensor
+Touch Sensor
+Limit Switch
+7. Knowledge Check
+
+Three quick questions.
+
+Examples:
+
+What happens if an IF condition is false?
+Can only one branch execute?
+Does the computer guess?
+
+Immediate explanations.
+
+8. Final Quiz
+
+Create five multiple-choice questions.
+
+Include:
+
+True/False conditions
+Predict the output
+FTC scenarios
+Complete the IF statement
+
+If score is:
+
+4/5 or 5/5
+
+Complete lesson.
+
+If score is:
+
+3/5 or lower
+
+Show Review Answers.
+
+Explain every answer.
+
+Allow retry.
+
+Save highest score.
+
+9. Completion
+
+Award:
+
+100 XP
+Logic Builder badge
+
+Save progress.
+
+Unlock Programming Lesson P5.
+
+Visual Requirements
+
+Create visual decision trees.
+
+Highlight the active branch during execution.
+
+Example:
+
+Battery > 12?
+
+      ✓
+
+Continue Driving
+
+Animate the chosen path.
+
+FTC Connections
+
+Use realistic FTC examples.
+
+Examples:
+
+Battery voltage
+Color sensor
+Distance sensor
+Touch sensor
+Driver input
+Autonomous parking
+
+Students should recognize these from real FTC robots.
+
+UI Requirements
+
+Maintain the existing First Academy cyber-tech style.
+
+Use:
+
+Cards
+Animations
+Progress indicators
+Console feedback
+Responsive layouts
+
+Avoid long paragraphs.
+
+Focus on interaction.
+
+Success Criteria
+
+Students completing this lesson should be able to:
+
+Explain how IF/ELSE statements work.
+Predict which branch of code executes.
+Create simple decision logic.
+Understand how FTC robots react to sensors using conditions.

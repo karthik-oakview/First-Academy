@@ -12,7 +12,9 @@ export type ExerciseKind =
   | 'variable-box'
   | 'predict-value'
   | 'variable-match'
-  | 'robot-dashboard';
+  | 'robot-dashboard'
+  | 'if-branch'
+  | 'if-simulator';
 
 // ── Variable widget shared types ───────────────────────────────────────────────
 
@@ -60,6 +62,56 @@ export interface VariableMatchConfig {
 export interface RobotDashboardConfig {
   variables: Array<{ id: string; label: string; value: string | number; unit?: string }>;
   actions:   VarAction[];
+}
+
+// ── if-branch config ──────────────────────────────────────────────────────────
+
+export interface IfBranchConfig {
+  /** Full Java code to display in the code panel */
+  code: string;
+  /** Question shown below the code */
+  question: string;
+  /** MCQ choices shown as buttons */
+  options: string[];
+  /** Must match one of options exactly */
+  correct: string;
+  /** 1-based line numbers that form the TRUE branch */
+  trueBranchLines: number[];
+  /** 1-based line numbers that form the FALSE branch */
+  falseBranchLines: number[];
+}
+
+// ── if-simulator config ────────────────────────────────────────────────────────
+
+export interface IfSimulatorSensor {
+  id:    string;
+  label: string;
+  /** Initial value */
+  value: number | string;
+  // Range sensor
+  min?:  number;
+  max?:  number;
+  step?: number;
+  unit?: string;
+  /** Cycle sensor: list of values to step through */
+  options?: (string | number)[];
+}
+
+export interface IfSimulatorRule {
+  id:          string;
+  label:       string;
+  sensorId:    string;
+  /** Human-readable condition shown in the card, e.g. "battery < 12" */
+  condition:   string;
+  operator:    '<' | '>' | '<=' | '>=' | '==' | '!=';
+  threshold:   number | string;
+  trueAction:  string;
+  falseAction: string;
+}
+
+export interface IfSimulatorConfig {
+  sensors: IfSimulatorSensor[];
+  rules:   IfSimulatorRule[];
 }
 
 // ── Code blocks (drag-and-drop) ───────────────────────────────────────────────
@@ -134,6 +186,12 @@ export interface Exercise {
   robotBehavior?: RobotMove[];
 
   // ── assistance ──────────────────────────────────────────────────
+  // ── if-branch ────────────────────────────────────────────────────────────────
+  ifBranch?: IfBranchConfig;
+
+  // ── if-simulator ────────────────────────────────────────────────────────────
+  ifSimulator?: IfSimulatorConfig;
+
   hint?: string;
   /** Short explanation shown after the exercise is passed */
   explanation?: string;

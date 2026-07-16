@@ -38,6 +38,7 @@ const BADGE_CATALOG: Record<string, Badge> = {
   'algorithm-explorer': { id: 'algorithm-explorer', label: 'Algorithm Explorer', icon: '🧠' },
   'command-builder':    { id: 'command-builder',    label: 'Command Builder',    icon: '🔧' },
   'variable-master':   { id: 'variable-master',    label: 'Variable Master',    icon: '📦' },
+  'logic-builder':     { id: 'logic-builder',      label: 'Logic Builder',      icon: '🎯' },
 };
 
 /** Badges awarded when a mission is completed */
@@ -50,6 +51,7 @@ const MISSION_BADGES: Record<string, string[]> = {
   'MSN-007': ['algorithm-explorer'],
   'MSN-008': ['command-builder'],
   'MSN-009': ['variable-master'],
+  'MSN-010': ['logic-builder'],
 };
 
 /** Which mission each mission unlocks on completion */
@@ -60,7 +62,8 @@ const MISSION_UNLOCKS: Record<string, string> = {
   'MSN-004': 'MSN-007',
   'MSN-007': 'MSN-008',
   'MSN-008': 'MSN-009',
-  'MSN-009': 'MSN-006',
+  'MSN-009': 'MSN-010',
+  'MSN-010': 'MSN-006',
   'MSN-006': 'MSN-005',
 };
 

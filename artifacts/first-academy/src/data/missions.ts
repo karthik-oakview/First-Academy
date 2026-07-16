@@ -152,6 +152,27 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-010',
+    title: 'Decisions: Teaching Robots to Make Choices',
+    description:
+      'Learn how programs make decisions using if and else statements. ' +
+      'Predict which branch runs, build your own conditions, and connect ' +
+      'real FTC sensors to live robot behavior.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Explain what an if statement does' },
+      { id: 2, label: 'Understand true vs. false conditions' },
+      { id: 3, label: 'Predict which code branch will execute' },
+      { id: 4, label: 'Build simple decision logic with dropdowns' },
+      { id: 5, label: 'Connect FTC sensors to robot behavior using if/else' },
+      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-006',
     title: 'Programming Academy',
     description:

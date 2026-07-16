@@ -2,4 +2,4 @@
 - [Viewport-fit layout pattern](viewport-fit-layout.md) — studio/playground challenge screens use h-dvh shell with pinned header+footer and internal scroll; non-studio briefing pages stay min-h-screen.
 - [Programming Playground framework](playground-framework.md) — 7-file reusable system under src/components/playground/; new lessons are pure data files; MSN-006 is the first consumer.
 - [Programming Studio framework](studio-framework.md) — 10-file multi-phase lesson environment under src/components/studio/; StudioRunner + StudioLesson are the only two imports a lesson needs.
-- [Studio exercise kinds](studio-exercise-kinds.md) — 8 kinds total: read-only, drag-blocks, fill-blanks, editable, variable-box, predict-value, variable-match, robot-dashboard; last 4 added for P3.
+- [Studio exercise kinds](studio-exercise-kinds.md) — 10 kinds total: read-only, drag-blocks, fill-blanks, editable, variable-box, predict-value, variable-match, robot-dashboard, if-branch, if-simulator; last 2 added for P4.

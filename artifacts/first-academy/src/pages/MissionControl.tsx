@@ -15,7 +15,7 @@ import { missions } from '@/data/missions';
 import { useProgress } from '@/context/ProgressContext';
 
 // Mission IDs that belong to the Programming Academy hub (hidden from main list)
-const PROGRAMMING_IDS = new Set(['MSN-007', 'MSN-008', 'MSN-009', 'MSN-006']);
+const PROGRAMMING_IDS = new Set(['MSN-007', 'MSN-008', 'MSN-009', 'MSN-010', 'MSN-006']);
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 20 },

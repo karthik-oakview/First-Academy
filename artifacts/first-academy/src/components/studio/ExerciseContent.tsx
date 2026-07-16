@@ -11,6 +11,8 @@ import { VariableBoxWidget }    from '@/components/playground/VariableBoxWidget'
 import { PredictValueWidget }   from '@/components/playground/PredictValueWidget';
 import { VariableMatchWidget }  from '@/components/playground/VariableMatchWidget';
 import { RobotDashboardWidget } from '@/components/playground/RobotDashboardWidget';
+import { IfBranchWidget }       from '@/components/playground/IfBranchWidget';
+import { IfSimulatorWidget }    from '@/components/playground/IfSimulatorWidget';
 import type { Exercise } from '@/components/playground/types';
 
 interface ExerciseContentProps {
@@ -100,6 +102,27 @@ export function ExerciseContent({ exercise, onPass, resetKey }: ExerciseContentP
       return (
         <RobotDashboardWidget
           {...(exercise.robotDashboard ?? { variables: [], actions: [] })}
+          onPass={onPass}
+          resetKey={resetKey}
+        />
+      );
+
+    case 'if-branch':
+      return (
+        <IfBranchWidget
+          {...(exercise.ifBranch ?? {
+            code: '', question: '', options: [], correct: '',
+            trueBranchLines: [], falseBranchLines: [],
+          })}
+          onPass={onPass}
+          resetKey={resetKey}
+        />
+      );
+
+    case 'if-simulator':
+      return (
+        <IfSimulatorWidget
+          {...(exercise.ifSimulator ?? { sensors: [], rules: [] })}
           onPass={onPass}
           resetKey={resetKey}
         />

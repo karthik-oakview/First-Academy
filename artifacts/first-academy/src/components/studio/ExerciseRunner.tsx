@@ -58,6 +58,8 @@ const KIND_LABELS: Record<string, string> = {
   'predict-value':   'Predict',
   'variable-match':  'Match',
   'robot-dashboard': 'Dashboard',
+  'if-branch':       'Branch',
+  'if-simulator':    'Simulator',
 };
 
 // ─── Props ────────────────────────────────────────────────────────────────────
