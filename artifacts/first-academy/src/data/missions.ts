@@ -89,6 +89,27 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-008',
+    title: 'Commands & Sequences',
+    description:
+      'Learn that a program is a sequence of commands executed in order. ' +
+      'Predict output, arrange commands to reach a target, debug broken sequences, ' +
+      'and discover why changing one command changes everything.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Understand sequential execution (top to bottom, one command at a time)' },
+      { id: 2, label: 'Predict the direction a robot faces after a command sequence' },
+      { id: 3, label: 'Arrange commands to navigate a robot to a charging station' },
+      { id: 4, label: 'Identify the incorrect command in a broken program' },
+      { id: 5, label: 'Reorder a scrambled command sequence' },
+      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-007',
     title: 'Think Like a Programmer',
     description:

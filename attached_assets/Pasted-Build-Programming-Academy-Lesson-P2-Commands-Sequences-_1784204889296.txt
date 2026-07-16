@@ -1,0 +1,145 @@
+Build Programming Academy Lesson P2 – Commands & Sequences using the existing Programming Studio.
+
+Do not create new infrastructure. Reuse the Programming Studio, Student Progress, XP, badges, quizzes, review answers, and localStorage systems.
+
+Lesson Goal
+
+Teach students that a program is simply a sequence of commands executed in order.
+
+Students should understand that changing the order changes the result.
+
+Estimated time: 15–20 minutes
+
+Reward:
+
+100 XP
+Command Builder badge
+Learning Objectives
+
+By the end of this lesson students should:
+
+Understand sequential execution.
+Predict program output.
+Arrange commands in the correct order.
+Debug command sequences.
+Explain why order matters.
+Lesson Flow
+1. Introduction
+
+Explain that computers execute one instruction at a time, from top to bottom.
+
+Use a simple animation showing commands being executed one after another.
+
+2. Interactive Exercise – Predict the Output
+
+Display:
+
+1. Move Forward
+2. Turn Right
+3. Move Forward
+
+Ask:
+
+Where will the robot end up?
+
+Show four possible paths.
+
+Student selects one.
+
+Reveal the correct animation.
+
+Explain why.
+
+3. Interactive Exercise – Arrange the Commands
+
+Goal:
+
+Robot must reach a charging station.
+
+Students drag commands into the correct sequence.
+
+Commands available:
+
+Forward
+Forward
+Turn Left
+Turn Right
+Stop
+
+Run the sequence and animate execution.
+
+Allow retries.
+
+4. Interactive Exercise – Debug the Program
+
+Show:
+
+Forward
+
+Turn Left
+
+Turn Left
+
+Forward
+
+Ask:
+
+Why did the robot go the wrong way?
+
+Students identify the incorrect command.
+
+Explain the answer.
+
+5. Interactive Exercise – Reorder Commands
+
+Provide a scrambled sequence.
+
+Students drag commands into the proper order.
+
+Immediate feedback after pressing Run.
+
+6. Knowledge Check
+
+Three quick questions with immediate feedback:
+
+Does a computer skip commands?
+Does changing one command affect the result?
+What happens if commands are in the wrong order?
+7. Final Quiz
+
+Five multiple-choice questions.
+
+Mix prediction questions with concept questions.
+
+If score is:
+
+4/5 or 5/5 → Complete lesson.
+3/5 or lower → Show Review Answers and allow retry.
+
+Save highest score.
+
+8. Completion
+
+Award:
+
+100 XP
+Command Builder badge
+
+Save progress and unlock Programming Lesson P3.
+
+UI Requirements
+
+Maintain the existing First Academy cyber-tech design.
+
+Use animations, execution highlights, and console feedback.
+
+Keep the lesson interactive and beginner-friendly.
+
+Success Criteria
+
+Students should confidently understand that:
+
+Programs execute one command at a time.
+Order matters.
+Small mistakes can produce different outcomes.
+Debugging often means finding an incorrect command in a sequence.
