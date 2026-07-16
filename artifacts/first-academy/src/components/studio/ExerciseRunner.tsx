@@ -60,6 +60,7 @@ const KIND_LABELS: Record<string, string> = {
   'robot-dashboard': 'Dashboard',
   'if-branch':       'Branch',
   'if-simulator':    'Simulator',
+  'java-anatomy':    'Explore',
 };
 
 // ─── Props ────────────────────────────────────────────────────────────────────

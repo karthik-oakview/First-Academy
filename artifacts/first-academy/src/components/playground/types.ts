@@ -14,7 +14,8 @@ export type ExerciseKind =
   | 'variable-match'
   | 'robot-dashboard'
   | 'if-branch'
-  | 'if-simulator';
+  | 'if-simulator'
+  | 'java-anatomy';
 
 // ── Variable widget shared types ───────────────────────────────────────────────
 
@@ -114,6 +115,26 @@ export interface IfSimulatorConfig {
   rules:   IfSimulatorRule[];
 }
 
+// ── java-anatomy config ──────────────────────────────────────────────────────────────────────
+
+export interface JavaAnatomyPart {
+  id:          string;
+  /** Token text displayed on the button */
+  code:        string;
+  /** Tailwind text-color class, e.g. 'text-sky-400' */
+  colorClass:  string;
+  /** Short label shown below the token */
+  label:       string;
+  /** Full explanation shown when the student clicks this part */
+  explanation: string;
+}
+
+export interface JavaAnatomyConfig {
+  /** The complete statement shown above the interactive parts */
+  fullStatement: string;
+  parts: JavaAnatomyPart[];
+}
+
 // ── Code blocks (drag-and-drop) ───────────────────────────────────────────────
 
 export interface CodeBlock {
@@ -191,6 +212,9 @@ export interface Exercise {
 
   // ── if-simulator ────────────────────────────────────────────────────────────
   ifSimulator?: IfSimulatorConfig;
+
+  // ── java-anatomy ───────────────────────────────────────────────────────────
+  javaAnatomy?: JavaAnatomyConfig;
 
   hint?: string;
   /** Short explanation shown after the exercise is passed */

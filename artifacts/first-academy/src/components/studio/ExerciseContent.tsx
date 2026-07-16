@@ -13,6 +13,7 @@ import { VariableMatchWidget }  from '@/components/playground/VariableMatchWidge
 import { RobotDashboardWidget } from '@/components/playground/RobotDashboardWidget';
 import { IfBranchWidget }       from '@/components/playground/IfBranchWidget';
 import { IfSimulatorWidget }    from '@/components/playground/IfSimulatorWidget';
+import { JavaAnatomyWidget }    from '@/components/playground/JavaAnatomyWidget';
 import type { Exercise } from '@/components/playground/types';
 
 interface ExerciseContentProps {
@@ -123,6 +124,15 @@ export function ExerciseContent({ exercise, onPass, resetKey }: ExerciseContentP
       return (
         <IfSimulatorWidget
           {...(exercise.ifSimulator ?? { sensors: [], rules: [] })}
+          onPass={onPass}
+          resetKey={resetKey}
+        />
+      );
+
+    case 'java-anatomy':
+      return (
+        <JavaAnatomyWidget
+          {...(exercise.javaAnatomy ?? { fullStatement: '', parts: [] })}
           onPass={onPass}
           resetKey={resetKey}
         />

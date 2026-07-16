@@ -193,6 +193,27 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-012',
+    title: 'Java Basics: Writing Your First FTC Program',
+    description:
+      'Bridge the gap from concepts to code. Learn Java statement anatomy, ' +
+      'why semicolons matter, how to match FTC code to robot actions, ' +
+      'and how to spot common syntax mistakes.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Understand that FTC programs are written in Java' },
+      { id: 2, label: 'Identify the parts of a Java statement (object, method, argument, semicolon)' },
+      { id: 3, label: 'Match Java code to the correct robot action' },
+      { id: 4, label: 'Assemble a valid Java statement from tokens' },
+      { id: 5, label: 'Identify common Java syntax errors' },
+      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-011',
     title: 'Loops: Making Robots Repeat Actions',
     description:
