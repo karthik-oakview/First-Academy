@@ -1,0 +1,241 @@
+Build Programming Academy Lesson P3 – Variables: Storing Information using the existing Programming Studio.
+
+Reuse the existing Programming Studio, Student Progress, XP, badges, quizzes, review answers, localStorage, and cyber-tech UI. Do not create new infrastructure.
+
+Lesson Goal
+
+Teach students what variables are, why they are useful, and how programs use them to store changing information.
+
+By the end of the lesson, students should understand that variables are "containers" for data that can change while a program runs.
+
+Estimated lesson time: 15–20 minutes
+
+Reward:
+
+100 XP
+Variable Master badge
+Learning Objectives
+
+Students should be able to:
+
+Explain what a variable is.
+Understand that variables store information.
+Recognize different types of values (numbers, text, true/false).
+Predict how variable values change during program execution.
+Understand why variables make programs flexible.
+Lesson Flow
+1. Introduction
+
+Introduce the concept using a simple analogy:
+
+Think of a variable like a labeled storage box. You can put something inside it, take it out, or replace it with something new.
+
+Show an animation of a labeled box:
+
+Speed
+-------
+| 0.5 |
+-------
+
+Then update it:
+
+Speed
+-------
+| 1.0 |
+-------
+
+Explain that the label stays the same while the value changes.
+
+2. Interactive Exercise – Variable Box
+
+Display three variables:
+
+Speed = 0.5
+Score = 0
+RobotName = Titan
+
+Students click buttons such as:
+
+Increase Speed
+Add 10 Points
+Rename Robot
+
+The variable display updates instantly.
+
+Explain what changed after each action.
+
+3. Interactive Exercise – Predict the Value
+
+Show:
+
+score = 0
+
+score = score + 5
+
+score = score + 10
+
+Question:
+
+What is the final value of score?
+
+Options:
+
+5
+10
+15
+20
+
+Show step-by-step execution after answering.
+
+4. Interactive Exercise – Match the Variable
+
+Students drag values to the correct variable type.
+
+Variables:
+
+teamNumber
+
+driverName
+
+motorPower
+
+isConnected
+
+Values:
+
+8397
+
+Alex
+
+0.75
+
+true
+
+Provide immediate feedback.
+
+5. Interactive Exercise – FTC Robot Dashboard
+
+Create a simple robot status panel.
+
+Motor Power: 0.25
+
+Battery Voltage: 13.4V
+
+Score: 0
+
+Mode: TeleOp
+
+Students press buttons:
+
+Increase Motor Power
+
+Decrease Battery
+
+Score Cone
+
+Switch Mode
+
+Each button updates one or more variables.
+
+Explain that programs constantly update variables while the robot is running.
+
+6. Knowledge Check
+
+Ask three quick questions.
+
+Example:
+
+Which of these can change?
+
+score
+
+robotName
+
+batteryVoltage
+
+All of the above
+
+Another:
+
+What does a variable store?
+
+Another:
+
+Can a variable change while a program runs?
+
+Immediate feedback after each question.
+
+7. Final Quiz
+
+Create a five-question multiple-choice quiz.
+
+Include:
+
+Definition questions
+Prediction questions
+Variable update scenarios
+FTC examples
+
+If score is:
+
+4/5 or 5/5: Complete lesson.
+3/5 or lower: Display Review Answers, explain each answer, and allow the student to retry.
+
+Save the highest score.
+
+8. Completion
+
+Award:
+
+100 XP
+Variable Master badge
+
+Update Student Progress.
+
+Unlock Programming Lesson P4.
+
+Visual Requirements
+
+Use animated value changes.
+
+Highlight variables whenever they update.
+
+Show arrows indicating:
+
+Old Value
+
+↓
+
+New Value
+
+Avoid long paragraphs.
+
+Learning should happen through interaction.
+
+FTC Connections
+
+Throughout the lesson, use realistic FTC examples such as:
+
+Motor Power
+Servo Position
+Battery Voltage
+Team Number
+Driver Name
+Match Score
+Autonomous Timer
+
+This helps students see why variables matter in real robot code.
+
+UI Requirements
+Match the existing First Academy cyber-tech design.
+Use smooth animations and visual feedback.
+Keep layouts responsive for desktop and mobile.
+Reuse existing components where possible.
+Success Criteria
+
+A student completing this lesson should be able to:
+
+Define a variable in simple terms.
+Predict how variable values change.
+Recognize variables in FTC programming examples.
+Explain why variables are essential for writing robot programs.

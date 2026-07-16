@@ -131,6 +131,27 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-009',
+    title: 'Variables: Storing Information',
+    description:
+      'Learn what variables are and why every program needs them. ' +
+      'Interact with live variable boxes, predict how values change step by step, ' +
+      'match values to types, and explore a real FTC robot dashboard.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Explain what a variable is and why programs need them' },
+      { id: 2, label: 'Interact with live variable boxes to see values change' },
+      { id: 3, label: 'Predict the final value of a variable after several assignments' },
+      { id: 4, label: 'Match values to the correct variable type (int, String, double, boolean)' },
+      { id: 5, label: 'Explore a live FTC robot dashboard and update variables in real time' },
+      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-006',
     title: 'Programming Academy',
     description:

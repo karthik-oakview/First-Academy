@@ -4,7 +4,63 @@
 
 // ── Exercise kinds ────────────────────────────────────────────────────────────
 
-export type ExerciseKind = 'read-only' | 'drag-blocks' | 'fill-blanks' | 'editable';
+export type ExerciseKind =
+  | 'read-only'
+  | 'drag-blocks'
+  | 'fill-blanks'
+  | 'editable'
+  | 'variable-box'
+  | 'predict-value'
+  | 'variable-match'
+  | 'robot-dashboard';
+
+// ── Variable widget shared types ───────────────────────────────────────────────
+
+export interface VarUpdate {
+  op: 'set' | 'add' | 'cycle';
+  /** set/add → scalar value; cycle → not used (use options) */
+  value?: string | number;
+  /** cycle → array of values to cycle through */
+  options?: (string | number)[];
+}
+
+export interface VarAction {
+  label:       string;
+  /** key = variable id, value = how to update it */
+  updates:     Record<string, VarUpdate>;
+  explanation: string;
+}
+
+// ── variable-box config ────────────────────────────────────────────────────────
+
+export interface VariableBoxConfig {
+  variables: Array<{ id: string; name: string; value: string | number }>;
+  actions:   VarAction[];
+}
+
+// ── predict-value config ───────────────────────────────────────────────────────
+
+export interface PredictValueConfig {
+  varName:      string;
+  steps:        Array<{ code: string; resultValue: number | string }>;
+  options:      string[];
+  correct:      string;
+}
+
+// ── variable-match config ──────────────────────────────────────────────────────
+
+export interface VariableMatchConfig {
+  /** Each pair: the variable name and which valueId is correct */
+  pairs:  Array<{ varId: string; varName: string; valueId: string }>;
+  values: Array<{ id: string; display: string }>;
+}
+
+// ── robot-dashboard config ─────────────────────────────────────────────────────
+
+export interface RobotDashboardConfig {
+  variables: Array<{ id: string; label: string; value: string | number; unit?: string }>;
+  actions:   VarAction[];
+}
 
 // ── Code blocks (drag-and-drop) ───────────────────────────────────────────────
 

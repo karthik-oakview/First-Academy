@@ -3,10 +3,14 @@
 // Shared between PlaygroundRunner (legacy) and the new Studio.
 
 import { useEffect } from 'react';
-import { JavaHighlight }     from '@/components/playground/JavaHighlight';
-import { BlockWorkspace }    from '@/components/playground/BlockWorkspace';
-import { FillBlanksEditor }  from '@/components/playground/FillBlanksEditor';
-import { EditableCodePanel } from '@/components/playground/EditableCodePanel';
+import { JavaHighlight }        from '@/components/playground/JavaHighlight';
+import { BlockWorkspace }       from '@/components/playground/BlockWorkspace';
+import { FillBlanksEditor }     from '@/components/playground/FillBlanksEditor';
+import { EditableCodePanel }    from '@/components/playground/EditableCodePanel';
+import { VariableBoxWidget }    from '@/components/playground/VariableBoxWidget';
+import { PredictValueWidget }   from '@/components/playground/PredictValueWidget';
+import { VariableMatchWidget }  from '@/components/playground/VariableMatchWidget';
+import { RobotDashboardWidget } from '@/components/playground/RobotDashboardWidget';
 import type { Exercise } from '@/components/playground/types';
 
 interface ExerciseContentProps {
@@ -60,6 +64,42 @@ export function ExerciseContent({ exercise, onPass, resetKey }: ExerciseContentP
           editableLines={exercise.editableLines ?? []}
           validatePattern={exercise.validatePattern ?? '.*'}
           highlightLines={exercise.highlightLines}
+          onPass={onPass}
+          resetKey={resetKey}
+        />
+      );
+
+    case 'variable-box':
+      return (
+        <VariableBoxWidget
+          {...(exercise.variableBox ?? { variables: [], actions: [] })}
+          onPass={onPass}
+          resetKey={resetKey}
+        />
+      );
+
+    case 'predict-value':
+      return (
+        <PredictValueWidget
+          {...(exercise.predictValue ?? { varName: 'x', steps: [], options: [], correct: '' })}
+          onPass={onPass}
+          resetKey={resetKey}
+        />
+      );
+
+    case 'variable-match':
+      return (
+        <VariableMatchWidget
+          {...(exercise.variableMatch ?? { pairs: [], values: [] })}
+          onPass={onPass}
+          resetKey={resetKey}
+        />
+      );
+
+    case 'robot-dashboard':
+      return (
+        <RobotDashboardWidget
+          {...(exercise.robotDashboard ?? { variables: [], actions: [] })}
           onPass={onPass}
           resetKey={resetKey}
         />

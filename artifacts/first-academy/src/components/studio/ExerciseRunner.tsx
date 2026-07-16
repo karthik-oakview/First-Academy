@@ -50,10 +50,14 @@ function ProgressDots({
 // ─── Kind label ───────────────────────────────────────────────────────────────
 
 const KIND_LABELS: Record<string, string> = {
-  'read-only':   'Read',
-  'drag-blocks': 'Drag & Drop',
-  'fill-blanks': 'Fill Blanks',
-  'editable':    'Edit Code',
+  'read-only':       'Read',
+  'drag-blocks':     'Drag & Drop',
+  'fill-blanks':     'Fill Blanks',
+  'editable':        'Edit Code',
+  'variable-box':    'Interactive',
+  'predict-value':   'Predict',
+  'variable-match':  'Match',
+  'robot-dashboard': 'Dashboard',
 };
 
 // ─── Props ────────────────────────────────────────────────────────────────────
