@@ -193,6 +193,27 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-011',
+    title: 'Loops: Making Robots Repeat Actions',
+    description:
+      'Learn how for loops and while loops let robots repeat actions automatically. ' +
+      'Trace loop execution step by step, assemble sensor loops from blocks, ' +
+      'and write timed autonomous drive sequences.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Explain what a loop does and why robots need them' },
+      { id: 2, label: 'Trace a for loop to predict the final variable value' },
+      { id: 3, label: 'Complete a for loop by filling in the correct parts' },
+      { id: 4, label: 'Assemble a while loop from code blocks' },
+      { id: 5, label: 'Write a timed autonomous drive using a while loop' },
+      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:

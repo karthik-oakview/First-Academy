@@ -1,0 +1,280 @@
+Build Programming Academy Lesson P6 – Java Basics: Writing Your First FTC Program using the existing Programming Studio.
+
+Reuse all existing systems including Programming Studio, Student Progress, XP, badges, quizzes, review answers, localStorage, and the existing First Academy cyber-tech UI. Do not create new infrastructure.
+
+Lesson Goal
+
+Introduce students to Java syntax for the first time.
+
+This lesson should not overwhelm students with programming theory. Instead, it should help them recognize Java code and understand its basic structure.
+
+Students should leave the lesson feeling comfortable reading simple FTC code.
+
+Estimated lesson time: 20–25 minutes
+
+Reward:
+
+100 XP
+Java Explorer badge
+Learning Objectives
+
+By the end of this lesson students should:
+
+Understand that FTC programs are written in Java.
+Recognize Java statements.
+Understand that every statement ends with a semicolon.
+Read simple Java code.
+Match Java code with robot actions.
+Lesson Flow
+1. Introduction
+
+Display:
+
+Everything you've learned so far—algorithms, variables, decisions, and loops—is written in Java when programming an FTC robot.
+
+Show:
+
+Algorithm
+
+↓
+
+Java Code
+
+↓
+
+Robot Action
+
+Explain that Java is simply another way of writing instructions.
+
+2. Meet Your First Java Statement
+
+Introduce one statement at a time.
+
+Example:
+
+motor.setPower(1.0);
+
+Highlight:
+
+motor
+setPower
+(1.0)
+;
+
+Students click each highlighted section to see an explanation.
+
+Example:
+
+motor
+
+"The motor you want to control."
+
+setPower
+
+"The command to change motor speed."
+
+1.0
+
+"Run at full power."
+
+;
+
+"Marks the end of the instruction."
+
+3. Interactive Exercise – Match Code to Action
+
+Display Java code.
+
+motor.setPower(1.0);
+
+Students choose the robot action.
+
+Choices:
+
+Move forward
+Stop motor
+Close claw
+Turn robot
+
+Provide immediate feedback.
+
+Repeat with several examples.
+
+Examples:
+
+motor.setPower(0);
+claw.setPosition(1.0);
+claw.setPosition(0);
+4. Interactive Exercise – Build a Java Statement
+
+Provide draggable code blocks.
+
+motor
+
+setPower
+
+(
+
+1.0
+
+)
+
+;
+
+Students assemble the correct statement.
+
+Run button validates syntax.
+
+Explain mistakes.
+
+5. Interactive Exercise – Find the Error
+
+Show:
+
+motor.setPower(1.0)
+
+Ask:
+
+"What is missing?"
+
+Choices:
+
+Semicolon
+Parentheses
+Motor
+Number
+
+Repeat with several syntax mistakes.
+
+Examples:
+
+Missing parentheses.
+
+Missing period.
+
+Wrong capitalization.
+
+Missing value.
+
+6. Interactive Exercise – Read the Program
+
+Show:
+
+motor.setPower(1.0);
+
+claw.setPosition(1.0);
+
+motor.setPower(0);
+
+Students predict what happens.
+
+Animate execution one line at a time.
+
+Highlight the currently executing line.
+
+Display matching robot animation.
+
+7. Java Syntax Tips
+
+Introduce:
+
+Statements end with ;
+Java is case-sensitive.
+Spelling matters.
+Every character matters.
+Computers cannot guess.
+
+Keep explanations visual and concise.
+
+8. Knowledge Check
+
+Three quick questions.
+
+Examples:
+
+What does the semicolon do?
+
+Is Java case-sensitive?
+
+Which statement is written correctly?
+
+Immediate feedback.
+
+9. Final Quiz
+
+Create five multiple-choice questions.
+
+Include:
+
+Java syntax
+Matching code to robot actions
+Missing semicolon
+Reading simple code
+Identifying syntax errors
+
+If score is:
+
+4/5 or 5/5 → Complete lesson.
+3/5 or lower → Display Review Answers and allow retry.
+
+Save highest score.
+
+10. Completion
+
+Award:
+
+100 XP
+Java Explorer badge
+
+Update Student Progress.
+
+Unlock Programming Lesson P7.
+
+Visual Requirements
+
+Highlight Java syntax using color coding.
+
+Example:
+
+motor      (blue)
+
+setPower   (green)
+
+1.0        (orange)
+
+;          (red)
+
+Highlight each line while it executes.
+
+Animate the corresponding robot action.
+
+FTC Connections
+
+Use realistic FTC examples throughout the lesson:
+
+leftMotor.setPower(1.0);
+rightMotor.setPower(1.0);
+claw.setPosition(1.0);
+armMotor.setPower(0.5);
+
+Do not introduce complex FTC SDK classes yet.
+
+Focus on understanding simple Java commands.
+
+UI Requirements
+Maintain the existing First Academy cyber-tech design.
+Use existing cards, buttons, animations, progress indicators, and console.
+Make the lesson responsive for desktop and mobile.
+Keep reading to a minimum—students should learn primarily through interaction.
+Success Criteria
+
+A student completing this lesson should:
+
+Recognize basic Java syntax.
+Understand what a Java statement looks like.
+Match simple Java code to robot actions.
+Identify common beginner syntax mistakes.
+Feel confident moving on to writing more complete FTC programs.
+Why this lesson?
+
+This is the natural bridge between learning programming concepts and writing real FTC code. It introduces Java in a way that's approachable and immediately relevant to robotics, making later lessons on methods, classes, and the FTC SDK much easier to understand.
