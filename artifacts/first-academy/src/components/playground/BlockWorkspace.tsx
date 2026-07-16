@@ -168,7 +168,7 @@ export function BlockWorkspace({ blocks, solution, onPass, resetKey }: BlockWork
   useEffect(() => {
     const filled = slots.every((s) => s !== null);
     if (!filled) { onPass(false); return; }
-    const correct = slots.every((s, i) => s === solution[i]);
+    const correct = slots.every((s, i) => s !== null && blockMap[s].code === blockMap[solution[i]].code);
     onPass(correct);
   }, [slots, solution, onPass]);
 
