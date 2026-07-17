@@ -527,7 +527,7 @@ export default function MissionControl() {
                       </div>
 
                       <div className="flex flex-col gap-1.5 pl-1">
-                        {programmingMissions.map((pm, i) => {
+                        {programmingMissions.filter(pm => pm.id !== 'MSN-006').map((pm, i) => {
                           const s = getMissionStatus(pm.id);
                           return (
                             <div key={pm.id} className="flex items-center gap-2 font-mono text-xs text-muted-foreground/50">
@@ -536,10 +536,11 @@ export default function MissionControl() {
                                 s !== 'locked'    ? 'bg-primary animate-pulse' :
                                                     'bg-border/40'
                               }`} aria-hidden />
-                              <span className={s === 'completed' ? 'text-emerald-400/70 line-through' : s !== 'locked' ? 'text-primary/70' : ''}>
+                              <span className={s === 'completed' ? 'text-emerald-400/70' : s !== 'locked' ? 'text-primary/70' : ''}>
                                 P{i + 1} — {pm.title}
                               </span>
                               <span className="text-muted-foreground/30">· {pm.xp} XP</span>
+                              {s === 'completed' && <CheckCircle className="h-3 w-3 text-emerald-400/50 ml-auto shrink-0" aria-hidden />}
                             </div>
                           );
                         })}
