@@ -1,0 +1,219 @@
+You are continuing development of the existing First Academy React + TypeScript + Vite project.
+
+IMPORTANT
+
+Programming Academy Lessons P1–P9 are already complete.
+
+DO NOT create a new lesson framework.
+
+DO NOT create new quiz components.
+
+DO NOT create new progress tracking.
+
+DO NOT create new badge logic.
+
+DO NOT create new localStorage logic.
+
+DO NOT create new animations.
+
+DO NOT create new layouts.
+
+DO NOT create new routing.
+
+Instead, reuse the existing Programming Lesson template and infrastructure exactly as implemented in P9.
+
+Only replace the educational content, images, exercises, quiz questions, badge information, XP metadata, and lesson navigation.
+
+The objective is to minimize new code and maximize reuse of existing components.
+
+Lesson Information
+
+Lesson: Programming P10
+
+Title: Introduction to the FTC SDK & OpModes
+
+Reward:
+
+100 XP
+OpMode Explorer Badge
+
+Unlock:
+
+Programming Lesson P11
+
+Estimated lesson time:
+
+20–25 minutes
+
+Learning Objectives
+
+Students should learn:
+
+What the FTC SDK is.
+What an OpMode is.
+The difference between Autonomous and TeleOp.
+How an FTC program is organized.
+Recognize the basic structure of a real FTC OpMode.
+
+Do not teach advanced Java.
+
+Focus on understanding the overall structure.
+
+Reuse Existing Lesson Sections
+
+Reuse the same lesson flow already implemented in previous Programming Academy lessons.
+
+Only replace the lesson content.
+
+Sections should include:
+
+Introduction
+Interactive Learning Activity
+Hands-on Exercise
+Knowledge Check
+Final Quiz
+Lesson Completion
+
+Reuse the existing UI for all sections.
+
+Interactive Activities
+
+Replace previous activities with FTC SDK content.
+
+Examples:
+
+Activity 1
+
+Match:
+
+FTC SDK
+OpMode
+TeleOp
+Autonomous
+
+to their definitions.
+
+Activity 2
+
+Show a simplified FTC program.
+
+Students click each section to learn its purpose.
+
+Highlight:
+
+Class
+@TeleOp annotation
+runOpMode()
+waitForStart()
+while(opModeIsActive())
+Activity 3
+
+Arrange the steps of an FTC program into the correct order.
+
+Examples:
+
+Initialize Robot
+
+↓
+
+Wait for Start
+
+↓
+
+Read Gamepad
+
+↓
+
+Move Motors
+
+↓
+
+Repeat Until Stop
+
+Activity 4
+
+Choose whether a task belongs in:
+
+TeleOp
+
+or
+
+Autonomous
+
+Examples:
+
+Driver controls robot
+
+Robot follows pre-programmed path
+
+Driver opens claw
+
+Robot parks automatically
+
+Knowledge Check
+
+Reuse the existing Knowledge Check component.
+
+Replace only the questions.
+
+Final Quiz
+
+Reuse the existing quiz engine.
+
+Replace only the five questions.
+
+Maintain existing scoring.
+
+Maintain existing Review Answers behavior.
+
+Maintain retry functionality.
+
+Maintain localStorage.
+
+Completion
+
+Reuse the existing completion screen.
+
+Only update:
+
+Badge
+XP
+Lesson title
+Unlock P11
+UI Requirements
+
+Reuse:
+
+Existing lesson layout
+Existing animations
+Existing cards
+Existing buttons
+Existing progress bar
+Existing console
+Existing navigation
+Existing responsive behavior
+
+Do not redesign the interface.
+
+Code Requirements
+
+Modify as little code as possible.
+
+Reuse existing components wherever possible.
+
+Prefer passing new lesson data into existing reusable components rather than creating new components.
+
+Avoid duplicate code.
+
+If an existing interactive component can support the new lesson with different data, reuse it instead of creating another version.
+
+Success Criteria
+
+A student completing P10 should understand:
+
+What the FTC SDK is.
+What an OpMode is.
+The difference between TeleOp and Autonomous.
+The high-level structure of an FTC robot program.
+
+The lesson should feel consistent with Programming Lessons P1–P9 while adding minimal new code.
