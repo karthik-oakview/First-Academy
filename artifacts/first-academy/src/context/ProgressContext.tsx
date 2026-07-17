@@ -18,6 +18,7 @@ export interface Badge {
   id: string;
   label: string;
   icon: string; // emoji
+  earnedAt?: number; // Unix timestamp (ms) — set when the badge is awarded
 }
 
 export interface ProgressState {
@@ -29,7 +30,7 @@ export interface ProgressState {
 
 // ─── Static mission data ──────────────────────────────────────────────────────
 
-const BADGE_CATALOG: Record<string, Badge> = {
+export const BADGE_CATALOG: Record<string, Badge> = {
   'robot-explorer':  { id: 'robot-explorer',  label: 'Robot Explorer',  icon: '🤖' },
   'power-expert':    { id: 'power-expert',    label: 'Power Expert',    icon: '🔋' },
   'driver-ready':    { id: 'driver-ready',    label: 'Driver Ready',    icon: '🎮' },
@@ -45,7 +46,7 @@ const BADGE_CATALOG: Record<string, Badge> = {
 };
 
 /** Badges awarded when a mission is completed */
-const MISSION_BADGES: Record<string, string[]> = {
+export const MISSION_BADGES: Record<string, string[]> = {
   'MSN-001': ['robot-explorer'],
   'MSN-002': ['power-expert'],
   'MSN-003': ['driver-ready'],
@@ -191,11 +192,12 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       // Award any badges tied to this mission
       const awardIds    = MISSION_BADGES[id] ?? [];
       const existingIds = new Set(prev.badges.map((b) => b.id));
+      const now         = Date.now();
       const newBadges   = [
         ...prev.badges,
         ...awardIds
           .filter((bid) => !existingIds.has(bid))
-          .map((bid) => BADGE_CATALOG[bid])
+          .map((bid) => BADGE_CATALOG[bid] ? { ...BADGE_CATALOG[bid], earnedAt: now } : undefined)
           .filter((b): b is Badge => Boolean(b)),
       ];
 
