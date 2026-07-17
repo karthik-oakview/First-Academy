@@ -22,7 +22,7 @@ const stagger: Variants = {
 };
 
 // All missions that belong to the Programming track, in display order
-const PROGRAMMING_IDS = ['MSN-007', 'MSN-008', 'MSN-009', 'MSN-010', 'MSN-011', 'MSN-012', 'MSN-013', 'MSN-014', 'MSN-015', 'MSN-016', 'MSN-017'];
+const PROGRAMMING_IDS = ['MSN-007', 'MSN-008', 'MSN-009', 'MSN-010', 'MSN-011', 'MSN-012', 'MSN-013', 'MSN-014', 'MSN-015', 'MSN-016', 'MSN-017', 'MSN-018'];
 
 export default function ProgrammingAcademy() {
   const [, navigate] = useLocation();

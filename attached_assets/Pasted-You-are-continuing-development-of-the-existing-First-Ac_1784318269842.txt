@@ -1,0 +1,259 @@
+You are continuing development of the existing First Academy React + TypeScript + Vite project.
+
+IMPORTANT
+
+Programming Academy Lessons P1–P11 are already complete.
+
+This project already has a complete reusable lesson framework.
+
+Reuse:
+
+Lesson template
+Programming Studio
+Quiz engine
+Knowledge Check
+Review Answers
+Progress tracking
+XP system
+Badge system
+localStorage
+Navigation
+Animations
+UI components
+
+Do NOT recreate any existing components.
+
+Modify only the lesson content, interactive exercise data, quiz questions, badge metadata, XP reward, and unlock information.
+
+Minimize code generation by extending existing components instead of creating new ones.
+
+Lesson Information
+
+Lesson: Programming P12
+
+Title: Controlling Servos – Opening and Closing Robot Mechanisms
+
+Reward:
+
+100 XP
+Servo Specialist Badge
+
+Unlock:
+
+Programming Lesson P13
+
+Estimated lesson time:
+
+20–25 minutes
+Learning Objectives
+
+Students should learn:
+
+What a Servo is.
+The difference between a motor and a servo.
+How setPosition() works.
+Servo position values from 0.0 to 1.0.
+Common FTC uses for servos (claws, wrists, arms, launchers).
+
+Focus on practical FTC applications rather than advanced Java.
+
+Reuse Existing Lesson Sections
+
+Reuse the existing lesson structure:
+
+Introduction
+Interactive Learning Activity
+Hands-on Exercise
+Knowledge Check
+Final Quiz
+Lesson Completion
+
+Do not redesign the lesson layout.
+
+Interactive Activities
+Activity 1 – Meet the Servo
+
+Display an FTC robot with highlighted servo-powered mechanisms:
+
+Claw
+Wrist
+Intake Gate
+
+Clicking each mechanism highlights the matching Java declaration:
+
+Servo clawServo;
+
+Servo wristServo;
+
+Servo intakeGate;
+
+Explain what each servo controls.
+
+Activity 2 – Servo Position Simulator
+
+Reuse the existing slider interaction.
+
+Display:
+
+0.0 ------------------- 1.0
+
+As students move the slider:
+
+Animate the claw opening and closing.
+Show the matching Java code updating live.
+
+Example:
+
+clawServo.setPosition(0.75);
+
+Explain:
+
+0.0 = one extreme
+1.0 = opposite extreme
+
+Note that actual positions depend on how the robot is built and programmed.
+
+Activity 3 – Match Code to Servo Action
+
+Show Java statements.
+
+Example:
+
+clawServo.setPosition(1.0);
+
+Students choose:
+
+Open Claw
+Close Claw
+Rotate Wrist
+Stop Motor
+
+Provide immediate feedback.
+
+Repeat with several realistic examples.
+
+Activity 4 – Build the Servo Code
+
+Students drag code blocks to create:
+
+clawServo.setPosition(1.0);
+
+Include several challenges with different servo names and positions.
+
+Press Run to animate the servo movement.
+
+Activity 5 – Debug the Servo Code
+
+Show incorrect examples.
+
+Example:
+
+clawServo.setPosition(2.0);
+
+Ask:
+
+"What is wrong?"
+
+Include examples such as:
+
+Position outside valid range.
+Missing semicolon.
+Incorrect method name.
+Missing parentheses.
+
+Provide explanations for each correction.
+
+Knowledge Check
+
+Reuse the existing Knowledge Check component.
+
+Replace only the questions.
+
+Topics:
+
+Servo vs Motor
+setPosition()
+Position range
+Common FTC servo uses
+Reading simple servo code
+Final Quiz
+
+Reuse the existing quiz engine.
+
+Create five multiple-choice questions.
+
+Example topics:
+
+Valid servo position range
+Which method controls a servo?
+Difference between motors and servos
+Matching code to robot behavior
+Identifying syntax errors
+
+Maintain:
+
+Existing scoring
+Review Answers
+Retry
+Highest score
+localStorage
+Completion
+
+Reuse the completion screen.
+
+Award:
+
+100 XP
+Servo Specialist Badge
+
+Unlock Programming Lesson P13.
+
+FTC Connections
+
+Use realistic FTC examples such as:
+
+Servo clawServo;
+
+clawServo.setPosition(1.0);
+
+clawServo.setPosition(0.0);
+
+wristServo.setPosition(0.5);
+
+Explain that servos control robot mechanisms that move to specific positions rather than spinning continuously like drive motors.
+
+UI Requirements
+
+Reuse:
+
+Existing lesson layout
+Existing cards
+Existing animations
+Existing buttons
+Existing progress bar
+Existing console
+Existing navigation
+
+Maintain the First Academy cyber-tech visual style.
+
+No redesign.
+
+Code Requirements
+
+Reuse existing components whenever possible.
+
+Do not duplicate code.
+
+Only replace lesson content and activity data.
+
+Generate minimal new code.
+
+Success Criteria
+
+After completing P12, students should:
+
+Understand the purpose of a servo in FTC.
+Know how setPosition() works.
+Recognize the typical servo position range.
+Read and understand simple servo code.
+Be prepared to use motors and servos together in future FTC programs.

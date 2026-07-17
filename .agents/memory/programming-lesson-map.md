@@ -18,17 +18,18 @@ description: Mission IDs, XP totals, and unlock chain for the Programming Academ
 | P9     | MSN-015    | Classes & Objects: Your Robot in Code  | 100 |
 | P10    | MSN-016    | FTC SDK & OpModes                      | 100 |
 | P11    | MSN-017    | Controlling Motors – Making the Robot Move | 100 |
+| P12    | MSN-018    | Controlling Servos – Opening and Closing Robot Mechanisms | 100 |
 
-**Total: 11 lessons, 1100 XP**
+**Total: 12 lessons, 1200 XP**
 
 ## Unlock chain
 
-MSN-004 → MSN-007 → MSN-008 → MSN-009 → MSN-010 → MSN-011 → MSN-012 → MSN-013 → MSN-014 → MSN-015 → MSN-016 → MSN-017 → MSN-005
+MSN-004 → MSN-007 → MSN-008 → MSN-009 → MSN-010 → MSN-011 → MSN-012 → MSN-013 → MSN-014 → MSN-015 → MSN-016 → MSN-017 → MSN-018 → MSN-005
 
 MSN-005 ("Engineering Notebook 101") is the terminal mission after the programming chain.
 
-## Next P12 slot
+## Next P13 slot
 
-A future P12 lesson would use MSN-018. To add it:
-- Update `MISSION_UNLOCKS`: MSN-017 → MSN-018 → MSN-005
-- Add MSN-018 to both `PROGRAMMING_IDS` constants (MissionControl.tsx + ProgrammingAcademy.tsx) and `BADGE_MISSION_ORDER`.
+A future P13 lesson would use MSN-019. To add it:
+- Update `MISSION_UNLOCKS`: MSN-018 → MSN-019 → MSN-005
+- Add MSN-019 to both `PROGRAMMING_IDS` constants (MissionControl.tsx + ProgrammingAcademy.tsx) and `BADGE_MISSION_ORDER`.
