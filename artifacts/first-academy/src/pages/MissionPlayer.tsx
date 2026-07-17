@@ -26,6 +26,7 @@ import { ServosChallenge }             from '@/components/challenges/ServosChall
 import { GamepadChallenge }            from '@/components/challenges/GamepadChallenge';
 import { SensorsChallenge }            from '@/components/challenges/SensorsChallenge';
 import { TeleOpChallenge }             from '@/components/challenges/TeleOpChallenge';
+import { AutonomousChallenge }         from '@/components/challenges/AutonomousChallenge';
 import { missions } from '@/data/missions';
 import {
   Wrench, Radio, Zap, Clock, ChevronLeft, PlayCircle, Circle, CheckCircle2,
@@ -83,7 +84,7 @@ function ChallengeScreen({ missionId }: { missionId: string }) {
 
   // Studio missions use a fixed viewport layout (no page scroll; exercises scroll internally).
   // Other challenges use a normal scrollable page.
-  const isStudio = missionId === 'MSN-006' || missionId === 'MSN-007' || missionId === 'MSN-008' || missionId === 'MSN-009' || missionId === 'MSN-010' || missionId === 'MSN-011' || missionId === 'MSN-012' || missionId === 'MSN-013' || missionId === 'MSN-014' || missionId === 'MSN-015' || missionId === 'MSN-016' || missionId === 'MSN-017' || missionId === 'MSN-018' || missionId === 'MSN-019' || missionId === 'MSN-020' || missionId === 'MSN-021';
+  const isStudio = missionId === 'MSN-006' || missionId === 'MSN-007' || missionId === 'MSN-008' || missionId === 'MSN-009' || missionId === 'MSN-010' || missionId === 'MSN-011' || missionId === 'MSN-012' || missionId === 'MSN-013' || missionId === 'MSN-014' || missionId === 'MSN-015' || missionId === 'MSN-016' || missionId === 'MSN-017' || missionId === 'MSN-018' || missionId === 'MSN-019' || missionId === 'MSN-020' || missionId === 'MSN-021' || missionId === 'MSN-022';
 
   const challengeContent =
     missionId === 'MSN-002' ? <PowerYourRobotChallenge />
@@ -105,6 +106,7 @@ function ChallengeScreen({ missionId }: { missionId: string }) {
     : missionId === 'MSN-019' ? <GamepadChallenge />
     : missionId === 'MSN-020' ? <SensorsChallenge />
     : missionId === 'MSN-021' ? <TeleOpChallenge />
+    : missionId === 'MSN-022' ? <AutonomousChallenge />
     : <ComponentIdentificationChallenge />;
 
   return (

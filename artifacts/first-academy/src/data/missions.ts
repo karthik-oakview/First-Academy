@@ -422,6 +422,27 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-022',
+    title: 'Build Your First Autonomous Program',
+    description:
+      'Learn how autonomous programs differ from TeleOp. ' +
+      'Read, arrange, and build a complete FTC autonomous routine that drives, scores, and parks — ' +
+      'all without any driver input.',
+    xp: 200,
+    difficulty: 'Intermediate',
+    estimatedTime: '25-30 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Explain the difference between TeleOp and Autonomous' },
+      { id: 2, label: 'Read and trace a basic autonomous OpMode' },
+      { id: 3, label: 'Understand @Autonomous, waitForStart(), and sleep()' },
+      { id: 4, label: 'Arrange a full autonomous routine in correct order' },
+      { id: 5, label: 'Complete the Score and Park mission challenge' },
+      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:

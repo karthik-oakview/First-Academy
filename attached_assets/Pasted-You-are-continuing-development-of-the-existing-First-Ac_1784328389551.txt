@@ -1,0 +1,297 @@
+You are continuing development of the existing First Academy React + TypeScript + Vite project.
+
+IMPORTANT
+
+Programming Academy Lessons P1–P15 are already complete.
+
+Reuse the existing lesson framework.
+
+Reuse:
+
+Lesson layout
+Navigation
+Progress tracking
+XP system
+Badge system
+Quiz engine
+Knowledge Check
+Review Answers
+Mission Challenge component
+localStorage
+Shared UI components
+Existing animations
+
+Do NOT recreate or redesign any infrastructure.
+
+Generate the minimum amount of new code possible.
+
+Only add lesson-specific content and configure the existing Mission Challenge component for this lesson.
+
+Lesson Information
+
+Lesson: Programming P16
+
+Title: Build Your First Autonomous Program
+
+Reward:
+
+200 XP
+Autonomous Engineer Badge
+
+Unlock:
+
+Programming Academy Final Challenge
+
+Estimated lesson time:
+
+25–30 minutes
+Lesson Goal
+
+Students will learn how autonomous programs differ from TeleOp by creating a complete FTC autonomous routine.
+
+The lesson should emphasize that autonomous programs execute pre-programmed instructions without driver input.
+
+Learning Objectives
+
+By the end of this lesson, students should be able to:
+
+Explain the difference between TeleOp and Autonomous.
+Understand why Autonomous does not use gamepad input.
+Read the structure of a basic autonomous OpMode.
+Build a simple autonomous routine.
+Predict robot behavior from autonomous code.
+Lesson Structure
+
+Reuse the existing lesson framework.
+
+Sections:
+
+Mission Briefing
+Autonomous vs TeleOp
+Interactive Build Activities
+Mission Challenge
+Knowledge Check
+Final Quiz
+Completion
+Mission Briefing
+
+Display:
+
+Mission
+
+The match has started.
+
+Drivers may not touch the controls.
+
+Your robot must:
+
+Leave the starting area.
+Drive to a game element.
+Pick it up.
+Deliver it.
+Park in the correct zone.
+
+Everything must happen automatically.
+
+Interactive Activity 1 – TeleOp vs Autonomous
+
+Display two side-by-side animations.
+
+TeleOp
+
+Driver uses joysticks and buttons.
+
+Autonomous
+
+Robot follows programmed instructions automatically.
+
+Students sort different actions into the correct category.
+
+Examples:
+
+Driver moves joystick.
+Robot drives a fixed distance.
+Driver opens the claw.
+Robot parks automatically.
+Interactive Activity 2 – Read the Autonomous Program
+
+Display a simplified FTC autonomous OpMode.
+
+@Autonomous(name="Auto")
+public class BasicAuto extends LinearOpMode {
+
+    public void runOpMode() {
+
+        waitForStart();
+
+        leftMotor.setPower(0.5);
+        rightMotor.setPower(0.5);
+        sleep(1000);
+
+        leftMotor.setPower(0);
+        rightMotor.setPower(0);
+    }
+}
+
+Students click each section to learn its purpose.
+
+Explain:
+
+@Autonomous
+waitForStart()
+sleep()
+Robot movement
+Stopping the robot
+Interactive Activity 3 – Arrange the Autonomous Routine
+
+Students place actions in the correct order.
+
+Goal:
+
+Wait for Start
+Drive Forward
+Close Claw
+Lift Arm
+Turn Right
+Open Claw
+Park
+
+Animate the robot after each correct step.
+
+Interactive Activity 4 – Build the Code
+
+Students drag code blocks into the correct order.
+
+Examples:
+
+waitForStart();
+
+leftMotor.setPower(0.5);
+
+rightMotor.setPower(0.5);
+
+sleep(1000);
+
+clawServo.setPosition(1.0);
+
+leftMotor.setPower(0);
+
+rightMotor.setPower(0);
+
+Press Run to execute the routine.
+
+⭐ Mission Challenge – Score and Park
+
+Reuse the existing Mission Challenge component.
+
+Mission:
+
+The robot must:
+
+Leave the starting tile.
+Drive to a scoring location.
+Pick up a game element.
+Lift the arm.
+Score the game element.
+Park in the designated zone.
+
+Students arrange the robot actions into the correct order.
+
+Animate the robot completing the autonomous path.
+
+Provide immediate feedback if the sequence is incorrect.
+
+Display an execution console.
+
+Example:
+
+Initializing Robot...
+
+Waiting for Start...
+
+Driving...
+
+Closing Claw...
+
+Lifting Arm...
+
+Turning...
+
+Scoring...
+
+Parking...
+
+Mission Complete
+Knowledge Check
+
+Reuse the existing Knowledge Check component.
+
+Topics:
+
+Autonomous vs TeleOp
+waitForStart()
+sleep()
+Program sequence
+Autonomous decision making
+Final Quiz
+
+Reuse the existing quiz engine.
+
+Create five multiple-choice questions.
+
+Topics:
+
+Difference between TeleOp and Autonomous
+@Autonomous
+waitForStart()
+Program order
+Reading autonomous code
+
+Maintain:
+
+Existing scoring
+Review Answers
+Retry
+Highest score
+localStorage
+Completion
+
+Award:
+
+200 XP
+Autonomous Engineer Badge
+
+Unlock:
+
+Programming Academy Final Challenge
+
+FTC Connections
+
+Use simplified but recognizable FTC SDK examples.
+
+Explain that autonomous programs often use sensors, encoders, timers, and vision systems, but this lesson focuses on the basic structure and flow.
+
+UI Requirements
+
+Reuse the existing cyber-tech First Academy design.
+
+Maintain visual consistency.
+
+Keep interactions visual and engaging.
+
+Avoid long blocks of instructional text.
+
+Code Requirements
+Reuse all existing lesson components.
+Reuse the Mission Challenge component from P15.
+Generate minimal new code.
+Avoid duplicate logic.
+Success Criteria
+
+A student completing P16 should:
+
+Understand how autonomous programs work.
+Recognize the structure of an FTC autonomous OpMode.
+Build a simple autonomous routine.
+Successfully complete an autonomous mission.
+Be ready for the Programming Academy Final Challenge.
