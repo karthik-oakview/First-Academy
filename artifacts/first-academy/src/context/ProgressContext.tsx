@@ -46,6 +46,7 @@ export const BADGE_CATALOG: Record<string, Badge> = {
   'method-master':      { id: 'method-master',      label: 'Method Master',      icon: '⚙️' },
   'object-architect':   { id: 'object-architect',   label: 'Object Architect',   icon: '🏗️' },
   'opmode-explorer':    { id: 'opmode-explorer',    label: 'OpMode Explorer',    icon: '📡' },
+  'motor-commander':    { id: 'motor-commander',    label: 'Motor Commander',    icon: '🏎️' },
 };
 
 /** Badges awarded when a mission is completed */
@@ -65,6 +66,7 @@ export const MISSION_BADGES: Record<string, string[]> = {
   'MSN-014': ['method-master'],
   'MSN-015': ['object-architect'],
   'MSN-016': ['opmode-explorer'],
+  'MSN-017': ['motor-commander'],
 };
 
 /** Which mission each mission unlocks on completion */
@@ -82,7 +84,8 @@ const MISSION_UNLOCKS: Record<string, string> = {
   'MSN-013': 'MSN-014',
   'MSN-014': 'MSN-015',
   'MSN-015': 'MSN-016',
-  'MSN-016': 'MSN-005',
+  'MSN-016': 'MSN-017',
+  'MSN-017': 'MSN-005',
 };
 
 // ─── Default / persistence helpers ───────────────────────────────────────────

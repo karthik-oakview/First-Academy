@@ -1,0 +1,262 @@
+You are continuing development of the existing First Academy React + TypeScript + Vite project.
+
+IMPORTANT
+
+Programming Academy Lessons P1–P10 are already complete.
+
+This project already has a complete reusable lesson framework.
+
+Reuse:
+
+Lesson template
+Programming Studio
+Quiz engine
+Knowledge Check
+Review Answers
+Progress tracking
+XP system
+Badge system
+localStorage
+Navigation
+Animations
+UI components
+
+Do NOT recreate any existing components.
+
+Modify only the lesson content, interactive exercise data, quiz questions, badge metadata, XP reward, and unlock information.
+
+Minimize code generation by extending existing components instead of creating new ones.
+
+Lesson Information
+
+Lesson: Programming P11
+
+Title: Controlling Motors – Making the Robot Move
+
+Reward:
+
+100 XP
+Motor Commander Badge
+
+Unlock:
+
+Programming Lesson P12
+
+Estimated lesson time:
+
+20–25 minutes
+Learning Objectives
+
+Students should learn:
+
+What a DcMotor object is.
+How motors are mapped in code.
+How setPower() controls motor speed.
+The valid power range (-1.0 to 1.0).
+How multiple motors work together to move an FTC robot.
+
+Focus on understanding motor control, not advanced Java.
+
+Reuse Existing Lesson Sections
+
+Reuse the existing lesson structure:
+
+Introduction
+Interactive Learning Activity
+Hands-on Exercise
+Knowledge Check
+Final Quiz
+Lesson Completion
+
+Do not redesign the lesson layout.
+
+Interactive Activities
+Activity 1 – Meet the Motors
+
+Display a robot with:
+
+Left Drive Motor
+Right Drive Motor
+Arm Motor
+
+Clicking each motor highlights the matching Java declaration:
+
+DcMotor leftMotor;
+DcMotor rightMotor;
+DcMotor armMotor;
+
+Explain what each motor controls.
+
+Activity 2 – Motor Power Simulator
+
+Reuse the existing interactive framework.
+
+Add a slider:
+
+-1.0 -------- 0 -------- +1.0
+
+Students adjust motor power.
+
+Animate the robot:
+
++1.0 → Forward
+0 → Stop
+-1.0 → Reverse
+
+Display the matching Java code:
+
+leftMotor.setPower(0.75);
+
+Update the value live.
+
+Activity 3 – Match Code to Movement
+
+Show Java statements.
+
+Example:
+
+leftMotor.setPower(1.0);
+rightMotor.setPower(1.0);
+
+Students choose:
+
+Forward
+Backward
+Turn Left
+Turn Right
+Stop
+
+Provide immediate feedback.
+
+Repeat with several examples.
+
+Activity 4 – Build the Drive Code
+
+Students drag statements into the correct order.
+
+Goal:
+
+Drive Forward
+
+Correct answer:
+
+leftMotor.setPower(1.0);
+rightMotor.setPower(1.0);
+
+Run button animates the robot.
+
+Activity 5 – Debug the Motor Code
+
+Show incorrect examples.
+
+Example:
+
+leftMotor.setPower(2.0);
+
+Ask:
+
+"What is wrong?"
+
+Examples:
+
+Power outside valid range.
+Missing semicolon.
+Wrong motor name.
+Missing parentheses.
+
+Explain the correct solution.
+
+Knowledge Check
+
+Reuse the existing component.
+
+Replace only the questions.
+
+Topics:
+
+Motor power range
+DcMotor
+setPower()
+Forward vs Reverse
+Multiple motors
+Final Quiz
+
+Reuse the existing quiz engine.
+
+Create five multiple-choice questions.
+
+Examples:
+
+What is the valid motor power range?
+Which method moves a motor?
+Which code drives forward?
+What happens with power = 0?
+Which code contains an error?
+
+Maintain:
+
+Existing scoring
+Review Answers
+Retry
+Highest score
+localStorage
+Completion
+
+Reuse the completion screen.
+
+Award:
+
+100 XP
+Motor Commander Badge
+
+Unlock Programming Lesson P12.
+
+FTC Connections
+
+Use realistic FTC examples.
+
+Examples:
+
+leftMotor.setPower(1.0);
+
+rightMotor.setPower(1.0);
+
+armMotor.setPower(0.5);
+
+Explain that nearly every FTC robot uses DcMotor objects to control movement.
+
+UI Requirements
+
+Reuse:
+
+Existing lesson layout
+Existing cards
+Existing animations
+Existing buttons
+Existing progress bar
+Existing console
+Existing navigation
+
+Maintain the cyber-tech First Academy design.
+
+No redesign.
+
+Code Requirements
+
+Reuse existing components whenever possible.
+
+Do not duplicate code.
+
+Only replace lesson content and activity data.
+
+Generate minimal new code.
+
+Success Criteria
+
+After completing P11, students should:
+
+Understand how FTC motors are represented in Java.
+Use setPower() correctly.
+Understand the motor power range.
+Predict robot movement from simple motor code.
+Feel ready to learn about servos in Programming Lesson P12.

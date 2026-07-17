@@ -319,6 +319,27 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-017',
+    title: 'Controlling Motors – Making the Robot Move',
+    description:
+      'Learn how DcMotor objects represent physical motors in Java, ' +
+      'how hardwareMap links your code to Control Hub ports, ' +
+      'and how setPower() controls speed and direction with values from -1.0 to 1.0.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Explain what a DcMotor object is' },
+      { id: 2, label: 'Describe how motors are mapped with hardwareMap' },
+      { id: 3, label: 'Use setPower() to control motor speed and direction' },
+      { id: 4, label: 'State the valid motor power range (-1.0 to 1.0)' },
+      { id: 5, label: 'Predict robot movement from two-motor setPower() code' },
+      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:
