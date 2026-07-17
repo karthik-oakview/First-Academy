@@ -361,6 +361,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-019',
+    title: 'Gamepads & Driver Controls – Driving Your FTC Robot',
+    description:
+      'Learn what gamepad1 and gamepad2 are, how to read joysticks, buttons, triggers, and bumpers, ' +
+      'and how driver input controls motors and servos in a TeleOp OpMode.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Explain what gamepad1 and gamepad2 are' },
+      { id: 2, label: 'Read joystick, button, and trigger inputs from the gamepad' },
+      { id: 3, label: 'Connect driver input to motor and servo control' },
+      { id: 4, label: 'Explain the difference between Driver 1 and Driver 2 responsibilities' },
+      { id: 5, label: 'Predict what happens when buttons or joysticks are used' },
+      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:

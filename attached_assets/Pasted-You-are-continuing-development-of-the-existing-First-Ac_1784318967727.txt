@@ -1,0 +1,302 @@
+You are continuing development of the existing First Academy React + TypeScript + Vite project.
+
+IMPORTANT
+
+Programming Academy Lessons P1–P12 are already complete.
+
+This project already has a complete reusable lesson framework.
+
+Reuse:
+
+Lesson template
+Programming Studio
+Quiz engine
+Knowledge Check
+Review Answers
+Progress tracking
+XP system
+Badge system
+localStorage
+Navigation
+Animations
+UI components
+
+Do NOT recreate any existing components.
+
+Modify only the lesson content, interactive exercise data, quiz questions, badge metadata, XP reward, and unlock information.
+
+Minimize code generation by extending existing components instead of creating new ones.
+
+Lesson Information
+
+Lesson: Programming P13
+
+Title: Gamepads & Driver Controls – Driving Your FTC Robot
+
+Reward:
+
+100 XP
+Driver Control Expert Badge
+
+Unlock:
+
+Programming Lesson P14
+
+Estimated lesson time:
+
+20–25 minutes
+Learning Objectives
+
+Students should learn:
+
+What gamepad1 and gamepad2 are.
+How joysticks, buttons, triggers, and bumpers are read in code.
+How driver input controls motors and servos.
+The difference between Driver 1 and Driver 2 responsibilities.
+
+Use realistic FTC examples throughout.
+
+Reuse Existing Lesson Sections
+
+Reuse the existing lesson structure:
+
+Introduction
+Interactive Learning Activity
+Hands-on Exercise
+Knowledge Check
+Final Quiz
+Lesson Completion
+
+Do not redesign the lesson layout.
+
+Interactive Activities
+Activity 1 – Explore the FTC Gamepad
+
+Display a realistic FTC-style gamepad diagram.
+
+Students click:
+
+Left Stick
+Right Stick
+A
+B
+X
+Y
+Left Trigger
+Right Trigger
+Left Bumper
+Right Bumper
+D-Pad
+
+When selected, display:
+
+Java property
+Typical FTC use
+
+Examples:
+
+gamepad1.left_stick_y
+
+gamepad1.right_stick_x
+
+gamepad1.a
+
+gamepad1.right_trigger
+Activity 2 – Match the Control
+
+Students match controls to robot actions.
+
+Examples:
+
+Gamepad Input	Robot Action
+Left Stick	Drive Forward/Backward
+Right Stick	Turn Robot
+A Button	Open Claw
+B Button	Close Claw
+Right Trigger	Raise Arm
+
+Immediate feedback.
+
+Activity 3 – Read the Code
+
+Display:
+
+if (gamepad1.a) {
+    clawServo.setPosition(1.0);
+}
+
+Question:
+
+"What happens?"
+
+Choices:
+
+Open Claw
+Close Claw
+Drive Forward
+Stop Robot
+
+Repeat with:
+
+leftMotor.setPower(-gamepad1.left_stick_y);
+armMotor.setPower(gamepad2.right_trigger);
+Activity 4 – Driver Simulator
+
+Reuse the existing simulator.
+
+Display:
+
+Virtual gamepad
+Robot
+
+Students press:
+
+Buttons
+Joysticks
+Triggers
+
+Animate:
+
+Drive motors
+Claw servo
+Arm motor
+
+Display the Java code executing in real time.
+
+Example:
+
+leftMotor.setPower(-gamepad1.left_stick_y);
+
+Highlight the changing value as the joystick moves.
+
+Activity 5 – Build the TeleOp Controls
+
+Students drag code blocks to connect controls to actions.
+
+Examples:
+
+Left stick → Drive motors
+A button → Open claw
+B button → Close claw
+Right trigger → Lift arm
+
+Press Run to test the robot.
+
+Activity 6 – Debug the Driver Code
+
+Show incorrect code.
+
+Example:
+
+if (gamepad.a)
+
+Ask:
+
+"What is wrong?"
+
+Include:
+
+Missing gamepad1
+Wrong property name
+Missing braces
+Wrong button
+Syntax error
+
+Explain each correction.
+
+Knowledge Check
+
+Reuse the existing Knowledge Check component.
+
+Replace only the questions.
+
+Topics:
+
+gamepad1 vs gamepad2
+Joysticks
+Buttons
+Triggers
+Reading driver input
+Final Quiz
+
+Reuse the existing quiz engine.
+
+Create five multiple-choice questions.
+
+Example topics:
+
+Which joystick drives the robot?
+Which property reads the A button?
+Which code controls a motor?
+Driver 1 vs Driver 2
+Reading joystick values
+
+Maintain:
+
+Existing scoring
+Review Answers
+Retry
+Highest score
+localStorage
+Completion
+
+Reuse the completion screen.
+
+Award:
+
+100 XP
+Driver Control Expert Badge
+
+Unlock Programming Lesson P14.
+
+FTC Connections
+
+Use realistic FTC code examples such as:
+
+leftMotor.setPower(-gamepad1.left_stick_y);
+
+rightMotor.setPower(-gamepad1.right_stick_y);
+
+if (gamepad1.a) {
+    clawServo.setPosition(1.0);
+}
+
+armMotor.setPower(gamepad2.right_trigger);
+
+Explain that this is the type of code students will see in a real TeleOp OpMode.
+
+UI Requirements
+
+Reuse:
+
+Existing lesson layout
+Existing cards
+Existing animations
+Existing buttons
+Existing progress bar
+Existing console
+Existing navigation
+
+Maintain the existing First Academy cyber-tech design.
+
+No redesign.
+
+Code Requirements
+
+Reuse existing components whenever possible.
+
+Do not duplicate code.
+
+Only replace lesson content and activity data.
+
+Generate minimal new code.
+
+Success Criteria
+
+After completing P13, students should:
+
+Understand how FTC gamepads are represented in code.
+Read common gamepad1 and gamepad2 inputs.
+Connect driver controls to robot actions.
+Predict what happens when buttons or joysticks are used.
+Feel prepared to learn how sensors provide feedback to the robot in Programming Lesson P14.
