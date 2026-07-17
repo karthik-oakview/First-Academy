@@ -235,6 +235,27 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-013',
+    title: 'Java Variables and Data Types',
+    description:
+      'Learn how Java stores information using int, double, boolean, and String. ' +
+      'Declare variables, match types to values, predict how variables change, ' +
+      'and interact with a live FTC robot dashboard.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Identify the four main Java data types used in FTC' },
+      { id: 2, label: 'Declare a Java variable with the correct type' },
+      { id: 3, label: 'Match variables to their correct data type' },
+      { id: 4, label: 'Predict how variable values change through assignments' },
+      { id: 5, label: 'Spot common Java type errors' },
+      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:

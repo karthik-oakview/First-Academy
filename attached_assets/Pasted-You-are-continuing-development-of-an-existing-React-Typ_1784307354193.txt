@@ -1,0 +1,356 @@
+You are continuing development of an existing React + TypeScript + Vite project called First Academy.
+
+The project already contains:
+
+Programming Studio framework
+Student Progress system
+XP and Badge system
+Quiz engine
+Review Answers functionality
+localStorage persistence
+Mission navigation
+Cyber-tech UI components
+Shared React components
+
+Do NOT rebuild or replace any existing infrastructure.
+
+Reuse all existing components, animations, quizzes, badges, routing, progress tracking, and localStorage.
+
+Only build Programming Academy Lesson P7.
+
+Lesson Goal
+
+Teach students how Java stores information using variables and basic data types.
+
+This lesson should bridge the gap between the programming concepts already learned and writing real FTC Java code.
+
+Students should understand:
+
+What a variable declaration looks like
+Why Java needs data types
+The difference between int, double, boolean, and String
+How values are stored and updated
+
+Estimated lesson time:
+
+20–25 minutes
+
+Reward:
+
+100 XP
+Data Keeper badge
+Learning Objectives
+
+By the end of the lesson students should:
+
+Declare simple Java variables.
+Recognize common Java data types.
+Update variable values.
+Predict variable values after execution.
+Understand why choosing the correct data type matters.
+Lesson Flow
+1. Introduction
+
+Explain:
+
+Java stores information inside variables.
+
+Show a simple example:
+
+int score = 0;
+
+Highlight each part:
+
+int
+score
+=
+0
+;
+
+Students click each part to see an explanation.
+
+2. Meet the Data Types
+
+Introduce one data type at a time.
+
+Integer
+int conesScored = 5;
+
+Explain:
+
+Whole numbers.
+
+FTC examples:
+
+Match score
+Team number
+Number of cones
+Double
+double motorPower = 0.75;
+
+Explain:
+
+Numbers with decimals.
+
+FTC examples:
+
+Motor power
+Servo position
+Battery voltage
+Boolean
+boolean isTouchPressed = true;
+
+Explain:
+
+Only two values:
+
+true
+false
+
+FTC examples:
+
+Touch sensor
+Robot enabled
+Arm at top?
+String
+String driverName = "Alex";
+
+Explain:
+
+Stores text.
+
+FTC examples:
+
+Driver name
+Team name
+Robot name
+3. Interactive Exercise – Match the Data Type
+
+Students drag variables to the correct type.
+
+Variables:
+
+score
+
+motorPower
+
+teamName
+
+touchPressed
+
+Data Types:
+
+int
+double
+String
+boolean
+
+Immediate feedback.
+
+4. Interactive Exercise – Predict the Value
+
+Show:
+
+int score = 0;
+
+score = score + 5;
+
+score = score + 10;
+
+Question:
+
+What is score now?
+
+Animate each step.
+
+Repeat with:
+
+double power = 0.5;
+
+power = 1.0;
+
+and
+
+boolean connected = false;
+
+connected = true;
+5. Interactive Exercise – Build the Variable
+
+Students assemble Java statements from draggable blocks.
+
+Example:
+
+double
+
+motorPower
+
+=
+
+0.5
+
+;
+
+Also include:
+
+int score = 0;
+
+boolean isReady = true;
+
+String robotName = "Titan";
+
+Validate syntax.
+
+Explain mistakes.
+
+6. Interactive Exercise – Fix the Error
+
+Show incorrect code.
+
+Examples:
+
+int power = 0.5;
+
+Ask:
+
+Why is this incorrect?
+
+String teamName = 8397;
+boolean running = "true";
+
+Students choose the correct explanation.
+
+7. FTC Robot Dashboard
+
+Create an interactive dashboard.
+
+Display:
+
+Score = 0
+
+Motor Power = 0.5
+
+Battery = 13.2
+
+Touch Sensor = false
+
+Robot Name = Titan
+
+Students press buttons:
+
+Score Cone
+Increase Power
+Press Touch Sensor
+Rename Robot
+
+Show variables updating in real time.
+
+Explain which data type changed.
+
+8. Knowledge Check
+
+Three quick questions.
+
+Examples:
+
+Which data type stores decimals?
+
+Which stores true/false?
+
+Which stores text?
+
+Immediate feedback.
+
+9. Final Quiz
+
+Five multiple-choice questions.
+
+Include:
+
+Variable declarations
+Choosing data types
+Predicting values
+Identifying incorrect code
+FTC examples
+
+If score is:
+
+4/5 or 5/5
+
+Award completion.
+
+If score is:
+
+3/5 or lower
+
+Show Review Answers.
+
+Explain every answer.
+
+Allow retry.
+
+Save highest score.
+
+10. Completion
+
+Award:
+
+100 XP
+Data Keeper badge
+
+Update Student Progress.
+
+Unlock Programming Lesson P8.
+
+Visual Requirements
+
+Use color highlighting.
+
+Example:
+
+int        → Blue
+
+score      → Cyan
+
+0          → Orange
+
+=          → White
+
+;          → Red
+
+Animate variable value changes.
+
+Show arrows indicating:
+
+Old Value
+
+↓
+
+New Value
+FTC Connections
+
+Use realistic FTC variables throughout:
+
+int score = 0;
+
+double motorPower = 0.75;
+
+boolean isTouchPressed = false;
+
+String teamName = "Robo Titans";
+
+Help students understand that these are exactly the kinds of variables they'll use in FTC robot programs.
+
+UI Requirements
+Maintain the existing First Academy cyber-tech design.
+Reuse existing cards, animations, buttons, and console.
+Responsive for desktop and mobile.
+Keep explanations short and interaction-focused.
+Success Criteria
+
+A student completing this lesson should:
+
+Understand the purpose of Java variables.
+Choose the correct data type for a given situation.
+Read and write simple Java variable declarations.
+Predict how variable values change during execution.
+Feel prepared to learn Java methods and FTC robot code in the next lesson.
