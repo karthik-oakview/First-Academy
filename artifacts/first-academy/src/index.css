@@ -282,6 +282,12 @@
   }
 }
 
+/* ── JavaAnatomyWidget dynamic color classes ─────────────────────────────────
+   These colour names are applied at runtime via part.colorClass from lesson
+   data files. @source inline() forces Tailwind v4 to generate them even
+   though they don't appear literally in any component file.              */
+@source inline("text-sky-400 text-cyan-400 text-yellow-400 text-orange-400 text-rose-400 text-emerald-400 text-green-400 text-violet-400 text-purple-400 text-pink-400 bg-sky-400/10 bg-cyan-400/10 bg-yellow-400/10 bg-orange-400/10 bg-rose-400/10 bg-emerald-400/10 border-sky-400/40 border-cyan-400/40 border-yellow-400/40 border-orange-400/40 border-rose-400/40 border-emerald-400/40 border-current/25 border-current/40 bg-current/5 bg-current/10");
+
 @layer utilities {
   input[type='search']::-webkit-search-cancel-button {
     @apply hidden;
