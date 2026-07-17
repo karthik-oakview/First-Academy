@@ -1,0 +1,32 @@
+---
+name: Programming series lesson map
+description: Mission IDs, XP totals, and unlock chain for the Programming Academy track.
+---
+
+## Lesson → Mission ID mapping
+
+| Lesson | Mission ID | Title                              | XP  |
+|--------|------------|------------------------------------|-----|
+| P1     | MSN-007    | Think Like a Programmer            | 100 |
+| P2     | MSN-008    | Commands & Sequences               | 100 |
+| P3     | MSN-009    | Variables                          | 100 |
+| P4     | MSN-010    | Decisions                          | 100 |
+| P5     | MSN-011    | Loops                              | 100 |
+| P6     | MSN-012    | Java Basics                        | 100 |
+| P7     | MSN-013    | Java Variables & Data Types        | 100 |
+| P8     | MSN-014    | Methods: Reusable Robot Actions    | 100 |
+| P9     | MSN-015    | Classes & Objects: Your Robot in Code | 100 |
+
+**Total: 9 lessons, 900 XP**
+
+## Unlock chain
+
+MSN-004 → MSN-007 → MSN-008 → MSN-009 → MSN-010 → MSN-011 → MSN-012 → MSN-013 → MSN-014 → MSN-015 → MSN-005
+
+MSN-005 ("Engineering Notebook 101") is the terminal mission after the programming chain.
+
+## Next P10 slot
+
+A future P10 lesson would use MSN-016. To add it:
+- Update `MISSION_UNLOCKS`: MSN-015 → MSN-016 → MSN-005
+- Add MSN-016 to both `PROGRAMMING_IDS` constants (MissionControl.tsx + ProgrammingAcademy.tsx) and `BADGE_MISSION_ORDER`.

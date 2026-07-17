@@ -1,0 +1,291 @@
+You are continuing development of an existing React + TypeScript + Vite project called First Academy.
+
+The project already contains:
+
+Programming Studio framework
+Student Progress system
+XP and Badge system
+Quiz engine
+Review Answers functionality
+localStorage persistence
+Mission navigation
+Cyber-tech UI components
+Shared React components
+
+Do NOT rebuild or replace any existing infrastructure.
+
+Reuse existing components, routing, animations, quizzes, badges, progress tracking, and localStorage.
+
+Only build Programming Academy Lesson P9.
+
+Lesson Goal
+
+Teach students what classes and objects are using FTC robot examples.
+
+Avoid heavy computer science terminology. Use real-world analogies and robotics examples to make the concepts intuitive.
+
+Estimated lesson time:
+
+20–25 minutes
+
+Reward:
+
+100 XP
+Object Architect badge
+Learning Objectives
+
+By the end of this lesson students should:
+
+Understand the difference between a class and an object.
+Recognize that a class is a blueprint.
+Understand that an object is a real instance created from that blueprint.
+Recognize common FTC objects such as motors and servos.
+Read simple Java code that creates and uses objects.
+Lesson Flow
+1. Introduction – Blueprint vs Robot
+
+Explain:
+
+A class is like the blueprint for building a robot. An object is the actual robot built from that blueprint.
+
+Show an animation:
+
+Blueprint
+
+↓
+
+Robot Built
+
+↓
+
+Robot Moves
+
+Another example:
+
+Cookie Cutter (Class)
+
+↓
+
+Cookie (Object)
+
+Keep explanations short and visual.
+
+2. Interactive Exercise – Match the Class and Object
+
+Students match:
+
+Class → Object
+
+Examples:
+
+Robot → Team Robot
+Motor → Left Drive Motor
+Servo → Claw Servo
+Gamepad → Driver Controller
+
+Immediate feedback with explanations.
+
+3. Meet FTC Objects
+
+Introduce common FTC SDK objects.
+
+Examples:
+
+DcMotor leftMotor;
+
+DcMotor rightMotor;
+
+Servo claw;
+
+Gamepad gamepad1;
+
+Students click each line to learn:
+
+What the object represents.
+What it controls.
+Where it is used on the robot.
+4. Interactive Exercise – Build Your Robot
+
+Display robot components:
+
+Left Motor
+Right Motor
+Arm Motor
+Claw Servo
+Color Sensor
+Distance Sensor
+
+Students drag each component into a robot diagram.
+
+After placement, show the Java object created.
+
+Example:
+
+DcMotor leftMotor;
+
+Explain that each physical component has a corresponding object in code.
+
+5. Interactive Exercise – Object Actions
+
+Show:
+
+leftMotor.setPower(1.0);
+
+claw.setPosition(1.0);
+
+Students predict which robot part moves.
+
+Animate the robot after each command.
+
+Highlight the corresponding object.
+
+6. Interactive Exercise – Who Owns This Method?
+
+Students match methods to objects.
+
+Examples:
+
+setPower()
+
+setPosition()
+
+getDistance()
+
+isPressed()
+
+Objects:
+
+Motor
+Servo
+Distance Sensor
+Touch Sensor
+
+Immediate feedback.
+
+7. FTC Robot Explorer
+
+Create an interactive robot diagram.
+
+Students click:
+
+Motor
+Servo
+Sensor
+Gamepad
+
+Display:
+
+Object Name
+Java Type
+Common Methods
+
+Example:
+
+Object
+
+leftMotor
+
+Type
+
+DcMotor
+
+Methods
+
+setPower()
+
+getCurrentPosition()
+
+setDirection()
+8. Knowledge Check
+
+Three quick questions.
+
+Examples:
+
+What is a class?
+What is an object?
+Which is an FTC object?
+
+Immediate explanations.
+
+9. Final Quiz
+
+Create five multiple-choice questions.
+
+Include:
+
+Blueprint vs object
+Reading Java object declarations
+Matching methods to objects
+FTC examples
+Robot components
+
+If score is:
+
+4/5 or 5/5 → Complete lesson.
+
+If score is:
+
+3/5 or lower → Show Review Answers and allow retry.
+
+Save highest score.
+
+10. Completion
+
+Award:
+
+100 XP
+Object Architect badge
+
+Update Student Progress.
+
+Unlock Programming Lesson P10.
+
+Visual Requirements
+
+Use a split view:
+
+Left:
+
+Robot diagram
+
+Right:
+
+Java object declarations
+
+Selecting a robot part should highlight the matching Java code.
+
+Selecting Java code should highlight the matching robot component.
+
+FTC Connections
+
+Use realistic FTC examples.
+
+Examples:
+
+DcMotor leftMotor;
+
+DcMotor rightMotor;
+
+Servo claw;
+
+DistanceSensor frontSensor;
+
+ColorSensor colorSensor;
+
+Explain that nearly every hardware component on an FTC robot is represented by an object in Java.
+
+UI Requirements
+Maintain the existing First Academy cyber-tech design.
+Reuse existing cards, animations, buttons, console, progress indicators, and quiz components.
+Keep the lesson highly interactive with minimal text.
+Responsive for desktop and mobile.
+Success Criteria
+
+A student completing this lesson should:
+
+Explain the difference between a class and an object.
+Identify common FTC hardware objects.
+Read simple Java object declarations.
+Understand that robot hardware is controlled through Java objects.
+Feel prepared to begin programming real FTC robots using the FTC SDK.

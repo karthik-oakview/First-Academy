@@ -19,6 +19,7 @@ import { LoopsChallenge }               from '@/components/challenges/LoopsChall
 import { JavaBasicsChallenge }          from '@/components/challenges/JavaBasicsChallenge';
 import { JavaVariablesChallenge }       from '@/components/challenges/JavaVariablesChallenge';
 import { MethodsChallenge }            from '@/components/challenges/MethodsChallenge';
+import { ClassesChallenge }            from '@/components/challenges/ClassesChallenge';
 import { missions } from '@/data/missions';
 import {
   Wrench, Radio, Zap, Clock, ChevronLeft, PlayCircle, Circle, CheckCircle2,
@@ -76,7 +77,7 @@ function ChallengeScreen({ missionId }: { missionId: string }) {
 
   // Studio missions use a fixed viewport layout (no page scroll; exercises scroll internally).
   // Other challenges use a normal scrollable page.
-  const isStudio = missionId === 'MSN-006' || missionId === 'MSN-007' || missionId === 'MSN-008' || missionId === 'MSN-009' || missionId === 'MSN-010' || missionId === 'MSN-011' || missionId === 'MSN-012' || missionId === 'MSN-013' || missionId === 'MSN-014';
+  const isStudio = missionId === 'MSN-006' || missionId === 'MSN-007' || missionId === 'MSN-008' || missionId === 'MSN-009' || missionId === 'MSN-010' || missionId === 'MSN-011' || missionId === 'MSN-012' || missionId === 'MSN-013' || missionId === 'MSN-014' || missionId === 'MSN-015';
 
   const challengeContent =
     missionId === 'MSN-002' ? <PowerYourRobotChallenge />
@@ -91,6 +92,7 @@ function ChallengeScreen({ missionId }: { missionId: string }) {
     : missionId === 'MSN-012' ? <JavaBasicsChallenge />
     : missionId === 'MSN-013' ? <JavaVariablesChallenge />
     : missionId === 'MSN-014' ? <MethodsChallenge />
+    : missionId === 'MSN-015' ? <ClassesChallenge />
     : <ComponentIdentificationChallenge />;
 
   return (

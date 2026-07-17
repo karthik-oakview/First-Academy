@@ -277,6 +277,27 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-015',
+    title: 'Classes & Objects: Your Robot in Code',
+    description:
+      'Discover how Java uses classes and objects to represent every part of your FTC robot. ' +
+      'Learn to read object declarations, match hardware components to code, ' +
+      'and call methods on objects to control motors, servos, and sensors.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Explain the difference between a class and an object' },
+      { id: 2, label: 'Read a Java hardware object declaration' },
+      { id: 3, label: 'Match FTC hardware components to their Java objects' },
+      { id: 4, label: 'Identify which methods belong to which object types' },
+      { id: 5, label: 'Assemble a complete FTC hardware map in Java' },
+      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:
