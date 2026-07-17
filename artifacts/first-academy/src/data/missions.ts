@@ -319,27 +319,6 @@ export const missions: Mission[] = [
     ],
   },
   {
-    id: 'MSN-018',
-    title: 'Controlling Servos – Opening and Closing Robot Mechanisms',
-    description:
-      'Learn what a servo is, how it differs from a DcMotor, ' +
-      'and how setPosition() moves a servo to any angle between 0.0 and 1.0. ' +
-      'Explore common FTC servo uses: claws, wrists, and intake gates.',
-    xp: 100,
-    difficulty: 'Beginner',
-    estimatedTime: '20-25 min',
-    status: 'locked',
-    category: 'Programming',
-    objectives: [
-      { id: 1, label: 'Explain what a Servo is and how it differs from a DcMotor' },
-      { id: 2, label: 'Describe how servos are mapped with hardwareMap' },
-      { id: 3, label: 'Use setPosition() to move a servo to a specific position' },
-      { id: 4, label: 'State the valid servo position range (0.0 to 1.0)' },
-      { id: 5, label: 'Identify common FTC servo mechanisms (claw, wrist, gate)' },
-      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
-    ],
-  },
-  {
     id: 'MSN-017',
     title: 'Controlling Motors – Making the Robot Move',
     description:
@@ -357,6 +336,27 @@ export const missions: Mission[] = [
       { id: 3, label: 'Use setPower() to control motor speed and direction' },
       { id: 4, label: 'State the valid motor power range (-1.0 to 1.0)' },
       { id: 5, label: 'Predict robot movement from two-motor setPower() code' },
+      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
+    id: 'MSN-018',
+    title: 'Controlling Servos – Opening and Closing Robot Mechanisms',
+    description:
+      'Learn what a servo is, how it differs from a DcMotor, ' +
+      'and how setPosition() moves a servo to any angle between 0.0 and 1.0. ' +
+      'Explore common FTC servo uses: claws, wrists, and intake gates.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Explain what a Servo is and how it differs from a DcMotor' },
+      { id: 2, label: 'Describe how servos are mapped with hardwareMap' },
+      { id: 3, label: 'Use setPosition() to move a servo to a specific position' },
+      { id: 4, label: 'State the valid servo position range (0.0 to 1.0)' },
+      { id: 5, label: 'Identify common FTC servo mechanisms (claw, wrist, gate)' },
       { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
     ],
   },
