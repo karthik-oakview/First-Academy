@@ -168,7 +168,8 @@ export default function MissionControl() {
                 <span className="h-px flex-1 bg-border/40" />
               </div>
 
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              {/* Top row: XP · Missions · Objective */}
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                 {/* Total XP */}
                 <CornerCard size="sm" className="group">
                   <div className="p-4 flex flex-col gap-2">
@@ -206,26 +207,8 @@ export default function MissionControl() {
                   </div>
                 </CornerCard>
 
-                {/* Badges count */}
-                <CornerCard size="sm" className="cursor-pointer hover:!border-amber-400/30 transition-colors group" onClick={() => setShowBadgeCollection(true)}>
-                  <div className="p-4 flex flex-col gap-2">
-                    <div className="flex items-center gap-2">
-                      <Award className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
-                      <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">Badges</span>
-                    </div>
-                    <span className="font-mono text-2xl font-bold tabular-nums text-amber-400">
-                      {badges.length}
-                      <span className="text-muted-foreground/40 text-base font-normal">/{Object.keys(BADGE_CATALOG).length}</span>
-                    </span>
-                    <span className="font-mono text-[10px] text-amber-400/50 uppercase tracking-wider group-hover:text-amber-400/80 transition-colors flex items-center gap-1">
-                      View all
-                      <ChevronRight className="h-2.5 w-2.5" aria-hidden="true" />
-                    </span>
-                  </div>
-                </CornerCard>
-
                 {/* Current Objective */}
-                <CornerCard size="sm" className="!border-primary/20 !bg-primary/5">
+                <CornerCard size="sm" className="col-span-2 md:col-span-1 !border-primary/20 !bg-primary/5">
                   <div className="absolute top-0 left-0 right-0 h-px bg-primary/30" aria-hidden="true" />
                   <div className="p-4 flex flex-col gap-2">
                     <div className="flex items-center gap-2">
@@ -238,6 +221,97 @@ export default function MissionControl() {
                   </div>
                 </CornerCard>
               </div>
+
+              {/* Badges — full-width card: count · recent badge · next badge · view all */}
+              <CornerCard size="sm" className="mt-3">
+                <div className="p-4 flex flex-col sm:flex-row sm:items-center gap-4">
+
+                  {/* Label + count */}
+                  <div className="flex items-center gap-3 shrink-0">
+                    <Award className="h-3.5 w-3.5 text-amber-400 shrink-0" aria-hidden="true" />
+                    <div>
+                      <p className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">Badges</p>
+                      <p className="font-mono text-lg font-bold text-amber-400 tabular-nums leading-tight">
+                        {badges.length}
+                        <span className="text-muted-foreground/40 text-sm font-normal">/{Object.keys(BADGE_CATALOG).length}</span>
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="hidden sm:block w-px bg-border/30 self-stretch" aria-hidden="true" />
+                  <div className="block sm:hidden h-px bg-border/30" aria-hidden="true" />
+
+                  {/* Recent badge */}
+                  <div className="flex-1 min-w-0">
+                    <p className="font-mono text-[9px] text-muted-foreground/40 uppercase tracking-widest mb-1.5">Recent</p>
+                    {recentBadges[0] ? (
+                      <div className="flex items-center gap-2">
+                        <div className="h-7 w-7 rounded-sm border border-amber-400/25 bg-amber-400/[0.07] flex items-center justify-center shrink-0">
+                          <span className="text-sm leading-none" aria-hidden="true">{recentBadges[0].icon}</span>
+                        </div>
+                        <div className="min-w-0">
+                          <p className="font-mono text-[10px] font-semibold text-amber-400/90 uppercase tracking-wider truncate">{recentBadges[0].label}</p>
+                          <div className="flex items-center gap-1">
+                            <Clock className="h-2 w-2 text-muted-foreground/30 shrink-0" aria-hidden="true" />
+                            <span className="font-mono text-[9px] text-muted-foreground/40 uppercase tracking-wider">{formatEarnedDate(recentBadges[0].earnedAt)}</span>
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <p className="font-mono text-[9px] text-muted-foreground/30 uppercase tracking-wider">None yet</p>
+                    )}
+                  </div>
+
+                  <div className="hidden sm:block w-px bg-border/30 self-stretch" aria-hidden="true" />
+                  <div className="block sm:hidden h-px bg-border/30" aria-hidden="true" />
+
+                  {/* Next badge */}
+                  <div className="flex-1 min-w-0">
+                    <p className="font-mono text-[9px] text-muted-foreground/40 uppercase tracking-widest mb-1.5">Next Badge</p>
+                    {nextBadgeCatalog && nextBadgeMission ? (
+                      <div className="flex items-center gap-2">
+                        <div className="relative h-7 w-7 rounded-sm border border-primary/20 bg-primary/[0.06] flex items-center justify-center shrink-0">
+                          <span className={`text-sm leading-none ${nextBadgeStatus === 'locked' ? 'opacity-25' : ''}`} aria-hidden="true">{nextBadgeCatalog.icon}</span>
+                          {nextBadgeStatus === 'locked' && <Lock className="absolute h-3 w-3 text-muted-foreground/40" aria-hidden="true" />}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="font-mono text-[10px] font-semibold text-foreground/75 uppercase tracking-wider truncate">{nextBadgeCatalog.label}</p>
+                          <p className="font-mono text-[9px] text-muted-foreground/40 truncate">Complete {nextBadgeMission.title}</p>
+                        </div>
+                        <span className={`shrink-0 inline-flex items-center gap-0.5 font-mono text-[8px] uppercase tracking-widest rounded-sm border px-1.5 py-0.5 ${
+                          nextBadgeStatus === 'in-progress' ? 'text-primary border-primary/30 bg-primary/10' :
+                          nextBadgeStatus === 'available'   ? 'text-emerald-400/70 border-emerald-400/25 bg-emerald-400/5' :
+                                                              'text-muted-foreground/30 border-border/20'
+                        }`}>
+                          {nextBadgeStatus === 'in-progress' ? <PlayCircle className="h-2 w-2" /> :
+                           nextBadgeStatus === 'available'   ? <CheckCircle className="h-2 w-2" /> :
+                                                               <Lock className="h-2 w-2" />}
+                          {nextBadgeStatus === 'in-progress' ? 'Active' : nextBadgeStatus === 'available' ? 'Ready' : 'Locked'}
+                        </span>
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-2">
+                        <Trophy className="h-4 w-4 text-amber-400/40 shrink-0" aria-hidden="true" />
+                        <p className="font-mono text-[9px] text-amber-400/50 uppercase tracking-wider">All earned!</p>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="hidden sm:block w-px bg-border/30 self-stretch" aria-hidden="true" />
+                  <div className="block sm:hidden h-px bg-border/30" aria-hidden="true" />
+
+                  {/* View All */}
+                  <button
+                    onClick={() => setShowBadgeCollection(true)}
+                    className="shrink-0 font-mono text-[10px] text-amber-400/50 uppercase tracking-widest hover:text-amber-400/90 transition-colors flex items-center gap-1"
+                    aria-label="View all badges"
+                  >
+                    View All
+                    <ChevronRight className="h-2.5 w-2.5" aria-hidden="true" />
+                  </button>
+
+                </div>
+              </CornerCard>
             </motion.div>
 
             {/* ── Student level card ── */}
@@ -308,116 +382,6 @@ export default function MissionControl() {
                       transition={{ delay: 0.4, duration: 0.8, ease: 'easeOut' }}
                     />
                   </div>
-                </div>
-              </CornerCard>
-            </motion.div>
-
-            {/* ── Badges Earned ── */}
-            <motion.div variants={fadeUp}>
-              <div className="flex items-center gap-3 mb-4">
-                <span className="font-mono text-xs text-muted-foreground uppercase tracking-[0.2em]">Badges Earned</span>
-                <span className="font-mono text-[10px] text-amber-400/60 tabular-nums">
-                  {badges.length}/{Object.keys(BADGE_CATALOG).length}
-                </span>
-                <span className="h-px flex-1 bg-border/40" />
-                <button
-                  onClick={() => setShowBadgeCollection(true)}
-                  className="font-mono text-[10px] text-amber-400/50 uppercase tracking-widest hover:text-amber-400/90 transition-colors flex items-center gap-1"
-                  aria-label="View all badges"
-                >
-                  View All
-                  <ChevronRight className="h-2.5 w-2.5" aria-hidden="true" />
-                </button>
-              </div>
-
-              <CornerCard>
-                <div className="p-5 flex flex-col sm:flex-row gap-5">
-
-                  {/* Left: most recent badge */}
-                  <div className="flex-1 min-w-0">
-                    <p className="font-mono text-[9px] text-muted-foreground/40 uppercase tracking-widest mb-3">Most Recent</p>
-                    {recentBadges[0] ? (
-                      <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-sm border border-amber-400/25 bg-amber-400/[0.07] flex items-center justify-center shrink-0">
-                          <span className="text-xl leading-none" aria-hidden="true">{recentBadges[0].icon}</span>
-                        </div>
-                        <div className="min-w-0">
-                          <p className="font-mono text-xs font-semibold text-amber-400/90 uppercase tracking-wider truncate">
-                            {recentBadges[0].label}
-                          </p>
-                          <div className="flex items-center gap-1 mt-0.5">
-                            <Clock className="h-2.5 w-2.5 text-muted-foreground/30 shrink-0" aria-hidden="true" />
-                            <span className="font-mono text-[9px] text-muted-foreground/40 uppercase tracking-wider">
-                              {formatEarnedDate(recentBadges[0].earnedAt)}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-sm border border-border/20 bg-background/40 flex items-center justify-center shrink-0">
-                          <Award className="h-4 w-4 text-muted-foreground/20" aria-hidden="true" />
-                        </div>
-                        <p className="font-mono text-[10px] text-muted-foreground/30 uppercase tracking-wider">
-                          No badges yet
-                        </p>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Divider */}
-                  <div className="hidden sm:block w-px bg-border/30 self-stretch" aria-hidden="true" />
-                  <div className="block sm:hidden h-px bg-border/30" aria-hidden="true" />
-
-                  {/* Right: next badge */}
-                  <div className="flex-1 min-w-0">
-                    <p className="font-mono text-[9px] text-muted-foreground/40 uppercase tracking-widest mb-3">Next Badge</p>
-                    {nextBadgeCatalog && nextBadgeMission ? (
-                      <div className="flex items-center gap-3">
-                        <div className="relative shrink-0">
-                          <div className="h-10 w-10 rounded-sm border border-primary/20 bg-primary/[0.06] flex items-center justify-center">
-                            <span className={`text-xl leading-none ${nextBadgeStatus === 'locked' ? 'opacity-30' : ''}`} aria-hidden="true">
-                              {nextBadgeCatalog.icon}
-                            </span>
-                          </div>
-                          {nextBadgeStatus === 'locked' && (
-                            <div className="absolute inset-0 rounded-sm flex items-center justify-center">
-                              <Lock className="h-3.5 w-3.5 text-muted-foreground/40" aria-hidden="true" />
-                            </div>
-                          )}
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="font-mono text-xs font-semibold text-foreground/80 uppercase tracking-wider truncate">
-                            {nextBadgeCatalog.label}
-                          </p>
-                          <p className="font-mono text-[9px] text-muted-foreground/40 mt-0.5 truncate">
-                            Complete {nextBadgeMission.title}
-                          </p>
-                        </div>
-                        <span className={`shrink-0 inline-flex items-center gap-1 font-mono text-[8px] uppercase tracking-widest rounded-sm border px-1.5 py-0.5 ${
-                          nextBadgeStatus === 'in-progress'
-                            ? 'text-primary border-primary/30 bg-primary/10'
-                            : nextBadgeStatus === 'available'
-                            ? 'text-emerald-400/70 border-emerald-400/25 bg-emerald-400/5'
-                            : 'text-muted-foreground/30 border-border/20'
-                        }`}>
-                          {nextBadgeStatus === 'in-progress' ? <PlayCircle className="h-2 w-2" /> :
-                           nextBadgeStatus === 'available'   ? <CheckCircle className="h-2 w-2" /> :
-                                                               <Lock        className="h-2 w-2" />}
-                          {nextBadgeStatus === 'in-progress' ? 'Active' :
-                           nextBadgeStatus === 'available'   ? 'Ready' : 'Locked'}
-                        </span>
-                      </div>
-                    ) : (
-                      <div className="flex items-center gap-3">
-                        <Trophy className="h-5 w-5 text-amber-400/40 shrink-0" aria-hidden="true" />
-                        <p className="font-mono text-[10px] text-amber-400/50 uppercase tracking-wider">
-                          All badges earned!
-                        </p>
-                      </div>
-                    )}
-                  </div>
-
                 </div>
               </CornerCard>
             </motion.div>
