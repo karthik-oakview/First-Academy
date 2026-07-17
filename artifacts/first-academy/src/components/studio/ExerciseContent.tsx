@@ -12,8 +12,9 @@ import { PredictValueWidget }   from '@/components/playground/PredictValueWidget
 import { VariableMatchWidget }  from '@/components/playground/VariableMatchWidget';
 import { RobotDashboardWidget } from '@/components/playground/RobotDashboardWidget';
 import { IfBranchWidget }       from '@/components/playground/IfBranchWidget';
-import { IfSimulatorWidget }    from '@/components/playground/IfSimulatorWidget';
-import { JavaAnatomyWidget }    from '@/components/playground/JavaAnatomyWidget';
+import { IfSimulatorWidget }      from '@/components/playground/IfSimulatorWidget';
+import { JavaAnatomyWidget }      from '@/components/playground/JavaAnatomyWidget';
+import { MissionSequenceWidget }  from '@/components/playground/MissionSequenceWidget';
 import type { Exercise } from '@/components/playground/types';
 
 interface ExerciseContentProps {
@@ -133,6 +134,15 @@ export function ExerciseContent({ exercise, onPass, resetKey }: ExerciseContentP
       return (
         <JavaAnatomyWidget
           {...(exercise.javaAnatomy ?? { fullStatement: '', parts: [] })}
+          onPass={onPass}
+          resetKey={resetKey}
+        />
+      );
+
+    case 'mission-sequence':
+      return (
+        <MissionSequenceWidget
+          {...(exercise.missionSequence ?? { introMessage: '', steps: [], successMessage: '' })}
           onPass={onPass}
           resetKey={resetKey}
         />

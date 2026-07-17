@@ -21,8 +21,9 @@ description: Mission IDs, XP totals, and unlock chain for the Programming Academ
 | P12    | MSN-018    | Controlling Servos – Opening and Closing Robot Mechanisms | 100 |
 | P13    | MSN-019    | Gamepads & Driver Controls – Driving Your FTC Robot | 100 |
 | P14    | MSN-020    | Sensors – Helping the Robot Make Decisions | 100 |
+| P15    | MSN-021    | Build Your First TeleOp Robot | 150 |
 
-**Total: 14 lessons, 1400 XP**
+**Total: 15 lessons, 1550 XP**
 
 ## Unlock chain
 

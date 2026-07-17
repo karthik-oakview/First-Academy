@@ -401,6 +401,27 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-021',
+    title: 'Build Your First TeleOp Robot',
+    description:
+      'Combine motors, servos, gamepads, and sensors into one complete TeleOp OpMode. ' +
+      'Drive using joysticks, open and close the claw, lift the arm, and stop safely — ' +
+      'all inside a single driver-controlled program.',
+    xp: 150,
+    difficulty: 'Intermediate',
+    estimatedTime: '25-30 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Understand the structure of a TeleOp OpMode' },
+      { id: 2, label: 'Read and trace a complete TeleOp program' },
+      { id: 3, label: 'Connect gamepad controls to motors and servos' },
+      { id: 4, label: 'Use sensor input to make the robot react safely' },
+      { id: 5, label: 'Complete an interactive Drive and Score mission challenge' },
+      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:

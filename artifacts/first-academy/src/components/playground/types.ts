@@ -15,7 +15,8 @@ export type ExerciseKind =
   | 'robot-dashboard'
   | 'if-branch'
   | 'if-simulator'
-  | 'java-anatomy';
+  | 'java-anatomy'
+  | 'mission-sequence';
 
 // ── Variable widget shared types ───────────────────────────────────────────────
 
@@ -115,7 +116,31 @@ export interface IfSimulatorConfig {
   rules:   IfSimulatorRule[];
 }
 
-// ── java-anatomy config ──────────────────────────────────────────────────────────────────────
+// ── mission-sequence config ───────────────────────────────────────────────────
+
+export interface MissionSequenceStep {
+  id:             string;
+  /** Text printed to the console on success, e.g. "> Driving Forward..." */
+  consoleMessage: string;
+  /** Prompt shown to the student */
+  question:       string;
+  /** Command choices shown as buttons */
+  choices:        string[];
+  /** Must match one of choices exactly */
+  correct:        string;
+  /** Shown when the student picks a wrong answer */
+  explanation:    string;
+}
+
+export interface MissionSequenceConfig {
+  /** First line printed when the exercise begins */
+  introMessage:   string;
+  steps:          MissionSequenceStep[];
+  /** Final line printed after all steps succeed */
+  successMessage: string;
+}
+
+// ── java-anatomy config ───────────────────────────────────────────────────────
 
 export interface JavaAnatomyPart {
   id:          string;
@@ -215,6 +240,9 @@ export interface Exercise {
 
   // ── java-anatomy ───────────────────────────────────────────────────────────
   javaAnatomy?: JavaAnatomyConfig;
+
+  // ── mission-sequence ────────────────────────────────────────────────────────
+  missionSequence?: MissionSequenceConfig;
 
   hint?: string;
   /** Short explanation shown after the exercise is passed */

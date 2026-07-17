@@ -1,0 +1,330 @@
+You are continuing development of the existing First Academy React + TypeScript + Vite project.
+
+IMPORTANT
+
+Programming Academy Lessons P1–P14 are already complete.
+
+The project already contains a reusable lesson framework.
+
+Reuse:
+
+Lesson layout
+Navigation
+Progress tracking
+XP system
+Badge system
+Quiz engine
+Knowledge Check
+Review Answers
+localStorage
+Shared UI components
+Existing animations
+
+Do NOT recreate or redesign any existing infrastructure.
+
+Minimize new code.
+
+Only create lesson-specific content and one new reusable Mission Challenge activity that can also be reused in Programming Lesson P16.
+
+Lesson Information
+
+Lesson: Programming P15
+
+Title: Build Your First TeleOp Robot
+
+Reward:
+
+150 XP
+TeleOp Programmer Badge
+
+Unlock:
+
+Programming Lesson P16
+
+Estimated lesson time:
+
+25–30 minutes
+Lesson Goal
+
+Students will combine everything learned in P1–P14 to build a simple TeleOp program.
+
+This lesson should feel like programming a real FTC robot, not just reading code.
+
+Focus on understanding how all robot hardware works together during driver-controlled operation.
+
+Learning Objectives
+
+Students should be able to:
+
+Understand the structure of a TeleOp OpMode.
+Read a simple TeleOp program.
+Connect gamepad controls to robot hardware.
+Control motors and servos.
+Respond to sensor input.
+Follow the execution flow of a TeleOp program.
+Lesson Structure
+
+Reuse the existing lesson framework.
+
+Sections:
+
+Mission Briefing
+Review Existing Components
+Interactive Build Activities
+Mission Challenge
+Knowledge Check
+Final Quiz
+Completion
+Mission Briefing
+
+Display a mission briefing screen.
+
+Mission
+
+Your FTC team has assembled a robot.
+
+Now the drivers need working software before the competition begins.
+
+Your job is to complete the TeleOp program.
+
+By the end of this mission the robot should:
+
+Drive using the joysticks
+Open and close the claw
+Lift the arm
+Stop safely when required
+Review Robot Hardware
+
+Display the robot diagram.
+
+Highlight:
+
+Left Motor
+Right Motor
+Arm Motor
+Claw Servo
+Touch Sensor
+Driver Gamepad
+
+Students click each component to review its purpose.
+
+Reuse existing diagrams from previous lessons.
+
+Interactive Activity 1 – Read the TeleOp Program
+
+Display a simplified FTC TeleOp program.
+
+Example:
+
+@TeleOp(name="Driver Control")
+public class DriverControl extends LinearOpMode {
+
+    public void runOpMode() {
+
+        waitForStart();
+
+        while(opModeIsActive()) {
+
+            leftMotor.setPower(-gamepad1.left_stick_y);
+
+            rightMotor.setPower(-gamepad1.right_stick_y);
+
+        }
+    }
+}
+
+Students click each section to learn:
+
+Annotation
+Class
+runOpMode()
+waitForStart()
+while(opModeIsActive())
+Motor control
+
+Highlight each section as it is explained.
+
+Interactive Activity 2 – Connect Controls
+
+Students connect:
+
+Gamepad →
+
+Motor →
+
+Servo →
+
+Robot Action
+
+Examples:
+
+Left Stick
+
+↓
+
+Drive Forward
+
+A Button
+
+↓
+
+Open Claw
+
+B Button
+
+↓
+
+Close Claw
+
+Right Trigger
+
+↓
+
+Raise Arm
+
+Immediate feedback.
+
+Interactive Activity 3 – Build the Missing Code
+
+Students drag blocks into the correct locations.
+
+Examples:
+
+leftMotor.setPower(...)
+
+rightMotor.setPower(...)
+
+clawServo.setPosition(...)
+
+armMotor.setPower(...)
+
+Press Run to watch the robot respond.
+
+⭐ Mission Challenge – Drive and Score
+
+Reuse the new Mission Challenge component.
+
+Mission:
+
+The robot must:
+
+Drive forward.
+Pick up a game element.
+Lift the arm.
+Drive to a scoring zone.
+Open the claw.
+Return to the starting area.
+
+Students complete the mission by selecting or arranging the correct commands.
+
+Animate the robot after each successful step.
+
+Display a live console showing each action as it executes.
+
+Example:
+
+Initializing Robot...
+
+Driver Control Started
+
+Driving Forward...
+
+Closing Claw...
+
+Lifting Arm...
+
+Driving to Goal...
+
+Opening Claw...
+
+Mission Complete
+
+If the student makes an incorrect choice, explain the mistake and allow another attempt.
+
+Knowledge Check
+
+Reuse the existing Knowledge Check component.
+
+Replace only the questions.
+
+Topics:
+
+TeleOp
+Gamepads
+Motors
+Servos
+Sensors
+Program flow
+Final Quiz
+
+Reuse the existing quiz engine.
+
+Five multiple-choice questions.
+
+Examples:
+
+What starts a TeleOp program?
+Why do we use while(opModeIsActive())?
+Which gamepad controls the robot?
+Which command moves a motor?
+Which command opens the claw?
+
+Maintain:
+
+Existing scoring
+Review Answers
+Retry
+Highest score
+localStorage
+Completion
+
+Award:
+
+150 XP
+TeleOp Programmer Badge
+
+Unlock Programming Lesson P16.
+
+FTC Connections
+
+Use realistic FTC SDK examples throughout.
+
+Examples:
+
+leftMotor.setPower(-gamepad1.left_stick_y);
+
+rightMotor.setPower(-gamepad1.right_stick_y);
+
+if (gamepad1.a) {
+    clawServo.setPosition(1.0);
+}
+
+armMotor.setPower(gamepad2.right_trigger);
+
+Keep examples simplified for beginners while remaining recognizable to FTC programmers.
+
+UI Requirements
+
+Reuse the existing First Academy cyber-tech design.
+
+Do not redesign the interface.
+
+Keep the lesson highly interactive.
+
+Focus on animations and visual feedback rather than long text.
+
+Code Requirements
+Reuse existing lesson components.
+Reuse previous interactive elements whenever possible.
+Introduce only the reusable Mission Challenge component.
+Generate minimal new code.
+Avoid duplicating logic already present in previous lessons.
+Success Criteria
+
+A student completing P15 should:
+
+Understand the overall structure of a TeleOp OpMode.
+Connect driver inputs to robot actions.
+Read and understand a beginner-friendly TeleOp program.
+Successfully complete an interactive driving and scoring mission.
+Feel confident enough to begin learning autonomous programming in P16.
