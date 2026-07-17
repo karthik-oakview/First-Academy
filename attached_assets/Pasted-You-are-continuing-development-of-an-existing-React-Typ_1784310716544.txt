@@ -1,0 +1,267 @@
+You are continuing development of an existing React + TypeScript + Vite project called First Academy.
+
+The project already contains:
+
+Programming Studio framework
+Student Progress system
+XP and Badge system
+Quiz engine
+Review Answers functionality
+localStorage persistence
+Mission navigation
+Cyber-tech UI components
+Shared React components
+
+Do NOT rebuild or replace any existing infrastructure.
+
+Reuse all existing components, routing, animations, quizzes, badges, progress tracking, and localStorage.
+
+Only build Programming Academy Lesson P8.
+
+Lesson Goal
+
+Teach students that methods (functions) are reusable blocks of code that perform a specific task.
+
+Students should understand that instead of writing the same instructions multiple times, programmers create a method once and call it whenever needed.
+
+Use FTC robot examples throughout.
+
+Estimated lesson time:
+
+20–25 minutes
+
+Reward:
+
+100 XP
+Method Master badge
+Learning Objectives
+
+By the end of the lesson students should be able to:
+
+Explain what a method is.
+Understand why methods reduce repeated code.
+Recognize method definitions and method calls.
+Predict what happens when a method is called.
+Relate methods to FTC robot actions.
+Lesson Flow
+1. Introduction
+
+Explain:
+
+Imagine telling a robot to drive forward 20 different times. Instead of rewriting the same code, programmers create one method and reuse it.
+
+Show:
+
+Without methods:
+
+leftMotor.setPower(1.0);
+rightMotor.setPower(1.0);
+
+// Same code repeated many times...
+
+With methods:
+
+driveForward();
+
+Show a visual comparison of repeated blocks collapsing into one reusable block.
+
+2. Interactive Exercise – Match the Method
+
+Display method names:
+
+driveForward()
+turnLeft()
+openClaw()
+liftArm()
+
+Show robot animations.
+
+Students match each method to the correct robot action.
+
+Immediate feedback.
+
+3. Interactive Exercise – Build a Method
+
+Students assemble this method using draggable code blocks:
+
+void driveForward() {
+
+    leftMotor.setPower(1.0);
+
+    rightMotor.setPower(1.0);
+
+}
+
+Explain:
+
+void
+method name
+parentheses
+braces
+
+Highlight each part as students click it.
+
+4. Interactive Exercise – Call the Method
+
+Display:
+
+driveForward();
+
+turnLeft();
+
+openClaw();
+
+Students predict the robot's behavior.
+
+Animate each method call and show the robot performing the actions.
+
+Highlight the currently executing line.
+
+5. Interactive Exercise – Spot the Repeated Code
+
+Show a program with duplicated code:
+
+leftMotor.setPower(1.0);
+rightMotor.setPower(1.0);
+
+leftMotor.setPower(1.0);
+rightMotor.setPower(1.0);
+
+leftMotor.setPower(1.0);
+rightMotor.setPower(1.0);
+
+Ask:
+
+How can this be improved?
+
+Students replace the repeated sections with:
+
+driveForward();
+
+Explain why this makes code easier to read and maintain.
+
+6. Interactive Exercise – Method Builder
+
+Students choose the correct method for different FTC tasks.
+
+Examples:
+
+Robot needs to:
+
+Drive
+Turn
+Open claw
+Raise arm
+
+Students drag the correct method calls into a simple autonomous routine.
+
+Press Run to animate execution.
+
+7. FTC Connection
+
+Show a simple autonomous routine:
+
+driveForward();
+
+turnLeft();
+
+driveForward();
+
+openClaw();
+
+Display a small field animation showing the robot moving through each step.
+
+Students can step through the program one method at a time.
+
+8. Knowledge Check
+
+Three quick questions with immediate feedback.
+
+Examples:
+
+Why do programmers use methods?
+Does a method have to be rewritten every time?
+What happens when a method is called?
+9. Final Quiz
+
+Create five multiple-choice questions.
+
+Include:
+
+Identifying methods
+Method calls
+Benefits of methods
+Reading simple Java code
+FTC robot examples
+
+If score is:
+
+4/5 or 5/5 → Complete lesson.
+3/5 or lower → Show Review Answers, explain each answer, and allow retry.
+
+Save the highest score.
+
+10. Completion
+
+Award:
+
+100 XP
+Method Master badge
+
+Update Student Progress.
+
+Unlock Programming Lesson P9.
+
+Visual Requirements
+
+Use color highlighting for Java syntax.
+
+Highlight method calls during execution.
+
+Animate robot actions as each method runs.
+
+Include a simple execution console showing:
+
+Program Started
+
+Calling driveForward()
+
+✓ Complete
+
+Calling turnLeft()
+
+✓ Complete
+
+Calling openClaw()
+
+✓ Complete
+
+Mission Finished
+FTC Connections
+
+Use realistic FTC examples throughout:
+
+driveForward()
+turnLeft()
+turnRight()
+raiseArm()
+lowerArm()
+openClaw()
+closeClaw()
+
+Help students understand that FTC teams organize robot code into methods like these.
+
+UI Requirements
+Match the existing First Academy cyber-tech design.
+Reuse existing cards, buttons, animations, console, progress indicators, and quiz components.
+Keep the lesson highly interactive and minimize long text.
+Ensure responsive layouts for desktop and mobile.
+Success Criteria
+
+A student completing this lesson should:
+
+Understand what a method is.
+Recognize the difference between defining a method and calling a method.
+Understand why methods reduce repeated code.
+Follow a simple FTC robot program composed of reusable methods.
+Feel prepared to learn about classes and how real FTC robot programs are organized.

@@ -256,6 +256,27 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-014',
+    title: 'Methods: Reusable Robot Actions',
+    description:
+      'Learn what methods are and why every FTC program depends on them. ' +
+      'Define a driveForward() method, call it from an autonomous routine, ' +
+      'spot repeated code and collapse it into reusable method calls.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Explain what a method is and why programs need them' },
+      { id: 2, label: 'Identify the four parts of a Java method definition' },
+      { id: 3, label: 'Match FTC method names to the robot actions they perform' },
+      { id: 4, label: 'Assemble a complete driveForward() method from code blocks' },
+      { id: 5, label: 'Replace repeated code with a single method call' },
+      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:

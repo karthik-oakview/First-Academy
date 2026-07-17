@@ -43,6 +43,7 @@ export const BADGE_CATALOG: Record<string, Badge> = {
   'loop-master':       { id: 'loop-master',        label: 'Loop Master',        icon: '🔁' },
   'java-explorer':     { id: 'java-explorer',      label: 'Java Explorer',      icon: '☕' },
   'data-keeper':       { id: 'data-keeper',        label: 'Data Keeper',        icon: '🗄️' },
+  'method-master':     { id: 'method-master',      label: 'Method Master',      icon: '⚙️' },
 };
 
 /** Badges awarded when a mission is completed */
@@ -59,6 +60,7 @@ export const MISSION_BADGES: Record<string, string[]> = {
   'MSN-011': ['loop-master'],
   'MSN-012': ['java-explorer'],
   'MSN-013': ['data-keeper'],
+  'MSN-014': ['method-master'],
 };
 
 /** Which mission each mission unlocks on completion */
@@ -73,7 +75,8 @@ const MISSION_UNLOCKS: Record<string, string> = {
   'MSN-010': 'MSN-011',
   'MSN-011': 'MSN-012',
   'MSN-012': 'MSN-013',
-  'MSN-013': 'MSN-005',
+  'MSN-013': 'MSN-014',
+  'MSN-014': 'MSN-005',
 };
 
 // ─── Default / persistence helpers ───────────────────────────────────────────
