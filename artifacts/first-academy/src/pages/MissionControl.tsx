@@ -454,7 +454,7 @@ export default function MissionControl() {
                                                     'bg-border/40'
                               }`} aria-hidden />
                               <span className={`font-mono text-xs ${
-                                s === 'completed' ? 'text-emerald-400/70 line-through' :
+                                s === 'completed' ? 'text-emerald-400/70' :
                                 s !== 'locked'    ? 'text-primary/80 group-hover:text-primary' :
                                                     'text-muted-foreground/35'
                               }`}>
