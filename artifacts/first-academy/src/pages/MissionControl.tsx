@@ -8,7 +8,6 @@ import {
   Code2, ChevronRight, CheckCircle, Lock, PlayCircle,
   Trophy, Clock,
 } from 'lucide-react';
-import { MissionCard } from '@/components/MissionCard';
 import { CornerCard } from '@/components/CornerCard';
 import { SectionDivider } from '@/components/SectionDivider';
 import { PageTransition } from '@/components/PageTransition';
@@ -16,8 +15,11 @@ import { BadgeCollectionModal } from '@/components/BadgeCollectionModal';
 import { missions } from '@/data/missions';
 import { useProgress, BADGE_CATALOG, MISSION_BADGES } from '@/context/ProgressContext';
 
-// Mission IDs that belong to the Programming Academy hub (hidden from main list)
-const PROGRAMMING_IDS = new Set(['MSN-007', 'MSN-008', 'MSN-009', 'MSN-010', 'MSN-011', 'MSN-012', 'MSN-013', 'MSN-014', 'MSN-015', 'MSN-016', 'MSN-017', 'MSN-018', 'MSN-019', 'MSN-020', 'MSN-021']);
+// Mission IDs that belong to the Rookie Academy hub
+const ROOKIE_IDS = new Set(['MSN-001', 'MSN-002', 'MSN-003', 'MSN-004', 'MSN-005']);
+
+// Mission IDs that belong to the Programming Academy hub
+const PROGRAMMING_IDS = new Set(['MSN-006', 'MSN-007', 'MSN-008', 'MSN-009', 'MSN-010', 'MSN-011', 'MSN-012', 'MSN-013', 'MSN-014', 'MSN-015', 'MSN-016', 'MSN-017', 'MSN-018', 'MSN-019', 'MSN-020', 'MSN-021']);
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -72,22 +74,22 @@ export default function MissionControl() {
   const nextBadgeMission  = nextBadgeMissionId ? missions.find(m => m.id === nextBadgeMissionId) : undefined;
   const nextBadgeStatus   = nextBadgeMissionId ? getMissionStatus(nextBadgeMissionId) : 'locked';
 
-  // Missions shown directly in the main list (excludes programming hub missions)
-  const mainMissions = missions.filter(m => !PROGRAMMING_IDS.has(m.id));
+  // ── Rookie Academy stats ────────────────────────────────────────────────────
+  const rookieMissions  = missions.filter(m => ROOKIE_IDS.has(m.id));
+  const rookieCompleted = rookieMissions.filter(m => completedMissions.includes(m.id)).length;
+  const rookieTotal     = rookieMissions.length;
+  const rookieXP        = rookieMissions.reduce((s, m) => s + m.xp, 0);
+  const rookieUnlocked  = rookieMissions.some(m => getMissionStatus(m.id) !== 'locked');
+  const rookieAllDone   = rookieCompleted === rookieTotal;
+  const rookieEarnedXP  = rookieMissions.filter(m => completedMissions.includes(m.id)).reduce((s, m) => s + m.xp, 0);
 
-  // Programming Academy group summary
+  // ── Programming Academy stats ────────────────────────────────────────────────
   const programmingMissions = missions.filter(m => PROGRAMMING_IDS.has(m.id));
   const progCompleted = programmingMissions.filter(m => completedMissions.includes(m.id)).length;
   const progTotal     = programmingMissions.length;
   const progXP        = programmingMissions.reduce((s, m) => s + m.xp, 0);
-  // Group is "unlocked" if any lesson in it is unlocked or completed
-  const progUnlocked  = programmingMissions.some(m => {
-    const s = getMissionStatus(m.id);
-    return s !== 'locked';
-  });
+  const progUnlocked  = programmingMissions.some(m => getMissionStatus(m.id) !== 'locked');
   const progAllDone   = progCompleted === progTotal;
-  // Insert position: after MSN-004 in the display list (index 3)
-  const PROG_INSERT_AFTER = 'MSN-004';
 
   const level       = 1 + Math.floor(xp / XP_PER_LEVEL);
   const xpIntoLevel = xp % XP_PER_LEVEL;
@@ -382,122 +384,266 @@ export default function MissionControl() {
               </CornerCard>
             </motion.div>
 
-            {/* ── Mission list ── */}
+            {/* ── Academy sections ── */}
             <motion.div variants={fadeUp}>
               <div className="flex items-center gap-3 mb-4">
-                <span className="font-mono text-xs text-muted-foreground uppercase tracking-[0.2em]">Missions</span>
+                <span className="font-mono text-xs text-muted-foreground uppercase tracking-[0.2em]">Academies</span>
                 <span className="h-px flex-1 bg-border/40" />
                 <span className="font-mono text-[10px] text-muted-foreground/50 uppercase tracking-wider tabular-nums">
-                  {completedMissions.length}/{missions.length} complete
+                  {completedMissions.length}/{missions.length} missions complete
                 </span>
               </div>
-              <div className="flex flex-col gap-4" role="list" aria-label="Mission list">
-                {mainMissions.map((mission) => (
-                  <div key={mission.id}>
-                    <MissionCard
-                      mission={mission}
-                      status={getMissionStatus(mission.id)}
-                    />
-                    {/* Programming Academy group card — inserted after MSN-004 */}
-                    {mission.id === PROG_INSERT_AFTER && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 16 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: '-60px' }}
-                        transition={{ type: 'spring', stiffness: 100, damping: 20 }}
-                        className="mt-4"
-                        role="listitem"
-                      >
-                        <CornerCard className={!progUnlocked ? 'opacity-60' : progAllDone ? '!border-emerald-400/20 !bg-emerald-400/[0.03]' : 'hover:!border-primary/50'}>
-                          {progAllDone && (
-                            <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-emerald-400/50" aria-hidden />
-                          )}
-                          <div className="absolute top-3 right-4 font-mono text-[10px] text-muted-foreground/30 tracking-wider" aria-hidden>
-                            TRACK
-                          </div>
-                          <div className="relative z-10 p-4 sm:p-6 flex flex-col gap-4">
-                            {/* Badges */}
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <span className="inline-flex items-center rounded-sm border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-[10px] text-primary uppercase tracking-widest">
-                                Programming
-                              </span>
-                              <span className={`inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest ${
-                                progAllDone   ? 'text-emerald-400' :
-                                progUnlocked  ? 'text-primary' :
-                                               'text-muted-foreground/40'
+
+              <div className="flex flex-col gap-4" role="list" aria-label="Academy list">
+
+                {/* ── Rookie Academy ───────────────────────────────────────────── */}
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ type: 'spring', stiffness: 100, damping: 20 }}
+                  role="listitem"
+                >
+                  <CornerCard className={rookieAllDone ? '!border-emerald-400/20 !bg-emerald-400/[0.03]' : 'hover:!border-primary/50'}>
+                    {rookieAllDone && <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-emerald-400/50" aria-hidden />}
+                    <div className="absolute top-3 right-4 font-mono text-[10px] text-muted-foreground/30 tracking-wider" aria-hidden>TRACK</div>
+                    <div className="relative z-10 p-4 sm:p-6 flex flex-col gap-4">
+
+                      {/* Header badges */}
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="inline-flex items-center rounded-sm border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 font-mono text-[10px] text-amber-400 uppercase tracking-widest">
+                          Rookie
+                        </span>
+                        <span className={`inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest ${
+                          rookieAllDone ? 'text-emerald-400' : 'text-primary'
+                        }`}>
+                          {rookieAllDone
+                            ? <><CheckCircle className="h-3 w-3" /> Completed</>
+                            : <><PlayCircle  className="h-3 w-3" /> {rookieCompleted}/{rookieTotal} missions</>}
+                        </span>
+                      </div>
+
+                      {/* Title + description */}
+                      <div>
+                        <div className="flex items-center gap-2 mb-2">
+                          <Star className="h-4 w-4 text-amber-400" aria-hidden />
+                          <h3 className="font-mono text-base sm:text-lg font-bold uppercase tracking-wider">Rookie Academy</h3>
+                        </div>
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                          Start here. Learn your robot's hardware, power systems, and how to drive in competition.
+                          Complete all {rookieTotal} missions to unlock the full academy.
+                        </p>
+                      </div>
+
+                      {/* Individual mission links */}
+                      <div className="flex flex-col gap-1.5 pl-1">
+                        {rookieMissions.map((rm) => {
+                          const s = getMissionStatus(rm.id);
+                          return (
+                            <button
+                              key={rm.id}
+                              onClick={() => s !== 'locked' ? navigate(`/missions/${rm.id}`) : undefined}
+                              disabled={s === 'locked'}
+                              className={`flex items-center gap-2 text-left group transition-colors duration-150 ${
+                                s === 'locked' ? 'cursor-default' : 'cursor-pointer'
+                              }`}
+                            >
+                              <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${
+                                s === 'completed' ? 'bg-emerald-400' :
+                                s !== 'locked'    ? 'bg-primary animate-pulse' :
+                                                    'bg-border/40'
+                              }`} aria-hidden />
+                              <span className={`font-mono text-xs ${
+                                s === 'completed' ? 'text-emerald-400/70 line-through' :
+                                s !== 'locked'    ? 'text-primary/80 group-hover:text-primary' :
+                                                    'text-muted-foreground/35'
                               }`}>
-                                {progAllDone  ? <CheckCircle className="h-3 w-3" /> :
-                                 progUnlocked ? <PlayCircle  className="h-3 w-3" /> :
-                                                <Lock        className="h-3 w-3" />}
-                                {progAllDone ? 'Completed' : progUnlocked ? `${progCompleted}/${progTotal} lessons` : 'Locked'}
+                                {rm.title}
                               </span>
-                            </div>
+                              <span className="font-mono text-[10px] text-muted-foreground/30">· {rm.xp} XP</span>
+                              {s !== 'locked' && s !== 'completed' && (
+                                <ChevronRight className="h-3 w-3 text-primary/40 group-hover:text-primary transition-colors ml-auto shrink-0" aria-hidden />
+                              )}
+                              {s === 'completed' && (
+                                <CheckCircle className="h-3 w-3 text-emerald-400/50 ml-auto shrink-0" aria-hidden />
+                              )}
+                              {s === 'locked' && (
+                                <Lock className="h-3 w-3 text-muted-foreground/20 ml-auto shrink-0" aria-hidden />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
 
-                            {/* Title + description */}
-                            <div>
-                              <div className="flex items-center gap-2 mb-2">
-                                <Code2 className="h-4 w-4 text-primary" aria-hidden />
-                                <h3 className="font-mono text-base sm:text-lg font-bold uppercase tracking-wider">
-                                  Programming Academy
-                                </h3>
-                              </div>
-                              <p className="text-sm text-muted-foreground leading-relaxed">
-                                Learn to think like a programmer and write real FTC Java code.
-                                Contains {progTotal} lessons — complete them in order.
-                              </p>
-                            </div>
+                      {/* XP total */}
+                      <div className="flex items-center gap-1.5 pt-1">
+                        <Zap className={`h-3.5 w-3.5 ${rookieAllDone ? 'text-emerald-400' : 'text-amber-400'}`} aria-hidden />
+                        <span className={`font-mono text-xs font-medium ${rookieAllDone ? 'text-emerald-400' : 'text-amber-400'}`}>
+                          {rookieAllDone ? rookieXP : `${rookieEarnedXP} / ${rookieXP}`} XP{rookieAllDone && ' ✓'}
+                        </span>
+                      </div>
 
-                            {/* Sub-lesson previews */}
-                            <div className="flex flex-col gap-1.5 pl-1">
-                              {programmingMissions.map((pm, i) => {
-                                const s = getMissionStatus(pm.id);
-                                return (
-                                  <div key={pm.id} className="flex items-center gap-2 font-mono text-xs text-muted-foreground/50">
-                                    <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${
-                                      s === 'completed'   ? 'bg-emerald-400' :
-                                      s !== 'locked'      ? 'bg-primary animate-pulse' :
-                                                            'bg-border/40'
-                                    }`} aria-hidden />
-                                    <span className={s === 'completed' ? 'text-emerald-400/70 line-through' : s !== 'locked' ? 'text-primary/70' : ''}>
-                                      P{i + 1} — {pm.title}
-                                    </span>
-                                    <span className="text-muted-foreground/30">· {pm.xp} XP</span>
-                                  </div>
-                                );
-                              })}
-                            </div>
+                    </div>
+                  </CornerCard>
+                </motion.div>
 
-                            {/* Meta + action */}
-                            <div className="flex items-center justify-between flex-wrap gap-3 pt-1">
-                              <div className="flex items-center gap-1.5">
-                                <Zap className={`h-3.5 w-3.5 ${progAllDone ? 'text-emerald-400' : 'text-primary'}`} aria-hidden />
-                                <span className={`font-mono text-xs font-medium ${progAllDone ? 'text-emerald-400' : 'text-primary'}`}>
-                                  {progAllDone ? progXP : `${programmingMissions.filter(m => completedMissions.includes(m.id)).reduce((s, m) => s + m.xp, 0)} / ${progXP}`} XP
-                                  {progAllDone && ' ✓'}
-                                </span>
-                              </div>
-                              <Button
-                                size="sm"
-                                variant={progAllDone ? 'outline' : !progUnlocked ? 'outline' : 'default'}
-                                className={
-                                  progAllDone
-                                    ? 'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm border-emerald-400/30 text-emerald-400/80 hover:border-emerald-400/60 hover:bg-emerald-400/10'
-                                    : !progUnlocked
-                                      ? 'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm border-border/30 text-muted-foreground/50 hover:border-primary/40 hover:text-primary/70 hover:bg-primary/5'
-                                      : 'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm bg-primary text-primary-foreground hover:brightness-110 hover:shadow-[0_0_18px_rgba(0,255,255,0.35)]'
-                                }
-                                onClick={() => navigate('/programming-academy')}
-                              >
-                                {progAllDone ? 'Review' : !progUnlocked ? 'Preview' : progCompleted > 0 ? 'Continue' : 'Enter Academy'}
-                                <ChevronRight className="h-3.5 w-3.5 ml-1.5" aria-hidden />
-                              </Button>
+                {/* ── Programming Academy ──────────────────────────────────────── */}
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ type: 'spring', stiffness: 100, damping: 20, delay: 0.06 }}
+                  role="listitem"
+                >
+                  <CornerCard className={!progUnlocked ? 'opacity-60' : progAllDone ? '!border-emerald-400/20 !bg-emerald-400/[0.03]' : 'hover:!border-primary/50'}>
+                    {progAllDone && <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-emerald-400/50" aria-hidden />}
+                    <div className="absolute top-3 right-4 font-mono text-[10px] text-muted-foreground/30 tracking-wider" aria-hidden>TRACK</div>
+                    <div className="relative z-10 p-4 sm:p-6 flex flex-col gap-4">
+
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="inline-flex items-center rounded-sm border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-[10px] text-primary uppercase tracking-widest">
+                          Programming
+                        </span>
+                        <span className={`inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest ${
+                          progAllDone  ? 'text-emerald-400' :
+                          progUnlocked ? 'text-primary' :
+                                         'text-muted-foreground/40'
+                        }`}>
+                          {progAllDone  ? <><CheckCircle className="h-3 w-3" /> Completed</>  :
+                           progUnlocked ? <><PlayCircle  className="h-3 w-3" /> {progCompleted}/{progTotal} lessons</> :
+                                          <><Lock        className="h-3 w-3" /> Locked</>}
+                        </span>
+                      </div>
+
+                      <div>
+                        <div className="flex items-center gap-2 mb-2">
+                          <Code2 className="h-4 w-4 text-primary" aria-hidden />
+                          <h3 className="font-mono text-base sm:text-lg font-bold uppercase tracking-wider">Programming Academy</h3>
+                        </div>
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                          Learn to think like a programmer and write real FTC Java code.
+                          Contains {progTotal} lessons — complete them in order.
+                        </p>
+                      </div>
+
+                      <div className="flex flex-col gap-1.5 pl-1">
+                        {programmingMissions.map((pm, i) => {
+                          const s = getMissionStatus(pm.id);
+                          return (
+                            <div key={pm.id} className="flex items-center gap-2 font-mono text-xs text-muted-foreground/50">
+                              <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${
+                                s === 'completed' ? 'bg-emerald-400' :
+                                s !== 'locked'    ? 'bg-primary animate-pulse' :
+                                                    'bg-border/40'
+                              }`} aria-hidden />
+                              <span className={s === 'completed' ? 'text-emerald-400/70 line-through' : s !== 'locked' ? 'text-primary/70' : ''}>
+                                P{i + 1} — {pm.title}
+                              </span>
+                              <span className="text-muted-foreground/30">· {pm.xp} XP</span>
                             </div>
-                          </div>
-                        </CornerCard>
-                      </motion.div>
-                    )}
-                  </div>
-                ))}
+                          );
+                        })}
+                      </div>
+
+                      <div className="flex items-center justify-between flex-wrap gap-3 pt-1">
+                        <div className="flex items-center gap-1.5">
+                          <Zap className={`h-3.5 w-3.5 ${progAllDone ? 'text-emerald-400' : 'text-primary'}`} aria-hidden />
+                          <span className={`font-mono text-xs font-medium ${progAllDone ? 'text-emerald-400' : 'text-primary'}`}>
+                            {progAllDone ? progXP : `${programmingMissions.filter(m => completedMissions.includes(m.id)).reduce((s, m) => s + m.xp, 0)} / ${progXP}`} XP
+                            {progAllDone && ' ✓'}
+                          </span>
+                        </div>
+                        <Button
+                          size="sm"
+                          variant={progAllDone ? 'outline' : !progUnlocked ? 'outline' : 'default'}
+                          className={
+                            progAllDone
+                              ? 'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm border-emerald-400/30 text-emerald-400/80 hover:border-emerald-400/60 hover:bg-emerald-400/10'
+                              : !progUnlocked
+                                ? 'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm border-border/30 text-muted-foreground/50 hover:border-primary/40 hover:text-primary/70 hover:bg-primary/5'
+                                : 'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm bg-primary text-primary-foreground hover:brightness-110 hover:shadow-[0_0_18px_rgba(0,255,255,0.35)]'
+                          }
+                          onClick={() => navigate('/programming-academy')}
+                        >
+                          {progAllDone ? 'Review' : !progUnlocked ? 'Preview' : progCompleted > 0 ? 'Continue' : 'Enter Academy'}
+                          <ChevronRight className="h-3.5 w-3.5 ml-1.5" aria-hidden />
+                        </Button>
+                      </div>
+
+                    </div>
+                  </CornerCard>
+                </motion.div>
+
+                {/* ── Mechanical Academy (coming soon) ─────────────────────────── */}
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ type: 'spring', stiffness: 100, damping: 20, delay: 0.12 }}
+                  role="listitem"
+                >
+                  <CornerCard className="opacity-50 cursor-not-allowed">
+                    <div className="absolute top-3 right-4 font-mono text-[10px] text-muted-foreground/30 tracking-wider" aria-hidden>TRACK</div>
+                    <div className="relative z-10 p-4 sm:p-6 flex flex-col gap-4">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="inline-flex items-center rounded-sm border border-border/20 bg-border/5 px-2.5 py-1 font-mono text-[10px] text-muted-foreground/40 uppercase tracking-widest">
+                          Mechanical
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground/30">
+                          <Lock className="h-3 w-3" /> Coming Soon
+                        </span>
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-2 mb-2">
+                          <Wrench className="h-4 w-4 text-muted-foreground/30" aria-hidden />
+                          <h3 className="font-mono text-base sm:text-lg font-bold uppercase tracking-wider text-muted-foreground/40">
+                            Mechanical Academy
+                          </h3>
+                        </div>
+                        <p className="text-sm text-muted-foreground/35 leading-relaxed">
+                          Design, build, and iterate on mechanisms. Drivetrain geometry, arm leverage,
+                          intake systems, and game-element handling.
+                        </p>
+                      </div>
+                    </div>
+                  </CornerCard>
+                </motion.div>
+
+                {/* ── Electrical Academy (coming soon) ─────────────────────────── */}
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ type: 'spring', stiffness: 100, damping: 20, delay: 0.18 }}
+                  role="listitem"
+                >
+                  <CornerCard className="opacity-50 cursor-not-allowed">
+                    <div className="absolute top-3 right-4 font-mono text-[10px] text-muted-foreground/30 tracking-wider" aria-hidden>TRACK</div>
+                    <div className="relative z-10 p-4 sm:p-6 flex flex-col gap-4">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="inline-flex items-center rounded-sm border border-border/20 bg-border/5 px-2.5 py-1 font-mono text-[10px] text-muted-foreground/40 uppercase tracking-widest">
+                          Electrical
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground/30">
+                          <Lock className="h-3 w-3" /> Coming Soon
+                        </span>
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-2 mb-2">
+                          <Zap className="h-4 w-4 text-muted-foreground/30" aria-hidden />
+                          <h3 className="font-mono text-base sm:text-lg font-bold uppercase tracking-wider text-muted-foreground/40">
+                            Electrical Academy
+                          </h3>
+                        </div>
+                        <p className="text-sm text-muted-foreground/35 leading-relaxed">
+                          Wire sensors, motors, and servos correctly. Understand power distribution,
+                          REV hardware configuration, and troubleshoot electrical faults.
+                        </p>
+                      </div>
+                    </div>
+                  </CornerCard>
+                </motion.div>
+
               </div>
             </motion.div>
 
