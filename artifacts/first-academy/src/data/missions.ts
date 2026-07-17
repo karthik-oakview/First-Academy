@@ -277,27 +277,6 @@ export const missions: Mission[] = [
     ],
   },
   {
-    id: 'MSN-016',
-    title: 'FTC SDK & OpModes',
-    description:
-      'Discover the FTC Software Development Kit and learn how OpModes structure every robot program. ' +
-      'Understand the difference between TeleOp and Autonomous, read a real FTC program, ' +
-      'and recognise the five phases every competitive OpMode follows.',
-    xp: 100,
-    difficulty: 'Beginner',
-    estimatedTime: '20-25 min',
-    status: 'locked',
-    category: 'Programming',
-    objectives: [
-      { id: 1, label: 'Explain what the FTC SDK is and why it is needed' },
-      { id: 2, label: 'Define OpMode, TeleOp, and Autonomous' },
-      { id: 3, label: 'Identify the five parts of an FTC OpMode structure' },
-      { id: 4, label: 'Order the phases of a TeleOp program correctly' },
-      { id: 5, label: 'Classify robot tasks as TeleOp or Autonomous' },
-      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
-    ],
-  },
-  {
     id: 'MSN-015',
     title: 'Classes & Objects: Your Robot in Code',
     description:
@@ -315,6 +294,27 @@ export const missions: Mission[] = [
       { id: 3, label: 'Match FTC hardware components to their Java objects' },
       { id: 4, label: 'Identify which methods belong to which object types' },
       { id: 5, label: 'Assemble a complete FTC hardware map in Java' },
+      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
+    id: 'MSN-016',
+    title: 'FTC SDK & OpModes',
+    description:
+      'Discover the FTC Software Development Kit and learn how OpModes structure every robot program. ' +
+      'Understand the difference between TeleOp and Autonomous, read a real FTC program, ' +
+      'and recognise the five phases every competitive OpMode follows.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Explain what the FTC SDK is and why it is needed' },
+      { id: 2, label: 'Define OpMode, TeleOp, and Autonomous' },
+      { id: 3, label: 'Identify the five parts of an FTC OpMode structure' },
+      { id: 4, label: 'Order the phases of a TeleOp program correctly' },
+      { id: 5, label: 'Classify robot tasks as TeleOp or Autonomous' },
       { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
     ],
   },
