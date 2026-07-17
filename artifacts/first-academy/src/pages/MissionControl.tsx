@@ -316,72 +316,68 @@ export default function MissionControl() {
 
             {/* ── Student level card ── */}
             <motion.div variants={fadeUp}>
-              <CornerCard>
-                <div className="p-6 md:p-8 flex flex-col md:flex-row gap-6 md:items-center md:justify-between">
-                  {/* Avatar + name */}
-                  <div className="flex items-center gap-5">
+              <CornerCard size="sm">
+                <div className="p-4 flex flex-col sm:flex-row sm:items-center gap-4">
+
+                  {/* Avatar + rank */}
+                  <div className="flex items-center gap-3 shrink-0">
                     <div className="relative">
-                      <div className="h-16 w-16 rounded-sm bg-primary/10 border border-primary/30 flex items-center justify-center shadow-[0_0_20px_rgba(0,255,255,0.15)]">
-                        <Shield className="h-8 w-8 text-primary" aria-hidden="true" />
+                      <div className="h-9 w-9 rounded-sm bg-primary/10 border border-primary/30 flex items-center justify-center shadow-[0_0_12px_rgba(0,255,255,0.12)]">
+                        <Shield className="h-4 w-4 text-primary" aria-hidden="true" />
                       </div>
-                      <div
-                        className="absolute -bottom-1 -right-1 h-5 w-5 rounded-sm bg-primary flex items-center justify-center"
-                        aria-label={`Level ${student.level}`}
-                      >
-                        <span className="font-mono text-[10px] font-bold text-primary-foreground leading-none" aria-hidden="true">
-                          {student.level}
-                        </span>
+                      <div className="absolute -bottom-1 -right-1 h-4 w-4 rounded-sm bg-primary flex items-center justify-center" aria-label={`Level ${student.level}`}>
+                        <span className="font-mono text-[8px] font-bold text-primary-foreground leading-none" aria-hidden="true">{student.level}</span>
                       </div>
                     </div>
                     <div>
-                      <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider mb-1">{student.rank}</p>
-                      <h1 className="font-mono text-2xl font-bold uppercase tracking-widest">Cadet</h1>
+                      <p className="font-mono text-[9px] text-muted-foreground uppercase tracking-widest">{student.rank}</p>
+                      <p className="font-mono text-sm font-bold uppercase tracking-widest">Cadet</p>
                     </div>
                   </div>
+
+                  <div className="hidden sm:block w-px bg-border/30 self-stretch" aria-hidden="true" />
 
                   {/* Stats */}
-                  <div className="flex gap-6 md:gap-10" role="list" aria-label="Progress statistics">
-                    <div className="flex flex-col items-center gap-1" role="listitem">
-                      <Star className="h-4 w-4 text-primary mb-1" aria-hidden="true" />
-                      <span className="font-mono text-xl font-bold">{student.level}</span>
-                      <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-wider">Level</span>
+                  <div className="flex items-center gap-4" role="list" aria-label="Progress statistics">
+                    <div className="flex items-center gap-1.5" role="listitem">
+                      <Star className="h-3 w-3 text-primary" aria-hidden="true" />
+                      <span className="font-mono text-xs font-bold">{student.level}</span>
+                      <span className="font-mono text-[9px] text-muted-foreground uppercase tracking-wider">Lvl</span>
                     </div>
-                    <div className="w-px bg-border/40" aria-hidden="true" />
-                    <div className="flex flex-col items-center gap-1" role="listitem">
-                      <Zap className="h-4 w-4 text-primary mb-1" aria-hidden="true" />
-                      <span className="font-mono text-xl font-bold">{totalXP}</span>
-                      <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-wider">Total XP</span>
-                    </div>
-                    <div className="w-px bg-border/40" aria-hidden="true" />
-                    <div className="flex flex-col items-center gap-1 min-w-[80px]" role="listitem">
-                      <Terminal className="h-4 w-4 text-primary mb-1" aria-hidden="true" />
-                      <span className="font-mono text-xl font-bold">{xpPercent}%</span>
-                      <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-wider">To Next</span>
+                    <div className="w-px h-4 bg-border/40" aria-hidden="true" />
+                    <div className="flex items-center gap-1.5" role="listitem">
+                      <Zap className="h-3 w-3 text-primary" aria-hidden="true" />
+                      <span className="font-mono text-xs font-bold tabular-nums">{totalXP}</span>
+                      <span className="font-mono text-[9px] text-muted-foreground uppercase tracking-wider">XP</span>
                     </div>
                   </div>
-                </div>
 
-                {/* XP progress bar */}
-                <div className="px-6 md:px-8 pb-6">
-                  <div className="flex justify-between font-mono text-[10px] text-muted-foreground uppercase tracking-wider mb-2">
-                    <span>XP Progress</span>
-                    <span>{student.xp} / {student.xpToNext}</span>
+                  <div className="hidden sm:block w-px bg-border/30 self-stretch" aria-hidden="true" />
+
+                  {/* XP progress bar */}
+                  <div className="flex-1 min-w-0">
+                    <div className="flex justify-between font-mono text-[9px] text-muted-foreground/50 uppercase tracking-widest mb-1.5">
+                      <span>XP Progress</span>
+                      <span>{student.xp} / {student.xpToNext}</span>
+                    </div>
+                    <div
+                      className="h-1.5 w-full rounded-full bg-primary/10 border border-primary/20 overflow-hidden"
+                      role="progressbar"
+                      aria-valuenow={xpPercent}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-label={`XP progress: ${xpPercent}%`}
+                    >
+                      <motion.div
+                        className="h-full bg-primary rounded-full shadow-[0_0_8px_rgba(0,255,255,0.5)]"
+                        initial={{ width: 0 }}
+                        animate={{ width: `${xpPercent}%` }}
+                        transition={{ delay: 0.4, duration: 0.8, ease: 'easeOut' }}
+                      />
+                    </div>
+                    <p className="font-mono text-[9px] text-muted-foreground/40 uppercase tracking-widest mt-1">{xpPercent}% to Level {level + 1}</p>
                   </div>
-                  <div
-                    className="h-1.5 w-full rounded-full bg-primary/10 border border-primary/20 overflow-hidden"
-                    role="progressbar"
-                    aria-valuenow={xpPercent}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-label={`XP progress: ${xpPercent}%`}
-                  >
-                    <motion.div
-                      className="h-full bg-primary rounded-full shadow-[0_0_8px_rgba(0,255,255,0.5)]"
-                      initial={{ width: 0 }}
-                      animate={{ width: `${xpPercent}%` }}
-                      transition={{ delay: 0.4, duration: 0.8, ease: 'easeOut' }}
-                    />
-                  </div>
+
                 </div>
               </CornerCard>
             </motion.div>
