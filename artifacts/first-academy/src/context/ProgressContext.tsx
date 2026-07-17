@@ -67,10 +67,9 @@ const MISSION_UNLOCKS: Record<string, string> = {
   'MSN-007': 'MSN-008',
   'MSN-008': 'MSN-009',
   'MSN-009': 'MSN-010',
-  'MSN-010': 'MSN-006',
-  'MSN-006': 'MSN-012',
-  'MSN-012': 'MSN-011',
-  'MSN-011': 'MSN-005',
+  'MSN-010': 'MSN-011',
+  'MSN-011': 'MSN-012',
+  'MSN-012': 'MSN-005',
 };
 
 // ─── Default / persistence helpers ───────────────────────────────────────────
