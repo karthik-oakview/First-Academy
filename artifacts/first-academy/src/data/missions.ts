@@ -381,6 +381,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-020',
+    title: 'Sensors – Helping the Robot Make Decisions',
+    description:
+      'Learn what sensors do, the difference between robot inputs (sensors) and outputs (motors/servos), ' +
+      'and how Touch, Color, Distance, and IMU sensors drive if-statement decisions in FTC code.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Identify the major FTC sensor types and their purposes' },
+      { id: 2, label: 'Explain the difference between robot inputs and outputs' },
+      { id: 3, label: 'Read simple FTC sensor code using if-statements' },
+      { id: 4, label: 'Predict how a robot responds to sensor input' },
+      { id: 5, label: 'Choose the correct sensor for a given FTC task' },
+      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:

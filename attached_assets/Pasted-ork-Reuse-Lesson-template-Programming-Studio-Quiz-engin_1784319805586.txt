@@ -1,0 +1,303 @@
+ork.
+
+Reuse:
+
+Lesson template
+Programming Studio
+Quiz engine
+Knowledge Check
+Review Answers
+Progress tracking
+XP system
+Badge system
+localStorage
+Navigation
+Animations
+UI components
+
+Do NOT recreate any existing components.
+
+Modify only the lesson content, interactive exercise data, quiz questions, badge metadata, XP reward, and unlock information.
+
+Minimize code generation by extending existing components instead of creating new ones.
+
+Lesson Information
+
+Lesson: Programming P14
+
+Title: Sensors – Helping the Robot Make Decisions
+
+Reward:
+
+100 XP
+Sensor Specialist Badge
+
+Unlock:
+
+Programming Lesson P15
+
+Estimated lesson time:
+
+20–25 minutes
+Learning Objectives
+
+Students should learn:
+
+What sensors do in an FTC robot.
+The difference between inputs (sensors) and outputs (motors/servos).
+How Touch, Color, Distance, and IMU sensors are used.
+How sensor values affect robot decisions using if statements.
+Read simple FTC sensor code.
+
+Focus on practical FTC examples rather than advanced programming.
+
+Reuse Existing Lesson Sections
+
+Reuse the existing lesson structure:
+
+Introduction
+Interactive Learning Activity
+Hands-on Exercise
+Knowledge Check
+Final Quiz
+Lesson Completion
+
+Do not redesign the lesson layout.
+
+Interactive Activities
+Activity 1 – Meet the Sensors
+
+Display an FTC robot with clickable sensors:
+
+Touch Sensor
+Color Sensor
+Distance Sensor
+IMU (Gyroscope)
+
+Clicking a sensor displays:
+
+Sensor name
+Purpose
+Typical FTC use
+Matching Java object
+
+Example:
+
+TouchSensor touch;
+
+ColorSensor color;
+
+DistanceSensor distance;
+
+IMU imu;
+
+Highlight the corresponding sensor on the robot diagram.
+
+Activity 2 – Match the Sensor
+
+Students match each sensor to its job.
+
+Examples:
+
+Touch Sensor → Detects when a button is pressed
+Color Sensor → Detects colors
+Distance Sensor → Measures distance to an object
+IMU → Measures robot heading and orientation
+
+Provide immediate feedback.
+
+Activity 3 – Read the Code
+
+Display realistic FTC snippets.
+
+Example:
+
+if (touch.isPressed()) {
+    armMotor.setPower(0);
+}
+
+Question:
+
+What happens?
+
+Choices:
+
+Arm stops
+Robot drives
+Claw opens
+Servo rotates
+
+Repeat with:
+
+if (distance.getDistance() < 10) {
+    leftMotor.setPower(0);
+    rightMotor.setPower(0);
+}
+if (color.red() > color.blue()) {
+    clawServo.setPosition(1.0);
+}
+
+Animate the robot response.
+
+Activity 4 – Sensor Simulator
+
+Reuse the simulator framework.
+
+Students interact with virtual sensors.
+
+Examples:
+
+Touch Sensor
+
+Press the sensor.
+
+Robot arm stops.
+
+Distance Sensor
+
+Move an obstacle closer.
+
+Robot automatically stops when within a specified distance.
+
+Color Sensor
+
+Present different colored game pieces.
+
+Robot reacts differently depending on the detected color.
+
+Display sensor values updating in real time.
+
+Activity 5 – Build the Decision
+
+Students drag blocks to complete simple programs.
+
+Example objective:
+
+"If the touch sensor is pressed, stop the arm."
+
+Students assemble:
+
+if (touch.isPressed()) {
+    armMotor.setPower(0);
+}
+
+Press Run to watch the robot respond.
+
+Activity 6 – Debug the Sensor Code
+
+Show incorrect examples.
+
+Example:
+
+if (touch.isPress()) {
+
+Ask:
+
+"What is wrong?"
+
+Include:
+
+Incorrect method name
+Missing parentheses
+Wrong sensor object
+Missing braces
+Incorrect comparison
+
+Provide explanations.
+
+Knowledge Check
+
+Reuse the existing component.
+
+Replace only the questions.
+
+Topics:
+
+Sensor types
+Inputs vs outputs
+Sensor methods
+Robot decision making
+Reading simple FTC sensor code
+Final Quiz
+
+Reuse the existing quiz engine.
+
+Create five multiple-choice questions.
+
+Topics:
+
+Which sensor detects color?
+Which sensor measures distance?
+What does isPressed() do?
+Reading simple sensor code
+Choosing the correct sensor for an FTC task
+
+Maintain:
+
+Existing scoring
+Review Answers
+Retry
+Highest score
+localStorage
+Completion
+
+Reuse the completion screen.
+
+Award:
+
+100 XP
+Sensor Specialist Badge
+
+Unlock Programming Lesson P15.
+
+FTC Connections
+
+Use realistic FTC examples such as:
+
+if (touch.isPressed()) {
+    armMotor.setPower(0);
+}
+if (distance.getDistance() < 10) {
+    leftMotor.setPower(0);
+}
+if (color.red() > color.blue()) {
+    clawServo.setPosition(1.0);
+}
+
+Explain that sensors provide information to the robot, allowing it to make decisions instead of simply following fixed commands.
+
+UI Requirements
+
+Reuse:
+
+Existing lesson layout
+Existing cards
+Existing animations
+Existing buttons
+Existing progress bar
+Existing console
+Existing navigation
+
+Maintain the existing First Academy cyber-tech design.
+
+No redesign.
+
+Code Requirements
+
+Reuse existing components whenever possible.
+
+Do not duplicate code.
+
+Only replace lesson content and activity data.
+
+Generate minimal new code.
+
+Success Criteria
+
+After completing P14, students should:
+
+Identify the major FTC sensors.
+Understand the difference between robot inputs and outputs.
+Read simple sensor-based FTC code.
+Predict how a robot responds to sensor input.
+Be prepared to combine motors, servos, gamepads, and sensors into a complete TeleOp program.
