@@ -1,0 +1,187 @@
+You are continuing development of the existing First Academy React + TypeScript + Vite project.
+
+Programming Lessons P1–P16 are complete.
+
+Reuse the existing lesson framework and Mission Challenge component.
+
+Do NOT create new infrastructure.
+
+Reuse:
+
+Lesson layout
+Mission Challenge
+Quiz engine
+Review Answers
+XP
+Badge
+Certificates
+Progress tracking
+localStorage
+Existing UI
+
+Generate minimal new code.
+
+Challenge Title
+
+Programming Academy Final Challenge
+
+Subtitle:
+
+Competition Ready
+
+Mission Brief
+
+Your team's robot has passed inspection.
+
+Before the competition begins, your programming mentor gives you one final test.
+
+Can you prove you're ready to program a real FTC robot?
+
+Challenge Structure
+
+Instead of teaching new material, assess everything from P1–P16.
+
+The challenge should feel like a practical certification exam.
+
+Challenge 1 – Robot Hardware Check
+
+Display a robot.
+
+Students identify:
+
+Motors
+Servos
+Sensors
+Gamepads
+
+Immediate feedback.
+
+Challenge 2 – Fix the Robot Code
+
+Display simplified FTC code with intentional mistakes.
+
+Examples:
+
+Wrong motor power
+Wrong servo method
+Incorrect gamepad property
+Missing waitForStart()
+Missing semicolon
+
+Students click the incorrect line and select the correct replacement.
+
+Challenge 3 – Build a TeleOp Program
+
+Students arrange code blocks to create a working TeleOp.
+
+Required:
+
+Drive motors
+Claw control
+Arm control
+Gamepad input
+
+Run the simulation.
+
+Challenge 4 – Build an Autonomous Routine
+
+Students arrange actions in the correct order.
+
+Mission:
+
+Leave starting tile
+Drive
+Pick up game piece
+Score
+Park
+
+Animate the robot completing the routine.
+
+Challenge 5 – Debugging Challenge
+
+Present 5 short FTC code snippets.
+
+Students identify the bug.
+
+Examples:
+
+Wrong method
+Wrong sensor
+Incorrect loop
+Wrong button
+Invalid motor power
+
+Immediate explanations after each answer.
+
+Final Certification Exam
+
+10 multiple-choice questions covering:
+
+Java basics
+Variables
+Methods
+Objects
+FTC SDK
+Motors
+Servos
+Gamepads
+Sensors
+TeleOp
+Autonomous
+
+Passing Score:
+
+8/10 (80%)
+
+If the student scores below 80%:
+
+Show Review Answers.
+Allow unlimited retries.
+Save the highest score.
+Completion
+
+If the student passes:
+
+Award:
+
+🏆 Programming Academy Certificate
+
+🏅 Master FTC Programmer Badge
+
+500 XP
+
+Display a celebration screen with:
+
+Programming lessons completed
+Final exam score
+Total Programming Academy XP
+Total badges earned
+Certificate button
+
+Store certificate completion in localStorage.
+
+Certificate
+
+Reuse the existing certificate framework if one exists.
+
+Certificate should display:
+
+Student name (if available)
+Programming Academy
+Completion date
+Final score
+First Academy branding
+
+Allow the certificate to be viewed or downloaded.
+
+Success Criteria
+
+A student earning the Programming Academy Certificate should be able to:
+
+Read beginner FTC Java code.
+Understand the FTC SDK structure.
+Control motors and servos.
+Read gamepad input.
+Use basic sensors.
+Understand TeleOp and Autonomous flow.
+Debug simple FTC programs.
