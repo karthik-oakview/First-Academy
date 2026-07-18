@@ -35,7 +35,7 @@ function DraggableBlock({
       draggable
       onDragStart={(e) => onDragStart(e, block.id)}
       className={cn(
-        'border border-border/40 border-l-2 rounded-sm px-3 py-2 cursor-grab active:cursor-grabbing',
+        'border border-border/40 border-l-2 rounded-sm px-3 py-1.5 cursor-grab active:cursor-grabbing',
         'hover:border-primary/40 hover:bg-primary/5 transition-colors duration-150 select-none',
         colorStyle.border,
         colorStyle.bg,
@@ -87,7 +87,7 @@ function DropSlot({
       onDrop={(e)      => onDrop(e, index)}
       onDragLeave={onDragLeave}
       className={cn(
-        'border rounded-sm min-h-[56px] transition-all duration-150 relative',
+        'border rounded-sm min-h-[42px] transition-all duration-150 relative',
         blockId
           ? cn('border-border/40 border-l-2', colorStyle?.border, colorStyle?.bg)
           : isOver
@@ -101,7 +101,7 @@ function DropSlot({
       </span>
 
       {blockId && block ? (
-        <div className="px-3 py-2 flex items-start gap-2 group">
+        <div className="px-3 py-1.5 flex items-start gap-2 group">
           <div className="flex-1 min-w-0">
             <pre className="font-mono text-[12px] leading-5 text-slate-200 whitespace-pre-wrap break-words">
               {block.code}
@@ -119,7 +119,7 @@ function DropSlot({
           </button>
         </div>
       ) : (
-        <div className="flex items-center justify-center h-[56px]">
+        <div className="flex items-center justify-center h-[42px]">
           <span className="font-mono text-[11px] text-muted-foreground/25 uppercase tracking-widest">
             {isOver ? 'Drop here' : 'Empty'}
           </span>
@@ -277,7 +277,7 @@ export function BlockWorkspace({ blocks, solution, onPass, resetKey }: BlockWork
           onDrop={handleDropOnTray}
           onDragLeave={handleDragLeave}
           className={cn(
-            'grid gap-2 p-3 rounded-sm border border-dashed min-h-[60px] transition-colors duration-150',
+            'grid gap-1.5 p-2 rounded-sm border border-dashed min-h-[48px] transition-colors duration-150',
             overTray ? 'border-primary/40 bg-primary/5' : 'border-border/30 bg-muted/5',
             tray.length === 0 && 'items-center justify-center',
           )}
@@ -305,7 +305,7 @@ export function BlockWorkspace({ blocks, solution, onPass, resetKey }: BlockWork
         <p className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest mb-3">
           Execution Order
         </p>
-        <div className="flex flex-col gap-2 pl-7">
+        <div className="flex flex-col gap-1.5 pl-7">
           {slots.map((blockId, i) => {
             const status = slotStatus[i] as 'empty' | 'correct' | 'wrong';
             return (
