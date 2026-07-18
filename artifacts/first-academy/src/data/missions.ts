@@ -465,6 +465,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-024',
+    title: 'Robot Structure & Chassis',
+    description:
+      'Learn the five structural components of an FTC robot chassis. ' +
+      'Explore frame rails, cross members, brackets, and mounting plates. ' +
+      'Discover why rigidity matters and how weight distribution affects robot performance.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'Mechanical',
+    objectives: [
+      { id: 1, label: 'Identify the five structural components of an FTC chassis' },
+      { id: 2, label: 'Assemble a chassis in the correct build order' },
+      { id: 3, label: 'Spot structural design flaws in a weak chassis' },
+      { id: 4, label: 'Apply weight distribution principles for robot stability' },
+      { id: 5, label: 'Reinforce a flexible chassis using the engineering design cycle' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:

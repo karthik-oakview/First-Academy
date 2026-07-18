@@ -21,6 +21,9 @@ const ROOKIE_IDS = new Set(['MSN-001', 'MSN-002', 'MSN-003', 'MSN-004', 'MSN-005
 // Mission IDs that belong to the Programming Academy hub
 const PROGRAMMING_IDS = new Set(['MSN-006', 'MSN-007', 'MSN-008', 'MSN-009', 'MSN-010', 'MSN-011', 'MSN-012', 'MSN-013', 'MSN-014', 'MSN-015', 'MSN-016', 'MSN-017', 'MSN-018', 'MSN-019', 'MSN-020', 'MSN-021', 'MSN-022', 'MSN-023']);
 
+// Mission IDs that belong to the Mechanical Academy hub
+const MECHANICAL_IDS = new Set(['MSN-024']);
+
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 20 },
   show:   { opacity: 1, y: 0, transition: { type: 'spring' as const, stiffness: 100, damping: 20 } },
@@ -90,6 +93,15 @@ export default function MissionControl() {
   const progXP        = programmingMissions.reduce((s, m) => s + m.xp, 0);
   const progUnlocked  = programmingMissions.some(m => getMissionStatus(m.id) !== 'locked');
   const progAllDone   = progCompleted === progTotal;
+
+  // ── Mechanical Academy stats ─────────────────────────────────────────────────
+  const mechanicalMissions = missions.filter(m => MECHANICAL_IDS.has(m.id));
+  const mechCompleted = mechanicalMissions.filter(m => completedMissions.includes(m.id)).length;
+  const mechTotal     = mechanicalMissions.length;
+  const mechXP        = mechanicalMissions.reduce((s, m) => s + m.xp, 0);
+  const mechUnlocked  = mechanicalMissions.some(m => getMissionStatus(m.id) !== 'locked');
+  const mechAllDone   = mechCompleted === mechTotal;
+  const mechEarnedXP  = mechanicalMissions.filter(m => completedMissions.includes(m.id)).reduce((s, m) => s + m.xp, 0);
 
   const level       = 1 + Math.floor(xp / XP_PER_LEVEL);
   const xpIntoLevel = xp % XP_PER_LEVEL;
@@ -575,7 +587,7 @@ export default function MissionControl() {
                   </CornerCard>
                 </motion.div>
 
-                {/* ── Mechanical Academy (coming soon) ─────────────────────────── */}
+                {/* ── Mechanical Academy ───────────────────────────────────────── */}
                 <motion.div
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -583,29 +595,83 @@ export default function MissionControl() {
                   transition={{ type: 'spring', stiffness: 100, damping: 20, delay: 0.12 }}
                   role="listitem"
                 >
-                  <CornerCard className="opacity-50 cursor-not-allowed">
+                  <CornerCard className={!mechUnlocked ? 'opacity-60' : mechAllDone ? '!border-emerald-400/20 !bg-emerald-400/[0.03]' : 'hover:!border-orange-400/50'}>
+                    {mechAllDone && <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-emerald-400/50" aria-hidden />}
                     <div className="absolute top-3 right-4 font-mono text-[10px] text-muted-foreground/30 tracking-wider" aria-hidden>TRACK</div>
                     <div className="relative z-10 p-4 sm:p-6 flex flex-col gap-4">
+
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="inline-flex items-center rounded-sm border border-border/20 bg-border/5 px-2.5 py-1 font-mono text-[10px] text-muted-foreground/40 uppercase tracking-widest">
+                        <span className="inline-flex items-center rounded-sm border border-orange-400/30 bg-orange-400/10 px-2.5 py-1 font-mono text-[10px] text-orange-400 uppercase tracking-widest">
                           Mechanical
                         </span>
-                        <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground/30">
-                          <Lock className="h-3 w-3" /> Coming Soon
+                        <span className={`inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest ${
+                          mechAllDone  ? 'text-emerald-400' :
+                          mechUnlocked ? 'text-orange-400' :
+                                         'text-muted-foreground/40'
+                        }`}>
+                          {mechAllDone  ? <><CheckCircle className="h-3 w-3" /> Completed</>  :
+                           mechUnlocked ? <><PlayCircle  className="h-3 w-3" /> {mechCompleted}/{mechTotal} lessons</> :
+                                          <><Lock        className="h-3 w-3" /> Locked</>}
                         </span>
                       </div>
+
                       <div>
                         <div className="flex items-center gap-2 mb-2">
-                          <Wrench className="h-4 w-4 text-muted-foreground/30" aria-hidden />
-                          <h3 className="font-mono text-base sm:text-lg font-bold uppercase tracking-wider text-muted-foreground/40">
-                            Mechanical Academy
-                          </h3>
+                          <Wrench className="h-4 w-4 text-orange-400" aria-hidden />
+                          <h3 className="font-mono text-base sm:text-lg font-bold uppercase tracking-wider">Mechanical Academy</h3>
                         </div>
-                        <p className="text-sm text-muted-foreground/35 leading-relaxed">
-                          Design, build, and iterate on mechanisms. Drivetrain geometry, arm leverage,
-                          intake systems, and game-element handling.
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                          Design, build, and iterate on robot mechanisms. Master chassis geometry,
+                          structural rigidity, and drivetrain design.
+                          Contains {mechTotal} lesson{mechTotal !== 1 ? 's' : ''} — complete them in order.
                         </p>
                       </div>
+
+                      <div className="flex flex-col gap-1.5 pl-1">
+                        {mechanicalMissions.map((mm, i) => {
+                          const s = getMissionStatus(mm.id);
+                          return (
+                            <div key={mm.id} className="flex items-center gap-2 font-mono text-xs text-muted-foreground/50">
+                              <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${
+                                s === 'completed' ? 'bg-emerald-400' :
+                                s !== 'locked'    ? 'bg-orange-400 animate-pulse' :
+                                                    'bg-border/40'
+                              }`} aria-hidden />
+                              <span className={s === 'completed' ? 'text-emerald-400/70' : s !== 'locked' ? 'text-orange-400/70' : ''}>
+                                M{i + 1} — {mm.title}
+                              </span>
+                              <span className="text-muted-foreground/30">· {mm.xp} XP</span>
+                              {s === 'completed' && <CheckCircle className="h-3 w-3 text-emerald-400/50 ml-auto shrink-0" aria-hidden />}
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      <div className="flex items-center justify-between flex-wrap gap-3 pt-1">
+                        <div className="flex items-center gap-1.5">
+                          <Zap className={`h-3.5 w-3.5 ${mechAllDone ? 'text-emerald-400' : 'text-orange-400'}`} aria-hidden />
+                          <span className={`font-mono text-xs font-medium ${mechAllDone ? 'text-emerald-400' : 'text-orange-400'}`}>
+                            {mechAllDone ? mechXP : `${mechEarnedXP} / ${mechXP}`} XP
+                            {mechAllDone && ' ✓'}
+                          </span>
+                        </div>
+                        <Button
+                          size="sm"
+                          variant={mechAllDone ? 'outline' : !mechUnlocked ? 'outline' : 'default'}
+                          className={
+                            mechAllDone
+                              ? 'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm border-emerald-400/30 text-emerald-400/80 hover:border-emerald-400/60 hover:bg-emerald-400/10'
+                              : !mechUnlocked
+                                ? 'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm border-border/30 text-muted-foreground/50 hover:border-orange-400/40 hover:text-orange-400/70 hover:bg-orange-400/5'
+                                : 'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm bg-orange-500 text-white hover:brightness-110 hover:shadow-[0_0_18px_rgba(251,146,60,0.35)]'
+                          }
+                          onClick={() => navigate('/mechanical-academy')}
+                        >
+                          {mechAllDone ? 'Review' : !mechUnlocked ? 'Preview' : mechCompleted > 0 ? 'Continue' : 'Enter Academy'}
+                          <ChevronRight className="h-3.5 w-3.5 ml-1.5" aria-hidden />
+                        </Button>
+                      </div>
+
                     </div>
                   </CornerCard>
                 </motion.div>

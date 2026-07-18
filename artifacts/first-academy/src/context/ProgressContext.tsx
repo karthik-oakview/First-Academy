@@ -53,6 +53,7 @@ export const BADGE_CATALOG: Record<string, Badge> = {
   'teleop-programmer':       { id: 'teleop-programmer',       label: 'TeleOp Programmer',       icon: '🤖' },
   'autonomous-engineer':     { id: 'autonomous-engineer',     label: 'Autonomous Engineer',     icon: '🚀' },
   'master-ftc-programmer':  { id: 'master-ftc-programmer',  label: 'Master FTC Programmer',  icon: '🏆' },
+  'chassis-builder':        { id: 'chassis-builder',        label: 'Chassis Builder',        icon: '🔩' },
 };
 
 /** Badges awarded when a mission is completed */
@@ -79,6 +80,7 @@ export const MISSION_BADGES: Record<string, string[]> = {
   'MSN-021': ['teleop-programmer'],
   'MSN-022': ['autonomous-engineer'],
   'MSN-023': ['master-ftc-programmer'],
+  'MSN-024': ['chassis-builder'],
 };
 
 /** Which mission each mission unlocks on completion */
@@ -104,14 +106,19 @@ const MISSION_UNLOCKS: Record<string, string> = {
   'MSN-021': 'MSN-022',
   'MSN-022': 'MSN-023',
   'MSN-023': 'MSN-005',
+  // Mechanical track — standalone academy, M1 unlocks M2 (future)
 };
 
 // ─── Default / persistence helpers ───────────────────────────────────────────
 
+// Missions that are always unlocked regardless of progression
+// (standalone academy starting points)
+const ALWAYS_UNLOCKED = ['MSN-001', 'MSN-024'] as const;
+
 const DEFAULT_STATE: ProgressState = {
   xp: 0,
   completedMissions: [],
-  unlockedMissions: ['MSN-001'],
+  unlockedMissions: [...ALWAYS_UNLOCKED],
   badges: [],
 };
 
@@ -150,7 +157,11 @@ function load(): LoadResult {
           ...DEFAULT_STATE,
           xp: parsed.xp,
           completedMissions: parsed.completedMissions.filter((v) => typeof v === 'string'),
-          unlockedMissions:  parsed.unlockedMissions.filter((v)  => typeof v === 'string'),
+          // Always include standalone academy starting points for existing users
+          unlockedMissions:  [...new Set([
+            ...parsed.unlockedMissions.filter((v) => typeof v === 'string'),
+            ...ALWAYS_UNLOCKED,
+          ])],
           badges:            parsed.badges.filter(
             (b) => b && typeof (b as Badge).id === 'string'
           ) as Badge[],

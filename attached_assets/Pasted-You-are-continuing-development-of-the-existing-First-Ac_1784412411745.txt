@@ -1,0 +1,169 @@
+You are continuing development of the existing First Academy React + TypeScript + Vite project.
+
+Programming Academy and Rookie Academy are complete.
+
+The reusable lesson framework already exists.
+
+Reuse:
+
+Lesson template
+Navigation
+Progress tracking
+XP system
+Badge system
+Quiz engine
+Review Answers
+localStorage
+Shared UI components
+Existing animations
+
+Do NOT recreate any infrastructure.
+
+Generate minimal new code.
+
+Only add Mechanical Academy lesson content.
+
+Lesson Information
+
+Academy: Mechanical
+
+Lesson: M1
+
+Title: Robot Structure & Chassis
+
+Reward:
+
+100 XP
+Chassis Builder Badge
+
+Unlock:
+
+Mechanical Lesson M2
+
+Estimated lesson time:
+
+20–25 minutes
+
+Learning Objectives
+
+Students should understand:
+
+The purpose of a robot chassis.
+Structural components of an FTC robot.
+Why rigidity matters.
+Weight distribution.
+Mounting points for motors, electronics, and mechanisms.
+Interactive Activities
+Activity 1 – Explore the Chassis
+
+Display a 3D-style robot illustration (or layered diagram if a true 3D model isn't available).
+
+Students click:
+
+Frame rails
+Cross members
+Plates
+Brackets
+Wheel mounts
+
+Each component explains:
+
+What it is.
+Why it's important.
+Where it's commonly used.
+Activity 2 – Build the Chassis
+
+Students drag structural components onto a robot outline.
+
+Correct placement earns immediate feedback.
+
+Incorrect placement provides hints.
+
+Activity 3 – Strong vs Weak Design
+
+Show two robot chassis designs.
+
+Students identify:
+
+Poor bracing
+Unsupported components
+Twisting frame
+Balanced frame
+
+Explain why one design is stronger.
+
+Activity 4 – Weight Distribution
+
+Students move heavy components (battery, Control Hub, motors) around the robot.
+
+Observe how:
+
+Center of gravity changes.
+Stability changes.
+Turning behavior changes.
+Activity 5 – Reinforce the Robot
+
+Students add braces to improve a flexible chassis.
+
+Animate before-and-after rigidity.
+
+Knowledge Check
+
+Topics:
+
+Frame components
+Bracing
+Weight distribution
+Robot rigidity
+Structural design
+Final Quiz
+
+Five multiple-choice questions.
+
+Examples:
+
+What is the purpose of a chassis?
+Why use cross braces?
+Where should the battery generally be mounted?
+Why is rigidity important?
+Which chassis is stronger?
+
+Reuse the existing quiz engine.
+
+Completion
+
+Award:
+
+100 XP
+Chassis Builder Badge
+
+Unlock:
+
+Mechanical Lesson M2
+
+UI Requirements
+
+Reuse the existing cyber-tech First Academy design.
+
+Maintain consistency with Rookie and Programming Academies.
+
+No redesign.
+
+Code Requirements
+
+Reuse all existing lesson components.
+
+Only create lesson-specific content and interactions.
+
+Avoid duplicate code.
+
+Generate minimal new code.
+
+Success Criteria
+
+After completing M1, students should:
+
+Identify the major structural parts of an FTC robot.
+Understand why chassis design matters.
+Recognize strong versus weak structural designs.
+Appreciate how weight distribution affects robot performance.
