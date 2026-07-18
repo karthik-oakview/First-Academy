@@ -443,6 +443,28 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-023',
+    title: 'Programming Academy Final Challenge',
+    description:
+      'The ultimate programming test. Prove you can identify hardware, find and fix bugs, ' +
+      'build a TeleOp, program an Autonomous routine, and pass a 10-question certification exam ' +
+      'with 80% or higher. Complete this to earn the Master FTC Programmer badge and your ' +
+      'Programming Academy Certificate.',
+    xp: 500,
+    difficulty: 'Advanced',
+    estimatedTime: '35-45 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Identify and match FTC hardware types (DcMotor, Servo, Sensor, Gamepad)' },
+      { id: 2, label: 'Find and fix 5 bugs in FTC Java code' },
+      { id: 3, label: 'Build a complete TeleOp program using drag-and-drop blocks' },
+      { id: 4, label: 'Sequence a full Autonomous routine step-by-step' },
+      { id: 5, label: 'Debug 5 additional FTC code snippets' },
+      { id: 6, label: 'Score 8/10 or higher on the Final Certification Exam' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:

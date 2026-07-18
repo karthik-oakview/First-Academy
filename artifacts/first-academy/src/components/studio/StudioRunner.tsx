@@ -15,14 +15,15 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CornerCard }     from '@/components/CornerCard';
-import { useProgress }    from '@/hooks/useProgress';
+import { CornerCard }        from '@/components/CornerCard';
+import { useProgress }       from '@/hooks/useProgress';
 import { useStudioProgress } from './useStudioProgress';
 import { ExerciseRunner }    from './ExerciseRunner';
 import { QuizModule }        from './QuizModule';
 import { ResultsCard }       from './ResultsCard';
 import { ReviewPanel }       from './ReviewPanel';
 import { CompletionScreen }  from './CompletionScreen';
+import { CertificateModal }  from './CertificateModal';
 import type { StudioLesson, StudioPhase } from './types';
 import { cn } from '@/lib/utils';
 
@@ -136,7 +137,7 @@ function IntroBanner({ lesson }: { lesson: StudioLesson }) {
 // ─── StudioRunner ─────────────────────────────────────────────────────────────
 
 export function StudioRunner({ lesson }: { lesson: StudioLesson }) {
-  const { completeMission } = useProgress();
+  const { completeMission, completedMissions, badges } = useProgress();
 
   // Persistent lesson state (backed by localStorage)
   const {
@@ -146,6 +147,12 @@ export function StudioRunner({ lesson }: { lesson: StudioLesson }) {
 
   // Quiz state (local — cheap to reset; quizKey forces QuestionCard re-mount on retake)
   const [quizKey, setQuizKey] = useState(0);
+
+  // Certificate modal (MSN-023 only)
+  const [showCertificate, setShowCertificate] = useState(false);
+
+  // Captured final score at the moment of completion (for certificate / celebration)
+  const [capturedScore, setCapturedScore] = useState<number | null>(null);
 
   // qIndex is always derived: answers.length tells us which question is next
   const qIndex = answers.length;
@@ -168,6 +175,7 @@ export function StudioRunner({ lesson }: { lesson: StudioLesson }) {
 
   // ── Results callbacks ─────────────────────────────────────────────────────
   function handleComplete() {
+    setCapturedScore(score);
     completeMission(lesson.missionId, lesson.xp);
     setPhase('complete');
   }
@@ -181,6 +189,16 @@ export function StudioRunner({ lesson }: { lesson: StudioLesson }) {
   // ── Render ────────────────────────────────────────────────────────────────
   return (
     <div className="h-full flex flex-col gap-3">
+
+      {/* Certificate modal — MSN-023 only */}
+      {showCertificate && (
+        <CertificateModal
+          finalScore={capturedScore ?? score}
+          totalQuestions={lesson.quiz.length}
+          totalXP={lesson.xp}
+          onClose={() => setShowCertificate(false)}
+        />
+      )}
 
       {/* Phase pipeline (pinned, hidden once complete) */}
       {phase !== 'complete' && (
@@ -287,6 +305,13 @@ export function StudioRunner({ lesson }: { lesson: StudioLesson }) {
                 badgeEmoji={lesson.badgeEmoji}
                 badgeLabel={lesson.badgeLabel}
                 completionMessage={lesson.completionMessage}
+                celebration={lesson.missionId === 'MSN-023' ? {
+                  finalScore:       capturedScore ?? score,
+                  totalQuestions:   lesson.quiz.length,
+                  lessonsCompleted: completedMissions.length,
+                  totalBadges:      badges.length,
+                  onViewCertificate: () => setShowCertificate(true),
+                } : undefined}
               />
             </motion.div>
           )}

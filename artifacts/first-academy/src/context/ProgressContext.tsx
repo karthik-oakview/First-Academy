@@ -52,6 +52,7 @@ export const BADGE_CATALOG: Record<string, Badge> = {
   'sensor-specialist':       { id: 'sensor-specialist',       label: 'Sensor Specialist',       icon: '🔬' },
   'teleop-programmer':       { id: 'teleop-programmer',       label: 'TeleOp Programmer',       icon: '🤖' },
   'autonomous-engineer':     { id: 'autonomous-engineer',     label: 'Autonomous Engineer',     icon: '🚀' },
+  'master-ftc-programmer':  { id: 'master-ftc-programmer',  label: 'Master FTC Programmer',  icon: '🏆' },
 };
 
 /** Badges awarded when a mission is completed */
@@ -77,6 +78,7 @@ export const MISSION_BADGES: Record<string, string[]> = {
   'MSN-020': ['sensor-specialist'],
   'MSN-021': ['teleop-programmer'],
   'MSN-022': ['autonomous-engineer'],
+  'MSN-023': ['master-ftc-programmer'],
 };
 
 /** Which mission each mission unlocks on completion */
@@ -100,7 +102,8 @@ const MISSION_UNLOCKS: Record<string, string> = {
   'MSN-019': 'MSN-020',
   'MSN-020': 'MSN-021',
   'MSN-021': 'MSN-022',
-  'MSN-022': 'MSN-005',
+  'MSN-022': 'MSN-023',
+  'MSN-023': 'MSN-005',
 };
 
 // ─── Default / persistence helpers ───────────────────────────────────────────
@@ -220,13 +223,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       const awardIds    = MISSION_BADGES[id] ?? [];
       const existingIds = new Set(prev.badges.map((b) => b.id));
       const now         = Date.now();
-      const newBadges   = [
-        ...prev.badges,
-        ...awardIds
-          .filter((bid) => !existingIds.has(bid))
-          .map((bid) => BADGE_CATALOG[bid] ? { ...BADGE_CATALOG[bid], earnedAt: now } : undefined)
-          .filter((b): b is Badge => Boolean(b)),
-      ];
+      const newBadgeItems: Badge[] = awardIds
+        .filter((bid) => !existingIds.has(bid) && BADGE_CATALOG[bid] != null)
+        .map((bid) => ({ ...BADGE_CATALOG[bid]!, earnedAt: now }));
+      const newBadges = [...prev.badges, ...newBadgeItems];
 
       return {
         xp: prev.xp + xpReward,

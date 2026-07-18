@@ -16,7 +16,8 @@ export type ExerciseKind =
   | 'if-branch'
   | 'if-simulator'
   | 'java-anatomy'
-  | 'mission-sequence';
+  | 'mission-sequence'
+  | 'code-fix';
 
 // ── Variable widget shared types ───────────────────────────────────────────────
 
@@ -160,6 +161,28 @@ export interface JavaAnatomyConfig {
   parts: JavaAnatomyPart[];
 }
 
+// ── code-fix config ───────────────────────────────────────────────────────────
+
+export interface CodeFixRound {
+  id:           string;
+  /** Short description of what this snippet tests */
+  title:        string;
+  /** Multi-line Java code shown in the editor */
+  code:         string;
+  /** 0-based index of the line containing the bug */
+  bugLineIndex: number;
+  /** All replacement options shown (one is the correct fix) */
+  fixOptions:   string[];
+  /** Must match one of fixOptions exactly */
+  correctFix:   string;
+  /** Explanation shown after the student picks the correct fix */
+  explanation:  string;
+}
+
+export interface CodeFixConfig {
+  rounds: CodeFixRound[];
+}
+
 // ── Code blocks (drag-and-drop) ───────────────────────────────────────────────
 
 export interface CodeBlock {
@@ -231,7 +254,18 @@ export interface Exercise {
   /** Sequence played when the Run button is pressed */
   robotBehavior?: RobotMove[];
 
-  // ── assistance ──────────────────────────────────────────────────
+  // ── variable-box ────────────────────────────────────────────────────────────
+  variableBox?: VariableBoxConfig;
+
+  // ── predict-value ───────────────────────────────────────────────────────────
+  predictValue?: PredictValueConfig;
+
+  // ── variable-match ──────────────────────────────────────────────────────────
+  variableMatch?: VariableMatchConfig;
+
+  // ── robot-dashboard ─────────────────────────────────────────────────────────
+  robotDashboard?: RobotDashboardConfig;
+
   // ── if-branch ────────────────────────────────────────────────────────────────
   ifBranch?: IfBranchConfig;
 
@@ -243,6 +277,9 @@ export interface Exercise {
 
   // ── mission-sequence ────────────────────────────────────────────────────────
   missionSequence?: MissionSequenceConfig;
+
+  // ── code-fix ────────────────────────────────────────────────────────────────
+  codeFix?: CodeFixConfig;
 
   hint?: string;
   /** Short explanation shown after the exercise is passed */

@@ -19,7 +19,7 @@ import { useProgress, BADGE_CATALOG, MISSION_BADGES } from '@/context/ProgressCo
 const ROOKIE_IDS = new Set(['MSN-001', 'MSN-002', 'MSN-003', 'MSN-004', 'MSN-005']);
 
 // Mission IDs that belong to the Programming Academy hub
-const PROGRAMMING_IDS = new Set(['MSN-006', 'MSN-007', 'MSN-008', 'MSN-009', 'MSN-010', 'MSN-011', 'MSN-012', 'MSN-013', 'MSN-014', 'MSN-015', 'MSN-016', 'MSN-017', 'MSN-018', 'MSN-019', 'MSN-020', 'MSN-021', 'MSN-022']);
+const PROGRAMMING_IDS = new Set(['MSN-006', 'MSN-007', 'MSN-008', 'MSN-009', 'MSN-010', 'MSN-011', 'MSN-012', 'MSN-013', 'MSN-014', 'MSN-015', 'MSN-016', 'MSN-017', 'MSN-018', 'MSN-019', 'MSN-020', 'MSN-021', 'MSN-022', 'MSN-023']);
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -62,7 +62,7 @@ export default function MissionControl() {
   // Next badge: first mission in canonical order whose badge hasn't been earned
   const BADGE_MISSION_ORDER = [
     'MSN-001', 'MSN-002', 'MSN-003', 'MSN-004', 'MSN-006',
-    'MSN-007', 'MSN-008', 'MSN-009', 'MSN-010', 'MSN-011', 'MSN-012', 'MSN-013', 'MSN-014', 'MSN-015', 'MSN-016', 'MSN-017', 'MSN-018', 'MSN-019', 'MSN-020', 'MSN-021', 'MSN-022',
+    'MSN-007', 'MSN-008', 'MSN-009', 'MSN-010', 'MSN-011', 'MSN-012', 'MSN-013', 'MSN-014', 'MSN-015', 'MSN-016', 'MSN-017', 'MSN-018', 'MSN-019', 'MSN-020', 'MSN-021', 'MSN-022', 'MSN-023',
   ];
   const earnedBadgeIds = new Set(badges.map(b => b.id));
   const nextBadgeMissionId = BADGE_MISSION_ORDER.find(mId => {

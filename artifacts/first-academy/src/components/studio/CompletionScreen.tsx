@@ -9,12 +9,25 @@ import { Button } from '@/components/ui/button';
 import { CornerCard } from '@/components/CornerCard';
 import { cn } from '@/lib/utils';
 
+export interface CompletionCelebration {
+  /** Final quiz score for the certification exam */
+  finalScore:       number;
+  totalQuestions:   number;
+  /** Number of programming lessons now completed */
+  lessonsCompleted: number;
+  /** Total badges earned across the entire academy */
+  totalBadges:      number;
+  onViewCertificate: () => void;
+}
+
 export interface CompletionScreenProps {
   title:              string;
   xp:                 number;
   badgeEmoji?:        string;
   badgeLabel?:        string;
   completionMessage?: string;
+  /** Provide this to show the Final Challenge celebration overlay */
+  celebration?:       CompletionCelebration;
 }
 
 // Animated XP counter that counts up from 0 to target
@@ -46,6 +59,7 @@ export function CompletionScreen({
   badgeEmoji,
   badgeLabel,
   completionMessage,
+  celebration,
 }: CompletionScreenProps) {
   return (
     <CornerCard accent="primary">
@@ -121,6 +135,31 @@ export function CompletionScreen({
           </div>
         </motion.div>
 
+        {/* Final Challenge celebration stats (MSN-023 only) */}
+        {celebration && (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.55 }}
+            className="w-full max-w-sm flex flex-wrap gap-3 justify-center"
+          >
+            <div className="flex flex-col items-center gap-1 px-4 py-3 rounded-sm border border-emerald-400/25 bg-emerald-400/5">
+              <span className="font-mono text-lg font-bold text-emerald-400">
+                {celebration.finalScore}/{celebration.totalQuestions}
+              </span>
+              <span className="font-mono text-[10px] text-muted-foreground/50 uppercase tracking-wider">Final Exam</span>
+            </div>
+            <div className="flex flex-col items-center gap-1 px-4 py-3 rounded-sm border border-primary/25 bg-primary/5">
+              <span className="font-mono text-lg font-bold text-primary">{celebration.lessonsCompleted}</span>
+              <span className="font-mono text-[10px] text-muted-foreground/50 uppercase tracking-wider">Lessons Done</span>
+            </div>
+            <div className="flex flex-col items-center gap-1 px-4 py-3 rounded-sm border border-border/25 bg-muted/5">
+              <span className="font-mono text-lg font-bold text-foreground/80">{celebration.totalBadges}</span>
+              <span className="font-mono text-[10px] text-muted-foreground/50 uppercase tracking-wider">Badges Earned</span>
+            </div>
+          </motion.div>
+        )}
+
         {/* Actions */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -128,9 +167,23 @@ export function CompletionScreen({
           transition={{ delay: 0.6 }}
           className="flex flex-wrap gap-3 justify-center"
         >
+          {celebration && (
+            <Button
+              onClick={celebration.onViewCertificate}
+              className="font-mono uppercase tracking-widest text-xs rounded-sm bg-primary text-primary-foreground hover:brightness-110 shadow-[0_0_20px_rgba(0,220,255,0.2)] gap-2"
+            >
+              🏆 View Certificate
+            </Button>
+          )}
           <Link href="/mission-control">
             <Button
-              className="font-mono uppercase tracking-widest text-xs rounded-sm bg-primary text-primary-foreground hover:brightness-110 shadow-[0_0_20px_rgba(0,220,255,0.2)]"
+              variant={celebration ? 'outline' : 'default'}
+              className={cn(
+                'font-mono uppercase tracking-widest text-xs rounded-sm',
+                celebration
+                  ? 'border-border/40 text-muted-foreground hover:text-foreground'
+                  : 'bg-primary text-primary-foreground hover:brightness-110 shadow-[0_0_20px_rgba(0,220,255,0.2)]',
+              )}
             >
               Mission Control
             </Button>

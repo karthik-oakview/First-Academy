@@ -15,6 +15,7 @@ import { IfBranchWidget }       from '@/components/playground/IfBranchWidget';
 import { IfSimulatorWidget }      from '@/components/playground/IfSimulatorWidget';
 import { JavaAnatomyWidget }      from '@/components/playground/JavaAnatomyWidget';
 import { MissionSequenceWidget }  from '@/components/playground/MissionSequenceWidget';
+import { CodeFixWidget }          from '@/components/playground/CodeFixWidget';
 import type { Exercise } from '@/components/playground/types';
 
 interface ExerciseContentProps {
@@ -143,6 +144,15 @@ export function ExerciseContent({ exercise, onPass, resetKey }: ExerciseContentP
       return (
         <MissionSequenceWidget
           {...(exercise.missionSequence ?? { introMessage: '', steps: [], successMessage: '' })}
+          onPass={onPass}
+          resetKey={resetKey}
+        />
+      );
+
+    case 'code-fix':
+      return (
+        <CodeFixWidget
+          {...(exercise.codeFix ?? { rounds: [] })}
           onPass={onPass}
           resetKey={resetKey}
         />
