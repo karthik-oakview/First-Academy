@@ -14,13 +14,14 @@ description: Color scheme, ID assignment, unlock rules, and wiring checklist for
 ## ID assignments
 - MSN-034 = E1 (Electrical Safety & Robot Power) — DONE
 - MSN-035 = E2 (FTC Control System – The Robot's Brain) — DONE
-- MSN-036 = E3 (not yet built — next ID to assign)
+- MSN-036 = E3 (Motors & Servos – Bringing Robots to Life) — DONE
+- MSN-037 = E4 (not yet built — next ID to assign)
 
 ## Unlock rules
 - MSN-034 is in `ALWAYS_UNLOCKED` in ProgressContext.tsx (standalone academy)
 - MSN-034 → MSN-035 in MISSION_UNLOCKS
 - Badges: `power-safety-specialist` (⚡ E1), `control-system-specialist` (🧠 E2)
-- Next: add `'MSN-035': 'MSN-036'` to MISSION_UNLOCKS when E3 is built
+- Next: add `'MSN-036': 'MSN-037'` to MISSION_UNLOCKS when E4 is built
 
 ## Wiring checklist (same 7-step pattern as Mechanical)
 1. `src/data/studioLessonE*.ts` — lesson data file

@@ -704,6 +704,25 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-036',
+    title: 'Motors & Servos – Bringing Robots to Life',
+    description:
+      'Learn the difference between DC motors and servos, when to use each for FTC mechanisms, ' +
+      'how they connect to the Control Hub, and how to diagnose common motion system failures.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'available',
+    category: 'Electrical',
+    objectives: [
+      { id: 1, label: 'Explain the purpose, uses, and limitations of DC motors and servos' },
+      { id: 2, label: 'Select the correct device for five FTC mechanism scenarios' },
+      { id: 3, label: 'Match motors, servos, and cables to the correct Control Hub ports' },
+      { id: 4, label: 'Diagnose five common motor and servo failures' },
+      { id: 5, label: 'Pass the five-question knowledge check with 80% or higher' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:

@@ -65,6 +65,7 @@ export const BADGE_CATALOG: Record<string, Badge> = {
   'master-mechanical-engineer':  { id: 'master-mechanical-engineer',  label: 'Master Mechanical Engineer',  icon: '🏆' },
   'power-safety-specialist':     { id: 'power-safety-specialist',     label: 'Power Safety Specialist',     icon: '⚡' },
   'control-system-specialist':   { id: 'control-system-specialist',   label: 'Control System Specialist',   icon: '🧠' },
+  'motion-control-specialist':   { id: 'motion-control-specialist',   label: 'Motion Control Specialist',   icon: '⚙️' },
 };
 
 /** Badges awarded when a mission is completed */
@@ -103,6 +104,7 @@ export const MISSION_BADGES: Record<string, string[]> = {
   'MSN-033': ['master-mechanical-engineer'],
   'MSN-034': ['power-safety-specialist'],
   'MSN-035': ['control-system-specialist'],
+  'MSN-036': ['motion-control-specialist'],
 };
 
 /** Which mission each mission unlocks on completion */
@@ -130,6 +132,7 @@ const MISSION_UNLOCKS: Record<string, string> = {
   'MSN-023': 'MSN-005',
   // Electrical track — standalone academy; each lesson unlocks the next
   'MSN-034': 'MSN-035',
+  'MSN-035': 'MSN-036',
   // Mechanical track — standalone academy; each lesson unlocks the next
   'MSN-024': 'MSN-025',
   'MSN-025': 'MSN-026',

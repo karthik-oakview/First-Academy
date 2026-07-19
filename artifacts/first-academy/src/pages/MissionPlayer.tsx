@@ -40,6 +40,7 @@ import { MechanicalDesignStrategyChallenge }    from '@/components/challenges/Me
 import { MechanicalFinalChallengeChallenge }    from '@/components/challenges/MechanicalFinalChallengeChallenge';
 import { ElectricalSafetyChallenge }           from '@/components/challenges/ElectricalSafetyChallenge';
 import { ControlSystemChallenge }              from '@/components/challenges/ControlSystemChallenge';
+import { MotionControlChallenge }              from '@/components/challenges/MotionControlChallenge';
 import { missions } from '@/data/missions';
 import {
   Wrench, Radio, Zap, Clock, ChevronLeft, PlayCircle, Circle, CheckCircle2,
@@ -97,7 +98,7 @@ function ChallengeScreen({ missionId }: { missionId: string }) {
 
   // Studio missions use a fixed viewport layout (no page scroll; exercises scroll internally).
   // Other challenges use a normal scrollable page.
-  const isStudio = missionId === 'MSN-006' || missionId === 'MSN-007' || missionId === 'MSN-008' || missionId === 'MSN-009' || missionId === 'MSN-010' || missionId === 'MSN-011' || missionId === 'MSN-012' || missionId === 'MSN-013' || missionId === 'MSN-014' || missionId === 'MSN-015' || missionId === 'MSN-016' || missionId === 'MSN-017' || missionId === 'MSN-018' || missionId === 'MSN-019' || missionId === 'MSN-020' || missionId === 'MSN-021' || missionId === 'MSN-022' || missionId === 'MSN-023' || missionId === 'MSN-024' || missionId === 'MSN-025' || missionId === 'MSN-026' || missionId === 'MSN-027' || missionId === 'MSN-028' || missionId === 'MSN-029' || missionId === 'MSN-030' || missionId === 'MSN-031' || missionId === 'MSN-032' || missionId === 'MSN-033' || missionId === 'MSN-034' || missionId === 'MSN-035';
+  const isStudio = missionId === 'MSN-006' || missionId === 'MSN-007' || missionId === 'MSN-008' || missionId === 'MSN-009' || missionId === 'MSN-010' || missionId === 'MSN-011' || missionId === 'MSN-012' || missionId === 'MSN-013' || missionId === 'MSN-014' || missionId === 'MSN-015' || missionId === 'MSN-016' || missionId === 'MSN-017' || missionId === 'MSN-018' || missionId === 'MSN-019' || missionId === 'MSN-020' || missionId === 'MSN-021' || missionId === 'MSN-022' || missionId === 'MSN-023' || missionId === 'MSN-024' || missionId === 'MSN-025' || missionId === 'MSN-026' || missionId === 'MSN-027' || missionId === 'MSN-028' || missionId === 'MSN-029' || missionId === 'MSN-030' || missionId === 'MSN-031' || missionId === 'MSN-032' || missionId === 'MSN-033' || missionId === 'MSN-034' || missionId === 'MSN-035' || missionId === 'MSN-036';
 
   const challengeContent =
     missionId === 'MSN-002' ? <PowerYourRobotChallenge />
@@ -133,6 +134,7 @@ function ChallengeScreen({ missionId }: { missionId: string }) {
     : missionId === 'MSN-033' ? <MechanicalFinalChallengeChallenge />
     : missionId === 'MSN-034' ? <ElectricalSafetyChallenge />
     : missionId === 'MSN-035' ? <ControlSystemChallenge />
+    : missionId === 'MSN-036' ? <MotionControlChallenge />
     : <ComponentIdentificationChallenge />;
 
   return (

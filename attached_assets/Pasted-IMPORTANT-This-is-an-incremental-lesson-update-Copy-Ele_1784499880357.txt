@@ -1,0 +1,237 @@
+IMPORTANT
+
+This is an incremental lesson update.
+
+Copy Electrical Academy Lesson E2 and create Electrical Academy Lesson E3.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT move or rename files.
+
+Do NOT modify shared components.
+
+Reuse:
+
+- Lesson template
+- Navigation
+- Progress tracking
+- XP system
+- Badge system
+- Quiz engine
+- Review Answers
+- Mission Challenge
+- Existing animations
+- Existing score cards
+- localStorage
+
+Generate the minimum amount of new code required.
+
+Only replace the lesson content and interactions described below.
+
+--------------------------------------------------
+
+Academy:
+Electrical Academy
+
+Lesson:
+E3
+
+Title:
+Motors & Servos – Bringing Robots to Life
+
+Reward:
+100 XP
+
+Badge:
+Motion Control Specialist
+
+Unlock:
+Electrical Academy E4
+
+Estimated Time:
+20–25 minutes
+
+--------------------------------------------------
+
+Lesson Goal
+
+Teach students the differences between DC motors and servos, when each is used in FTC robots, how they connect to the Control Hub, and common electrical issues.
+
+--------------------------------------------------
+
+Activity 1 – Meet the Devices
+
+Present:
+
+• DC Motor
+• Servo
+
+Students click each device.
+
+Display:
+
+• Purpose
+• Typical FTC uses
+• Advantages
+• Limitations
+• Which Control Hub port it connects to
+
+--------------------------------------------------
+
+Activity 2 – Choose the Correct Device
+
+Present FTC scenarios.
+
+Examples:
+
+• Drive the robot
+
+• Rotate an arm continuously
+
+• Open and close a claw
+
+• Move a camera mount
+
+• Lift a linear slide
+
+Students choose:
+
+Motor
+
+or
+
+Servo
+
+Provide immediate explanations.
+
+--------------------------------------------------
+
+Activity 3 – Match the Connections
+
+Students drag devices to the correct Control Hub ports.
+
+Include:
+
+Motor → Motor Port
+
+Servo → Servo Port
+
+Students receive immediate feedback.
+
+--------------------------------------------------
+
+Activity 4 – Troubleshooting
+
+Present common problems.
+
+Examples:
+
+• Motor won't spin.
+
+• Servo jitters.
+
+• Wrong port used.
+
+• Loose cable.
+
+• Motor spins backwards.
+
+Students identify the likely cause and best solution.
+
+--------------------------------------------------
+
+Mission Challenge
+
+Reuse the existing Mission Challenge component.
+
+Mission:
+
+Prepare all motion devices before a match.
+
+Students must:
+
+• Connect motors correctly.
+
+• Connect servos correctly.
+
+• Verify cable security.
+
+• Test motor direction.
+
+• Test servo movement.
+
+Display a Motion System Readiness Score.
+
+--------------------------------------------------
+
+Knowledge Check
+
+Replace with questions covering:
+
+• Motors
+
+• Servos
+
+• Motor ports
+
+• Servo ports
+
+• Motion troubleshooting
+
+--------------------------------------------------
+
+Final Quiz
+
+Create five multiple-choice questions.
+
+Examples:
+
+Which device provides continuous rotation?
+
+Which device moves to a specific position?
+
+Which port powers a servo?
+
+Why might a motor spin backwards?
+
+What should be checked first if a servo does not move?
+
+Reuse the existing quiz engine.
+
+--------------------------------------------------
+
+Completion
+
+Award:
+
+100 XP
+
+Motion Control Specialist Badge
+
+Unlock Electrical Academy E4
+
+--------------------------------------------------
+
+FTC Connection
+
+Explain that FTC robots typically use DC motors for driving, lifting, and intakes, while servos are commonly used for claws, wrists, and other mechanisms requiring precise positioning.
+
+Briefly mention that many FTC motors include built-in encoders, which enable precise movement when used with software.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students should be able to:
+
+• Explain the difference between a motor and a servo.
+
+• Select the correct device for common FTC mechanisms.
+
+• Identify the proper Control Hub connection for each.
+
+• Diagnose common motor and servo problems.
+
+• Understand how electrical hardware supports robot movement.
