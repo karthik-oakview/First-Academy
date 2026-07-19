@@ -1,0 +1,229 @@
+You are continuing development of the existing First Academy React + TypeScript + Vite project.
+
+Programming Academy is complete.
+Mechanical Academy Lessons M1–M6 are complete.
+
+Reuse the existing lesson framework.
+
+Reuse:
+
+Lesson template
+Navigation
+Progress tracking
+XP system
+Badge system
+Quiz engine
+Review Answers
+localStorage
+Shared UI components
+Existing animations
+Mission Challenge component
+Coach Tip callouts
+
+Do NOT recreate any infrastructure.
+
+Generate minimal new code.
+
+Only add Mechanical Academy lesson content.
+
+Lesson Information
+
+Academy: Mechanical
+
+Lesson: M7
+
+Title: End Effectors – Claws, Intakes & Manipulators
+
+Reward:
+
+100 XP
+Game Piece Handler Badge
+
+Unlock:
+
+Mechanical Lesson M8
+
+Estimated lesson time:
+
+25–30 minutes
+Learning Objectives
+
+Students should understand:
+
+What an end effector is.
+Different ways FTC robots manipulate game pieces.
+Advantages and disadvantages of common designs.
+How game piece shape influences mechanism design.
+Why reliability and consistency matter more than complexity.
+Interactive Activities
+Activity 1 – Explore End Effectors
+
+Display animated examples of:
+
+Two-Finger Claw
+Roller Intake
+Passive Intake
+Funnel Guide
+Multi-Jaw Claw
+
+Students click each mechanism.
+
+Display:
+
+How it works
+Best use cases
+Advantages
+Limitations
+
+Animate each grabbing or collecting a game piece.
+
+Activity 2 – Match the Mechanism
+
+Present different game pieces.
+
+Examples:
+
+Cube
+Cone
+Ball
+Pixel
+Ring (generic example)
+
+Students choose the most suitable end effector.
+
+Explain why.
+
+Activity 3 – Build Your Manipulator
+
+Students assemble an end effector.
+
+Choose:
+
+Claw
+Intake wheels
+Servo
+Pivot
+Mount
+
+Press Test Mechanism.
+
+Animate the robot picking up a game piece.
+
+Show how different designs affect success.
+
+Activity 4 – Diagnose the Problem
+
+Examples:
+
+Claw drops the object.
+Intake jams.
+Servo doesn't fully close.
+Game piece slips.
+Mechanism grabs inconsistently.
+
+Students identify the likely cause and select the best fix.
+
+Provide immediate feedback.
+
+Activity 5 – Mission Challenge: Score the Game Piece
+
+Reuse the existing Mission Challenge component.
+
+Mission:
+
+Select the correct end effector.
+Pick up the game piece.
+Transport it safely.
+Score it into the target.
+Release successfully.
+
+Animate each step.
+
+Display a Success Rate meter based on the student's choices.
+
+Coach Tips
+
+Include practical advice such as:
+
+Coach Tip: Simple mechanisms are often more reliable than complex ones.
+Coach Tip: Design for slight misalignment—perfect driver accuracy is difficult during a match.
+Coach Tip: Test with real game pieces whenever possible, since friction and shape matter.
+Coach Tip: Make end effectors easy to repair between matches.
+Knowledge Check
+
+Reuse the existing component.
+
+Topics:
+
+End effectors
+Claws
+Intakes
+Servos
+Manipulator design
+Final Quiz
+
+Reuse the existing quiz engine.
+
+Five multiple-choice questions.
+
+Examples:
+
+What is an end effector?
+Which mechanism is commonly used to pull game pieces into a robot?
+Why is simplicity valuable in an end effector?
+What problem can cause a claw to drop a game piece?
+Which design is best suited for a given game piece?
+
+Maintain:
+
+Existing scoring
+Review Answers
+Retry
+Highest score
+localStorage
+Completion
+
+Award:
+
+100 XP
+Game Piece Handler Badge
+
+Unlock:
+
+Mechanical Lesson M8
+
+FTC Connections
+
+Keep examples general so the lesson remains useful across FTC seasons.
+
+Explain that every game introduces different scoring objects, so teams often design custom end effectors while applying the same engineering principles.
+
+UI Requirements
+
+Reuse:
+
+Existing lesson layout
+Existing cards
+Existing animations
+Existing buttons
+Existing progress bar
+Existing navigation
+
+Maintain the First Academy cyber-tech design.
+
+Prioritize visual demonstrations of mechanisms interacting with game pieces.
+
+Code Requirements
+Reuse existing lesson components.
+Generate minimal new code.
+Avoid duplicate logic.
+Configure the existing Mission Challenge for this lesson rather than creating a new system.
+Success Criteria
+
+After completing M7, students should:
+
+Explain what an end effector is.
+Compare common manipulator designs.
+Choose an appropriate mechanism for different game pieces.
+Recognize common end effector problems.
+Understand why reliability and repeatability are critical in FTC competition.
