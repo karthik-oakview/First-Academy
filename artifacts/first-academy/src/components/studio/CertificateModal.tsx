@@ -9,10 +9,14 @@ import { X, Printer, Wrench } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface CertificateModalProps {
-  finalScore:     number;
-  totalQuestions: number;
-  totalXP:        number;
-  onClose:        () => void;
+  finalScore:          number;
+  totalQuestions:      number;
+  totalXP:             number;
+  onClose:             () => void;
+  /** Override the academy name on the certificate (default: 'Programming Academy') */
+  academyTitle?:       string;
+  /** Override the certificate body text (default: Programming Academy description) */
+  academyDescription?: string;
 }
 
 export function CertificateModal({
@@ -20,6 +24,8 @@ export function CertificateModal({
   totalQuestions,
   totalXP,
   onClose,
+  academyTitle,
+  academyDescription,
 }: CertificateModalProps) {
   const [name, setName]       = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -137,7 +143,7 @@ export function CertificateModal({
                     Certificate of Completion
                   </p>
                   <h2 className="font-mono text-2xl font-bold uppercase tracking-wider text-primary">
-                    Programming Academy
+                    {academyTitle ?? 'Programming Academy'}
                   </h2>
                   <p className="font-mono text-[10px] text-muted-foreground/40 uppercase tracking-widest mt-1">
                     This certifies that
@@ -146,9 +152,7 @@ export function CertificateModal({
                     {displayName}
                   </p>
                   <p className="text-muted-foreground text-sm leading-relaxed mt-2 max-w-sm mx-auto">
-                    has successfully completed the First Academy Programming track,
-                    demonstrating proficiency in FTC Java programming, robot control,
-                    and autonomous program design.
+                    {academyDescription ?? 'has successfully completed the First Academy Programming track, demonstrating proficiency in FTC Java programming, robot control, and autonomous program design.'}
                   </p>
                 </div>
 

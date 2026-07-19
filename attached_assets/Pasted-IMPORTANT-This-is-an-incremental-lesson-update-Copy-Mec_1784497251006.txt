@@ -1,0 +1,250 @@
+IMPORTANT
+
+This is an incremental lesson update.
+
+Copy Mechanical Lesson M9 and create Mechanical Lesson M10.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT move or rename files.
+
+Do NOT modify shared components.
+
+Reuse:
+
+- Lesson template
+- Navigation
+- Progress tracking
+- XP system
+- Badge system
+- Quiz engine
+- Review Answers
+- Mission Challenge
+- Existing animations
+- Existing score widgets
+- Existing certificate system
+- localStorage
+
+Generate the minimum amount of new code required.
+
+Only replace the lesson content described below.
+
+--------------------------------------------------
+
+Lesson Information
+
+Academy:
+Mechanical
+
+Lesson:
+M10
+
+Title:
+Mechanical Academy Final Challenge
+
+Reward:
+500 XP
+
+Badge:
+Master Mechanical Engineer
+
+Completion:
+Mechanical Academy Certificate
+
+Estimated Time:
+30–40 minutes
+
+--------------------------------------------------
+
+Overview
+
+This is NOT a teaching lesson.
+
+It is the Mechanical Academy certification assessment.
+
+Students must demonstrate what they learned in M1–M9.
+
+--------------------------------------------------
+
+Challenge 1 – Robot Inspection
+
+Display a competition robot.
+
+Hide 8–10 mechanical problems.
+
+Examples:
+
+• Loose screw
+• Missing spacer
+• Loose shaft collar
+• Misaligned chain
+• Bent bracket
+• Incorrect wheel orientation
+• Loose pulley
+• Binding arm
+• Loose battery mount
+• Misaligned bearing block
+
+Students click every issue.
+
+Display an Inspection Score.
+
+--------------------------------------------------
+
+Challenge 2 – Diagnose the Failure
+
+Present several FTC robot failures.
+
+Examples:
+
+Robot drifts left.
+
+Arm stalls halfway.
+
+Lift twists.
+
+Intake jams.
+
+Wheel slips.
+
+Students choose the most likely mechanical cause.
+
+Immediate feedback.
+
+--------------------------------------------------
+
+Challenge 3 – Improve the Design
+
+Display a complete FTC robot.
+
+Students make engineering decisions.
+
+Choose:
+
+• Drivetrain
+• Lift
+• End Effector
+• Gear Ratio
+• Weight Distribution
+
+Each decision updates:
+
+• Mobility
+• Reliability
+• Stability
+• Scoring Ability
+
+Display an Overall Engineering Score.
+
+Reuse existing score widgets.
+
+--------------------------------------------------
+
+Challenge 4 – Match Readiness
+
+Reuse the Mission Challenge component.
+
+Students prepare the robot for inspection.
+
+Tasks include:
+
+• Tighten hardware
+• Check chain tension
+• Verify drivetrain
+• Test arm
+• Test claw
+• Secure battery
+• Inspect slides
+
+Display a Competition Ready percentage.
+
+--------------------------------------------------
+
+Final Certification Exam
+
+Reuse the existing quiz engine.
+
+Create 15 multiple-choice questions covering:
+
+• Chassis
+• Hardware
+• Drivetrains
+• Gear Ratios
+• Power Transmission
+• Arms
+• End Effectors
+• Reliability
+• Robot Design
+
+Passing Score:
+
+80%
+
+If the student fails:
+
+Allow unlimited retries.
+
+Save the highest score.
+
+--------------------------------------------------
+
+Completion
+
+If the student passes:
+
+Award:
+
+🏆 Mechanical Academy Certificate
+
+🔧 Master Mechanical Engineer Badge
+
+⭐ 500 XP
+
+Display a celebration screen.
+
+Include:
+
+Mechanical Lessons Completed
+
+Final Exam Score
+
+Total Mechanical XP
+
+Mechanical Badges Earned
+
+Certificate Button
+
+Reuse the existing certificate system from Programming Academy.
+
+Do NOT create a new certificate framework.
+
+--------------------------------------------------
+
+FTC Connection
+
+Emphasize that successful FTC robots combine:
+
+• Strong design
+• Reliable construction
+• Smart engineering decisions
+• Consistent maintenance
+
+Mechanical excellence is about building robots that perform reliably throughout an entire competition.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students earning the Mechanical Academy Certificate should be able to:
+
+• Identify common FTC mechanical components.
+• Understand drivetrain options.
+• Explain basic gear ratios.
+• Select appropriate power transmission methods.
+• Choose suitable lifting mechanisms.
+• Design effective end effectors.
+• Diagnose common mechanical failures.
+• Perform a complete pre-match inspection.
+• Make sound engineering design decisions.

@@ -645,6 +645,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-033',
+    title: 'Mechanical Academy Final Challenge',
+    description:
+      'The Mechanical Academy certification assessment. Demonstrate everything you learned in M1–M9: ' +
+      'inspect a competition robot, diagnose mechanical failures, improve a robot design, ' +
+      'prepare for a match, and pass the 15-question final exam.',
+    xp: 500,
+    difficulty: 'Intermediate',
+    estimatedTime: '30-40 min',
+    status: 'locked',
+    category: 'Mechanical',
+    objectives: [
+      { id: 1, label: 'Identify 8 mechanical problems on a competition robot' },
+      { id: 2, label: 'Diagnose 5 FTC robot failure modes from symptoms' },
+      { id: 3, label: 'Make 5 engineering design decisions for the Apex Challenge' },
+      { id: 4, label: 'Order the 7-step match readiness checklist correctly' },
+      { id: 5, label: 'Pass the 15-question certification exam with 80% or higher' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:

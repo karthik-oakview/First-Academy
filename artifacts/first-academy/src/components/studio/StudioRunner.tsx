@@ -190,13 +190,17 @@ export function StudioRunner({ lesson }: { lesson: StudioLesson }) {
   return (
     <div className="h-full flex flex-col gap-3">
 
-      {/* Certificate modal — MSN-023 only */}
+      {/* Certificate modal — MSN-023 and MSN-033 */}
       {showCertificate && (
         <CertificateModal
           finalScore={capturedScore ?? score}
           totalQuestions={lesson.quiz.length}
           totalXP={lesson.xp}
           onClose={() => setShowCertificate(false)}
+          academyTitle={lesson.missionId === 'MSN-033' ? 'Mechanical Academy' : undefined}
+          academyDescription={lesson.missionId === 'MSN-033'
+            ? 'has successfully completed the First Academy Mechanical track, demonstrating proficiency in FTC robot design, mechanisms, maintenance, and engineering decision-making.'
+            : undefined}
         />
       )}
 
@@ -305,7 +309,7 @@ export function StudioRunner({ lesson }: { lesson: StudioLesson }) {
                 badgeEmoji={lesson.badgeEmoji}
                 badgeLabel={lesson.badgeLabel}
                 completionMessage={lesson.completionMessage}
-                celebration={lesson.missionId === 'MSN-023' ? {
+                celebration={(lesson.missionId === 'MSN-023' || lesson.missionId === 'MSN-033') ? {
                   finalScore:       capturedScore ?? score,
                   totalQuestions:   lesson.quiz.length,
                   lessonsCompleted: completedMissions.length,
