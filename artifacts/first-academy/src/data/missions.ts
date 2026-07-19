@@ -545,6 +545,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-028',
+    title: 'Power Transmission',
+    description:
+      'Master the three FTC power transmission systems: spur gears, timing belts, and ' +
+      'chain & sprockets. Learn when to choose each, how to maintain them, and how to ' +
+      'diagnose common failures before they cost you a match.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '25-30 min',
+    status: 'locked',
+    category: 'Mechanical',
+    objectives: [
+      { id: 1, label: 'Identify the three main FTC power transmission systems' },
+      { id: 2, label: 'Compare gears, belts, and chains across key design attributes' },
+      { id: 3, label: 'Select the correct system for six realistic FTC scenarios' },
+      { id: 4, label: 'Diagnose five common power transmission failures' },
+      { id: 5, label: 'Perform a pre-match reliability inspection' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:

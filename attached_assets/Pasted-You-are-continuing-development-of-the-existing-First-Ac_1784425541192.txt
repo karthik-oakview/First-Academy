@@ -1,0 +1,281 @@
+You are continuing development of the existing First Academy React + TypeScript + Vite project.
+
+Programming Academy is complete.
+Mechanical Academy Lessons M1–M4 are complete.
+
+The reusable lesson framework already exists.
+
+Reuse:
+
+Lesson template
+Navigation
+Progress tracking
+XP system
+Badge system
+Quiz engine
+Review Answers
+localStorage
+Shared UI components
+Existing animations
+Coach Tip callouts
+
+Do NOT recreate any infrastructure.
+
+Generate minimal new code.
+
+Only add Mechanical Academy lesson content.
+
+Lesson Information
+
+Academy: Mechanical
+
+Lesson: M5
+
+Title: Power Transmission – Gears, Belts & Chains
+
+Reward:
+
+100 XP
+Power Transfer Expert Badge
+
+Unlock:
+
+Mechanical Lesson M6
+
+Estimated lesson time:
+
+25–30 minutes
+Learning Objectives
+
+Students should understand:
+
+Why robots need power transmission systems.
+The differences between gears, belts, and chains.
+Advantages and disadvantages of each.
+When FTC teams choose one over another.
+Common maintenance and reliability issues.
+
+Focus on real FTC examples and visual understanding.
+
+Reuse Existing Lesson Sections
+
+Reuse the existing lesson structure:
+
+Introduction
+Interactive Learning Activities
+Hands-on Practice
+Knowledge Check
+Final Quiz
+Lesson Completion
+
+Do not redesign the lesson layout.
+
+Interactive Activities
+Activity 1 – Meet the Power Transmission Systems
+
+Display three animated mechanisms:
+
+Spur Gears
+Timing Belt & Pulleys
+Chain & Sprockets
+
+Students click each one.
+
+Display:
+
+How it transfers power
+Advantages
+Disadvantages
+Typical FTC uses
+
+Animate the movement so students can see power flowing from the motor to the output.
+
+Activity 2 – Compare the Systems
+
+Display three side-by-side comparison cards.
+
+Students compare:
+
+Precision
+Efficiency
+Noise
+Maintenance
+Ability to span long distances
+Ease of installation
+
+After each comparison, explain why teams might choose one option over another.
+
+Activity 3 – Choose the Best Solution
+
+Present realistic FTC design scenarios.
+
+Examples:
+
+Scenario 1
+A lift motor must drive a pulley several inches away.
+
+Choose:
+
+Gear
+Belt
+Chain
+
+Scenario 2
+A compact intake roller needs direct power with minimal backlash.
+
+Choose the best option.
+
+Include 5–6 scenarios with immediate explanations.
+
+Activity 4 – Build the Power System
+
+Students assemble a simple robot mechanism.
+
+Choose:
+
+Motor
+Gear
+Belt
+Chain
+Output Shaft
+
+Connect the components in the correct order.
+
+Press Test Mechanism.
+
+Animate power moving through the system.
+
+Show what happens if a component is missing or incorrectly connected.
+
+Activity 5 – Diagnose the Failure
+
+Present common FTC problems.
+
+Examples:
+
+Belt slips under load.
+Chain is too loose.
+Gears skip teeth.
+Pulley is misaligned.
+Chain is overtightened.
+
+Students identify:
+
+The likely cause.
+The best solution.
+
+Provide explanations and visual feedback.
+
+Activity 6 – Reliability Challenge
+
+Students inspect a robot before competition.
+
+They must identify maintenance issues such as:
+
+Loose chain
+Frayed belt
+Worn gear
+Missing shaft collar
+Misaligned pulley
+
+Correct inspections improve the robot's reliability score.
+
+Coach Tips
+
+Include practical advice such as:
+
+Coach Tip: Chains should have slight slack—not be overly tight.
+Coach Tip: Timing belts are quieter and lighter but require proper tension.
+Coach Tip: Misaligned gears wear quickly and reduce efficiency.
+Coach Tip: Inspect all power transmission systems before every match.
+Knowledge Check
+
+Reuse the existing component.
+
+Topics:
+
+Gears
+Belts
+Chains
+Power transfer
+Reliability
+Maintenance
+Final Quiz
+
+Reuse the existing quiz engine.
+
+Create five multiple-choice questions.
+
+Examples:
+
+Which system is best for long-distance power transfer?
+Which requires proper tension?
+Which uses sprockets?
+Which system offers direct, precise motion?
+Which issue causes chain skipping?
+
+Maintain:
+
+Existing scoring
+Review Answers
+Retry
+Highest score
+localStorage
+Completion
+
+Award:
+
+100 XP
+Power Transfer Expert Badge
+
+Unlock:
+
+Mechanical Lesson M6
+
+FTC Connections
+
+Use realistic FTC examples:
+
+Drive trains
+Lift mechanisms
+Intake systems
+Arm pivots
+
+Explain why teams choose different transmission methods based on robot size, space, precision, maintenance, and game strategy.
+
+UI Requirements
+
+Reuse:
+
+Existing lesson layout
+Existing cards
+Existing animations
+Existing buttons
+Existing progress bar
+Existing navigation
+
+Maintain the First Academy cyber-tech design.
+
+No redesign.
+
+Prioritize animated diagrams showing motion transfer over large blocks of text.
+
+Code Requirements
+
+Reuse existing components whenever possible.
+
+Only replace lesson content and interaction data.
+
+Generate minimal new code.
+
+Avoid duplicate logic.
+
+Success Criteria
+
+After completing M5, students should:
+
+Explain how power moves from a motor to a robot mechanism.
+Identify the differences between gears, belts, and chains.
+Select the most appropriate transmission system for common FTC mechanisms.
+Recognize common maintenance problems.
+Understand how proper maintenance improves robot reliability.

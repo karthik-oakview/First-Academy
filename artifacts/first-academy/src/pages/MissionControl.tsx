@@ -22,7 +22,7 @@ const ROOKIE_IDS = new Set(['MSN-001', 'MSN-002', 'MSN-003', 'MSN-004', 'MSN-005
 const PROGRAMMING_IDS = new Set(['MSN-006', 'MSN-007', 'MSN-008', 'MSN-009', 'MSN-010', 'MSN-011', 'MSN-012', 'MSN-013', 'MSN-014', 'MSN-015', 'MSN-016', 'MSN-017', 'MSN-018', 'MSN-019', 'MSN-020', 'MSN-021', 'MSN-022', 'MSN-023']);
 
 // Mission IDs that belong to the Mechanical Academy hub
-const MECHANICAL_IDS = new Set(['MSN-024', 'MSN-025', 'MSN-026', 'MSN-027']);
+const MECHANICAL_IDS = new Set(['MSN-024', 'MSN-025', 'MSN-026', 'MSN-027', 'MSN-028']);
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -66,7 +66,7 @@ export default function MissionControl() {
   const BADGE_MISSION_ORDER = [
     'MSN-001', 'MSN-002', 'MSN-003', 'MSN-004', 'MSN-006',
     'MSN-007', 'MSN-008', 'MSN-009', 'MSN-010', 'MSN-011', 'MSN-012', 'MSN-013', 'MSN-014', 'MSN-015', 'MSN-016', 'MSN-017', 'MSN-018', 'MSN-019', 'MSN-020', 'MSN-021', 'MSN-022', 'MSN-023',
-    'MSN-024', 'MSN-025', 'MSN-026', 'MSN-027',
+    'MSN-024', 'MSN-025', 'MSN-026', 'MSN-027', 'MSN-028',
   ];
   const earnedBadgeIds = new Set(badges.map(b => b.id));
   const nextBadgeMissionId = BADGE_MISSION_ORDER.find(mId => {
