@@ -1,0 +1,29 @@
+---
+name: Electrical lesson inventory
+description: Complete list of Electrical Academy lessons, IDs, badge keys, and unlock chain status.
+---
+
+| ID | Title | Badge key |
+|----|-------|-----------|
+| MSN-034 | E1 — Electrical Safety & Robot Power | `power-safety-specialist` |
+| MSN-035 | E2 — FTC Control System – The Robot's Brain | `control-system-specialist` |
+| MSN-036 | E3 — Motors & Servos – Bringing Robots to Life | `motion-control-specialist` |
+| MSN-037 | E4 — Sensors – Giving Robots Awareness | `e4-sensor-specialist` |
+| MSN-038 | E5 — Wiring & Cable Management | `e5-wiring-expert` |
+| MSN-039 | E6 — Power Distribution & Battery Management | `e6-power-systems-specialist` |
+
+Unlock chain: MSN-034 → 035 → 036 → 037 → 038 → 039. Next lesson is **E7 = MSN-040**.
+
+**Why badge keys are prefixed (e4-, e5-, e6-):** `sensor-specialist` already exists on MSN-020 (Programming track); prefixing avoids BADGE_CATALOG key collision.
+
+**Known fixed bug:** E5 Exercise 1 Question 2 (`servo_slack`) — `correct` string was missing the word "putting" vs the option text. Fixed in studioLessonE5.ts.
+
+**Wiring checklist for any new Electrical lesson:**
+1. `src/data/studioLessonE*.ts` — lesson data
+2. `src/components/challenges/*Challenge.tsx` — StudioRunner wrapper (3 lines)
+3. `src/data/missions.ts` — mission entry (insert before MSN-005)
+4. `src/context/ProgressContext.tsx` — badge in BADGE_CATALOG + MISSION_BADGES + MISSION_UNLOCKS
+5. `src/pages/ElectricalAcademy.tsx` — add ID to ELECTRICAL_IDS array
+6. `src/pages/MissionPlayer.tsx` — import + extend isStudio string + add challengeContent chain entry
+7. `src/pages/MissionControl.tsx` — add ID to ELECTRICAL_IDS Set + BADGE_MISSION_ORDER
+8. Restart workflow (ProgressContext.tsx edits trigger "BADGE_CATALOG incompatible" HMR warning — harmless, resolves on page reload)

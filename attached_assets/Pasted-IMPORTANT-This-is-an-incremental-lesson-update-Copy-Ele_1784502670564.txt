@@ -1,0 +1,262 @@
+IMPORTANT
+
+This is an incremental lesson update.
+
+Copy Electrical Academy Lesson E5 and create Electrical Academy Lesson E6.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT move or rename files.
+
+Do NOT modify shared components.
+
+Reuse:
+
+- Lesson template
+- Navigation
+- Progress tracking
+- XP system
+- Badge system
+- Quiz engine
+- Review Answers
+- Mission Challenge
+- Existing animations
+- Existing score cards
+- localStorage
+
+Generate the minimum amount of new code required.
+
+Only replace the lesson content and interactions described below.
+
+--------------------------------------------------
+
+Academy:
+Electrical Academy
+
+Lesson:
+E6
+
+Title:
+Power Distribution & Battery Management
+
+Reward:
+100 XP
+
+Badge:
+Power Systems Specialist
+
+Unlock:
+Electrical Academy E7
+
+Estimated Time:
+20–25 minutes
+
+--------------------------------------------------
+
+Lesson Goal
+
+Teach students how electrical power is distributed throughout an FTC robot, why battery health matters, and how voltage affects robot performance.
+
+Students should understand practical concepts rather than advanced electrical theory.
+
+--------------------------------------------------
+
+Activity 1 – Follow the Power
+
+Students trace power through the robot.
+
+Correct sequence:
+
+Battery
+
+↓
+
+Power Switch
+
+↓
+
+Control Hub
+
+↓
+
+Motor / Servo Ports
+
+↓
+
+Motors
+
+Servos
+
+Sensors
+
+Explain the purpose of each stage.
+
+--------------------------------------------------
+
+Activity 2 – Battery Health
+
+Present several battery conditions.
+
+Examples:
+
+• Fully charged battery
+
+• Half charged battery
+
+• Loose battery connector
+
+• Damaged battery cable
+
+• Battery becoming warm after a match
+
+Students decide whether the robot is:
+
+Ready
+
+Needs Attention
+
+Unsafe
+
+Explain each answer.
+
+--------------------------------------------------
+
+Activity 3 – Voltage in Action
+
+Present simple FTC scenarios.
+
+Examples:
+
+Robot moves slower than usual.
+
+Robot shuts down during a match.
+
+Motor loses power while lifting.
+
+Students identify whether battery condition could be the cause.
+
+Keep explanations practical.
+
+Do not introduce advanced electrical equations.
+
+--------------------------------------------------
+
+Activity 4 – Power Planning
+
+Students choose where power is required.
+
+Select components that consume electrical power.
+
+Examples:
+
+Motor
+
+Servo
+
+Control Hub
+
+Distance Sensor
+
+Mechanical Bracket
+
+Wheel
+
+Explain why each answer is correct.
+
+--------------------------------------------------
+
+Mission Challenge
+
+Reuse the existing Mission Challenge component.
+
+Mission:
+
+Prepare the robot's electrical system before a match.
+
+Students must:
+
+• Verify battery charge.
+
+• Check battery connection.
+
+• Inspect power cables.
+
+• Confirm Control Hub powers correctly.
+
+• Verify motors receive power.
+
+Display a Power System Readiness Score.
+
+--------------------------------------------------
+
+Knowledge Check
+
+Replace with questions covering:
+
+• Battery management
+
+• Voltage
+
+• Power flow
+
+• Battery safety
+
+• Electrical reliability
+
+--------------------------------------------------
+
+Final Quiz
+
+Create five multiple-choice questions.
+
+Examples:
+
+Why should batteries be fully charged before a match?
+
+What happens if a battery connection becomes loose?
+
+Which component distributes power to motors and servos?
+
+Why monitor battery condition during competitions?
+
+Which components require electrical power?
+
+Reuse the existing quiz engine.
+
+--------------------------------------------------
+
+Completion
+
+Award:
+
+100 XP
+
+Power Systems Specialist Badge
+
+Unlock Electrical Academy E7
+
+--------------------------------------------------
+
+FTC Connection
+
+Explain that battery management is one of the simplest ways to improve robot reliability.
+
+Many experienced FTC teams rotate batteries, label them, and check voltage before every match to maintain consistent robot performance.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students should be able to:
+
+• Explain how electrical power flows through an FTC robot.
+
+• Recognize common battery-related problems.
+
+• Understand why battery health affects robot performance.
+
+• Perform basic power system inspections before a match.
+
+• Appreciate the importance of good battery management during competitions.
