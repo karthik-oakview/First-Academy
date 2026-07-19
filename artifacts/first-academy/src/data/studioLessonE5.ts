@@ -111,7 +111,7 @@ export const STUDIO_LESSON_E5: StudioLesson = {
             'Layout A — the 4cm slack loop allows the cable to flex through the mechanism\'s full range without putting tension on the connector; a cable cut to exact minimum length will pull the connector out of the servo or port when the mechanism reaches its extreme position, causing an immediate and difficult-to-diagnose failure',
             'Layout B — exact-length cables are cleaner, lighter, and reduce the chance of the slack loop catching on other mechanisms; if the servo connector is properly seated and the mechanism\'s range is within design spec, there is never enough tension to pull the connector loose',
           ],
-          correct: 'Layout A — the 4cm slack loop allows the cable to flex through the mechanism\'s full range without tension on the connector; a cable cut to exact minimum length will pull the connector out of the servo or port when the mechanism reaches its extreme position, causing an immediate and difficult-to-diagnose failure',
+          correct: 'Layout A — the 4cm slack loop allows the cable to flex through the mechanism\'s full range without putting tension on the connector; a cable cut to exact minimum length will pull the connector out of the servo or port when the mechanism reaches its extreme position, causing an immediate and difficult-to-diagnose failure',
         },
         battery: {
           options: [
