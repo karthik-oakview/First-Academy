@@ -1,0 +1,236 @@
+IMPORTANT
+
+This is an incremental lesson update.
+
+Copy Electrical Academy Lesson E4 and create Electrical Academy Lesson E5.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT move or rename files.
+
+Do NOT modify shared components.
+
+Reuse:
+
+- Lesson template
+- Navigation
+- Progress tracking
+- XP system
+- Badge system
+- Quiz engine
+- Review Answers
+- Mission Challenge
+- Existing animations
+- Existing score cards
+- localStorage
+
+Generate the minimum amount of new code required.
+
+Only replace the lesson content and interactions described below.
+
+--------------------------------------------------
+
+Academy:
+Electrical Academy
+
+Lesson:
+E5
+
+Title:
+Wiring & Cable Management – Building Reliable Electrical Systems
+
+Reward:
+100 XP
+
+Badge:
+Wiring Expert
+
+Unlock:
+Electrical Academy E6
+
+Estimated Time:
+20–25 minutes
+
+--------------------------------------------------
+
+Lesson Goal
+
+Teach students how to build clean, organized, and reliable wiring systems for FTC robots.
+
+Students should understand proper cable routing, connector management, strain relief, and common wiring mistakes.
+
+--------------------------------------------------
+
+Activity 1 – Good Wiring vs Bad Wiring
+
+Present two robot wiring layouts.
+
+Students identify which layout follows good wiring practices.
+
+Highlight:
+
+• Proper cable routing
+
+• Loose wires
+
+• Tangled cables
+
+• Wires near moving mechanisms
+
+• Proper strain relief
+
+Explain why each choice is correct.
+
+--------------------------------------------------
+
+Activity 2 – Match the Cable
+
+Students match cables to devices.
+
+Examples:
+
+Motor Cable → Motor
+
+Servo Cable → Servo
+
+I2C Cable → Color Sensor
+
+Digital Cable → Touch Sensor
+
+XT30 Cable → Battery
+
+Provide immediate feedback.
+
+--------------------------------------------------
+
+Activity 3 – Find the Wiring Problems
+
+Present several wiring mistakes.
+
+Examples:
+
+• Loose connector
+
+• Cable rubbing on wheel
+
+• Cable stretched too tightly
+
+• Wire crossing a gear
+
+• Battery cable under tension
+
+Students identify each problem and choose the best fix.
+
+--------------------------------------------------
+
+Activity 4 – Build a Reliable Wiring Layout
+
+Students arrange cables on a simplified robot.
+
+Goals:
+
+• Keep wires away from moving parts.
+
+• Leave enough slack for moving mechanisms.
+
+• Secure cables logically.
+
+Display a Wiring Quality Score.
+
+--------------------------------------------------
+
+Mission Challenge
+
+Reuse the existing Mission Challenge component.
+
+Mission:
+
+Prepare the robot's electrical wiring before inspection.
+
+Students must:
+
+• Secure all connectors.
+
+• Route cables safely.
+
+• Protect wires from moving parts.
+
+• Verify battery cable.
+
+• Check sensor wiring.
+
+Display a Wiring Reliability Score.
+
+--------------------------------------------------
+
+Knowledge Check
+
+Replace with questions covering:
+
+• Cable management
+
+• Connector types
+
+• Strain relief
+
+• Wiring safety
+
+• Electrical reliability
+
+--------------------------------------------------
+
+Final Quiz
+
+Create five multiple-choice questions.
+
+Examples:
+
+Why should wires be kept away from gears?
+
+Why leave slack in moving cables?
+
+Which cable connects a servo?
+
+What is strain relief?
+
+Why organize robot wiring?
+
+Reuse the existing quiz engine.
+
+--------------------------------------------------
+
+Completion
+
+Award:
+
+100 XP
+
+Wiring Expert Badge
+
+Unlock Electrical Academy E6
+
+--------------------------------------------------
+
+FTC Connection
+
+Explain that judges and inspectors appreciate organized wiring because it improves reliability, simplifies troubleshooting, and reduces the chance of match failures.
+
+Many experienced FTC teams spend significant time organizing wiring before competitions.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students should be able to:
+
+• Identify proper wiring practices.
+
+• Route cables safely.
+
+• Protect wires from mechanical damage.
+
+• Recognize common wiring mistakes.
+
+• Understand how cable management improves robot reliability.

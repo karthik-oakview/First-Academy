@@ -16,14 +16,15 @@ description: Color scheme, ID assignment, unlock rules, and wiring checklist for
 - MSN-035 = E2 (FTC Control System – The Robot's Brain) — DONE
 - MSN-036 = E3 (Motors & Servos – Bringing Robots to Life) — DONE
 - MSN-037 = E4 (Sensors – Giving Robots Awareness) — DONE
-- MSN-038 = E5 (not yet built — next ID to assign)
+- MSN-038 = E5 (Wiring & Cable Management – Building Reliable Electrical Systems) — DONE
+- MSN-039 = E6 (not yet built — next ID to assign)
 
 ## Unlock rules
 - MSN-034 is in `ALWAYS_UNLOCKED` in ProgressContext.tsx (standalone academy)
-- MSN-034 → MSN-035 → MSN-036 → MSN-037 in MISSION_UNLOCKS
-- Badges: `power-safety-specialist` (⚡ E1), `control-system-specialist` (🧠 E2), `motion-control-specialist` (⚙️ E3), `e4-sensor-specialist` (🔬 E4)
-- Note: E4 badge key is `e4-sensor-specialist` (prefixed to avoid collision with Programming track `sensor-specialist` at MSN-020)
-- Next: add `'MSN-037': 'MSN-038'` to MISSION_UNLOCKS when E5 is built
+- MSN-034 → MSN-035 → MSN-036 → MSN-037 → MSN-038 in MISSION_UNLOCKS
+- Badges: `power-safety-specialist` (⚡ E1), `control-system-specialist` (🧠 E2), `motion-control-specialist` (⚙️ E3), `e4-sensor-specialist` (🔬 E4), `e5-wiring-expert` (🔌 E5)
+- Note: E4+ badge keys are prefixed (e4-, e5-) to avoid collision with Programming track badges
+- Next: add `'MSN-038': 'MSN-039'` to MISSION_UNLOCKS when E6 is built
 
 ## Wiring checklist (same 7-step pattern as Mechanical)
 1. `src/data/studioLessonE*.ts` — lesson data file

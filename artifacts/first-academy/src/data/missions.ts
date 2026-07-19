@@ -742,6 +742,25 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-038',
+    title: 'Wiring & Cable Management – Building Reliable Electrical Systems',
+    description:
+      'Learn how to build clean, organized, and reliable wiring systems for FTC robots. ' +
+      'Covers cable routing, connector management, strain relief, and the wiring mistakes that cause match failures.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'available',
+    category: 'Electrical',
+    objectives: [
+      { id: 1, label: 'Identify good vs bad wiring practices across five robot areas' },
+      { id: 2, label: 'Match each cable and connector type to the correct device' },
+      { id: 3, label: 'Diagnose five common wiring problems and choose the best fix' },
+      { id: 4, label: 'Apply correct routing, slack, strain relief, and securing decisions' },
+      { id: 5, label: 'Pass the five-question knowledge check with 80% or higher' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:
