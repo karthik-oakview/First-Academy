@@ -63,6 +63,7 @@ export const BADGE_CATALOG: Record<string, Badge> = {
   'pit-crew-expert':        { id: 'pit-crew-expert',        label: 'Pit Crew Expert',        icon: '🔧' },
   'robot-designer':              { id: 'robot-designer',              label: 'Robot Designer',              icon: '🏗️' },
   'master-mechanical-engineer':  { id: 'master-mechanical-engineer',  label: 'Master Mechanical Engineer',  icon: '🏆' },
+  'power-safety-specialist':     { id: 'power-safety-specialist',     label: 'Power Safety Specialist',     icon: '⚡' },
 };
 
 /** Badges awarded when a mission is completed */
@@ -99,6 +100,7 @@ export const MISSION_BADGES: Record<string, string[]> = {
   'MSN-031': ['pit-crew-expert'],
   'MSN-032': ['robot-designer'],
   'MSN-033': ['master-mechanical-engineer'],
+  'MSN-034': ['power-safety-specialist'],
 };
 
 /** Which mission each mission unlocks on completion */
@@ -140,7 +142,7 @@ const MISSION_UNLOCKS: Record<string, string> = {
 
 // Missions that are always unlocked regardless of progression
 // (standalone academy starting points)
-const ALWAYS_UNLOCKED = ['MSN-001', 'MSN-024'] as const;
+const ALWAYS_UNLOCKED = ['MSN-001', 'MSN-024', 'MSN-034'] as const;
 
 const DEFAULT_STATE: ProgressState = {
   xp: 0,

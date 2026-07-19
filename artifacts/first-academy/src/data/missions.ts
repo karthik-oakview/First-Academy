@@ -664,6 +664,26 @@ export const missions: Mission[] = [
       { id: 5, label: 'Pass the 15-question certification exam with 80% or higher' },
     ],
   },
+  // ── Electrical Academy ──────────────────────────────────────────────────────
+  {
+    id: 'MSN-034',
+    title: 'Electrical Safety & Robot Power',
+    description:
+      'Learn how electrical power flows through an FTC robot, identify the main electrical components, ' +
+      'and practice safe battery and wiring habits that keep your robot competition-ready.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'available',
+    category: 'Electrical',
+    objectives: [
+      { id: 1, label: 'Trace the FTC robot power path from battery to motor' },
+      { id: 2, label: 'Identify five electrical safety situations as Safe or Unsafe' },
+      { id: 3, label: 'Match seven FTC electrical components to their functions' },
+      { id: 4, label: 'Sequence the five-step power path in correct order' },
+      { id: 5, label: 'Pass the five-question knowledge check with 80% or higher' },
+    ],
+  },
   {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',

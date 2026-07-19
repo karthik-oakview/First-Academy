@@ -5,3 +5,4 @@
 - [Programming Studio framework](studio-framework.md) — 10-file multi-phase lesson environment under src/components/studio/; StudioRunner + StudioLesson are the only two imports a lesson needs.
 - [Studio exercise kinds](studio-exercise-kinds.md) — 10 kinds total: read-only, drag-blocks, fill-blanks, editable, variable-box, predict-value, variable-match, robot-dashboard, if-branch, if-simulator; last 2 added for P4.
 - [Mechanical Academy pattern](mechanical-academy-pattern.md) — MSN-024 is M1; orange color scheme; ALWAYS_UNLOCKED ensures standalone academy access for new+existing users; hub card replaces "coming soon" placeholder in MissionControl.
+- [Electrical Academy pattern](electrical-academy-pattern.md) — MSN-034 is E1; yellow-400 color scheme; ALWAYS_UNLOCKED; next ID is MSN-035 (E2); MissionControl coming-soon replaced with real hub card; /electrical-academy route in App.tsx.

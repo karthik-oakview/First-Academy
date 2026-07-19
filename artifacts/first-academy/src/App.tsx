@@ -7,6 +7,7 @@ import MissionControl from '@/pages/MissionControl';
 import MissionPlayer from '@/pages/MissionPlayer';
 import ProgrammingAcademy from '@/pages/ProgrammingAcademy';
 import MechanicalAcademy  from '@/pages/MechanicalAcademy';
+import ElectricalAcademy  from '@/pages/ElectricalAcademy';
 import { Route, Switch, Router as WouterRouter } from 'wouter';
 import { ProgressProvider } from '@/context/ProgressContext';
 
@@ -20,6 +21,7 @@ function Router() {
       <Route path="/mission-player" component={MissionPlayer} />
       <Route path="/programming-academy" component={ProgrammingAcademy} />
       <Route path="/mechanical-academy"  component={MechanicalAcademy} />
+      <Route path="/electrical-academy"  component={ElectricalAcademy} />
       <Route component={NotFound} />
     </Switch>
   );

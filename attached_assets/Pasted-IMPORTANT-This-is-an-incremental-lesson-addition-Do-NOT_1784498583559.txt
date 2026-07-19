@@ -1,0 +1,216 @@
+IMPORTANT
+
+This is an incremental lesson addition.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT move or rename files.
+
+Do NOT modify unrelated lessons.
+
+Reuse all existing infrastructure including:
+
+- Lesson template
+- Navigation
+- Progress tracking
+- XP system
+- Badge system
+- Quiz engine
+- Review Answers
+- Mission Challenge
+- Existing animations
+- localStorage
+
+Generate the minimum amount of new code required.
+
+Only create the lesson content described below.
+
+--------------------------------------------------
+
+Academy: Electrical Academy
+
+Lesson: E1
+
+Title:
+Electrical Safety & Robot Power
+
+Reward:
+100 XP
+
+Badge:
+Power Safety Specialist
+
+Unlock:
+Electrical Academy E2
+
+Estimated Time:
+20–25 minutes
+
+--------------------------------------------------
+
+Lesson Goal
+
+Teach students how electrical power flows through an FTC robot and how to work safely with robot electrical systems.
+
+--------------------------------------------------
+
+Activity 1 – Power Flow
+
+Show the major FTC electrical components in order.
+
+Students arrange them into the correct power flow:
+
+Battery
+
+Power Switch
+
+Control Hub
+
+Motor/Servo Ports
+
+Motors
+
+Servos
+
+Sensors
+
+Provide immediate feedback after submission.
+
+--------------------------------------------------
+
+Activity 2 – Safety Check
+
+Present several situations.
+
+Students decide whether each one is Safe or Unsafe.
+
+Examples:
+
+• Connecting a damaged battery
+• Loose battery connector
+• Robot powered off before repairs
+• Exposed wire
+• Pulling on wires instead of connectors
+• Proper cable routing
+
+Explain each answer.
+
+--------------------------------------------------
+
+Activity 3 – Identify Components
+
+Students match names to components.
+
+Include:
+
+Battery
+
+Control Hub
+
+Motor
+
+Servo
+
+Motor Cable
+
+Servo Cable
+
+Sensor
+
+Power Switch
+
+--------------------------------------------------
+
+Activity 4 – Wiring Order
+
+Students drag electrical components into the correct connection order.
+
+If incorrect, explain why.
+
+--------------------------------------------------
+
+Mission Challenge
+
+Reuse the existing Mission Challenge component.
+
+Mission:
+
+Prepare a robot for inspection.
+
+Students must:
+
+• Connect battery correctly
+
+• Identify damaged wiring
+
+• Verify all devices receive power
+
+Display an Electrical Readiness score using the existing score card style.
+
+--------------------------------------------------
+
+Knowledge Check
+
+Topics:
+
+• Battery safety
+
+• Power flow
+
+• Electrical components
+
+• Wiring basics
+
+--------------------------------------------------
+
+Final Quiz
+
+Create five multiple-choice questions covering:
+
+• Battery safety
+
+• Robot power
+
+• Control Hub
+
+• Motors
+
+• Safe electrical practices
+
+Reuse the existing quiz engine.
+
+--------------------------------------------------
+
+Completion
+
+Award:
+
+100 XP
+
+Power Safety Specialist Badge
+
+Unlock Electrical Academy E2
+
+--------------------------------------------------
+
+FTC Connection
+
+Explain that many robot failures are caused by simple electrical issues such as loose connections, damaged wires, or poor battery management.
+
+Good electrical practices improve reliability and help robots pass inspection.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students should be able to:
+
+• Explain how electrical power flows through an FTC robot.
+
+• Identify the main electrical components.
+
+• Follow basic electrical safety practices.
+
+• Recognize common electrical problems before a match.
