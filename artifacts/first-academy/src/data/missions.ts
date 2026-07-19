@@ -761,6 +761,25 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-040',
+    title: 'Electrical Troubleshooting – Think Like a Pit Technician',
+    description:
+      'Learn to diagnose common FTC electrical failures using a systematic troubleshooting process. ' +
+      'Covers power problems, loose connections, motor and servo faults, sensor errors, and Driver Hub issues.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'available',
+    category: 'Electrical',
+    objectives: [
+      { id: 1, label: 'Identify the most likely cause for five common electrical symptoms' },
+      { id: 2, label: 'Apply the six-step systematic troubleshooting sequence in the correct order' },
+      { id: 3, label: 'Match each robot symptom to its electrical cause' },
+      { id: 4, label: 'Choose the correct immediate repair for five pit-crew triage scenarios' },
+      { id: 5, label: 'Pass the five-question knowledge check with 80% or higher' },
+    ],
+  },
+  {
     id: 'MSN-039',
     title: 'Power Distribution & Battery Management',
     description:

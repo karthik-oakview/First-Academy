@@ -1,0 +1,248 @@
+IMPORTANT
+
+This is an incremental lesson update.
+
+Copy Electrical Academy Lesson E6 and create Lesson E7.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT rename or move files.
+
+Do NOT modify shared components.
+
+Reuse everything that already exists, including:
+
+- Lesson template
+- Navigation
+- Progress tracking
+- XP system
+- Badge system
+- Quiz engine
+- Review Answers
+- Mission Challenge component
+- Existing animations
+- Existing score cards
+- localStorage
+
+Generate the minimum amount of new code required.
+
+Only replace the lesson content described below.
+
+--------------------------------------------------
+
+Academy:
+Electrical Academy
+
+Lesson:
+E7
+
+Title:
+Electrical Troubleshooting – Think Like a Pit Technician
+
+Reward:
+100 XP
+
+Badge:
+Electrical Troubleshooter
+
+Unlock:
+Electrical Academy E8
+
+Estimated Time:
+20–25 minutes
+
+--------------------------------------------------
+
+Lesson Goal
+
+Teach students to diagnose common FTC electrical problems using a logical troubleshooting process instead of guessing.
+
+Students should understand that experienced FTC teams solve problems methodically by checking the simplest causes first.
+
+--------------------------------------------------
+
+Activity 1 – Diagnose the Problem
+
+Present realistic FTC robot situations.
+
+Examples:
+
+• Robot will not power on.
+
+• One motor does not move.
+
+• Servo jitters.
+
+• Sensor is not detected.
+
+• Driver Hub cannot connect.
+
+Students choose the most likely cause.
+
+Provide immediate explanations after each answer.
+
+--------------------------------------------------
+
+Activity 2 – Troubleshooting Order
+
+Students arrange the troubleshooting steps into the correct order.
+
+Correct sequence:
+
+1. Observe the problem.
+
+2. Check battery.
+
+3. Inspect electrical connections.
+
+4. Verify Control Hub ports.
+
+5. Test motors, servos, or sensors.
+
+6. Replace the suspected faulty component only after all other checks.
+
+Explain why following a systematic process is more effective than replacing random parts.
+
+--------------------------------------------------
+
+Activity 3 – Match Symptoms to Causes
+
+Examples:
+
+Robot randomly shuts down → Loose battery connection
+
+Motor does not move → Loose cable or incorrect port
+
+Servo jitters → Loose connection or insufficient power
+
+Sensor not detected → Wrong port or disconnected cable
+
+Driver Hub disconnects → Communication issue or low battery
+
+Provide immediate feedback for each match.
+
+--------------------------------------------------
+
+Mission Challenge – Electrical Pit Crew Simulation
+
+Reuse the existing Mission Challenge component.
+
+Scenario:
+
+"You are the electrical pit technician. The next qualification match begins in 3 minutes."
+
+Students inspect a robot and identify electrical problems before the robot can return to the field.
+
+Possible issues include:
+
+• Loose battery connector
+
+• Motor cable unplugged
+
+• Servo plugged into the wrong port
+
+• Sensor cable disconnected
+
+• Low battery
+
+• Driver Hub not connected
+
+• Damaged wire insulation
+
+For every issue found:
+
+• Explain why it affects robot performance.
+
+• Show the correct repair.
+
+Display:
+
+• Troubleshooting Score
+
+• Problems Found
+
+• Problems Missed
+
+• Match Readiness
+
+Reuse the existing score card.
+
+If a timer component already exists, reuse it.
+
+Otherwise, simply display a countdown message to create urgency.
+
+Do NOT create a new timing framework.
+
+--------------------------------------------------
+
+Knowledge Check
+
+Replace with troubleshooting questions covering:
+
+• Battery
+
+• Wiring
+
+• Motors
+
+• Servos
+
+• Sensors
+
+• Driver Hub
+
+--------------------------------------------------
+
+Final Quiz
+
+Replace with five new questions covering:
+
+• Robot power
+
+• Electrical connections
+
+• Driver Hub
+
+• Motors
+
+• Troubleshooting process
+
+Reuse the existing quiz engine.
+
+--------------------------------------------------
+
+Completion
+
+Award:
+
+100 XP
+
+Electrical Troubleshooter Badge
+
+Unlock Electrical Academy E8
+
+--------------------------------------------------
+
+FTC Connection
+
+Explain that successful FTC teams troubleshoot methodically instead of replacing random parts.
+
+Many match delays are prevented by following a consistent troubleshooting checklist.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students should be able to:
+
+• Follow a logical troubleshooting process.
+
+• Diagnose common FTC electrical failures.
+
+• Identify likely causes from observed symptoms.
+
+• Prepare a robot for competition with confidence.
+
+• Think like an FTC pit technician during competitions.
