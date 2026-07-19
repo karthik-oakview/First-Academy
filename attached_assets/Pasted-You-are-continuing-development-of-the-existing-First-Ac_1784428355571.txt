@@ -1,0 +1,292 @@
+You are continuing development of the existing First Academy React + TypeScript + Vite project.
+
+Programming Academy is complete.
+Mechanical Academy Lessons M1–M7 are complete.
+
+The reusable lesson framework already exists.
+
+Reuse:
+
+Lesson template
+Navigation
+Progress tracking
+XP system
+Badge system
+Quiz engine
+Review Answers
+localStorage
+Shared UI components
+Existing animations
+Mission Challenge component
+Coach Tip callouts
+
+Do NOT recreate any infrastructure.
+
+Generate minimal new code.
+
+Only add Mechanical Academy lesson content.
+
+Lesson Information
+
+Academy: Mechanical
+
+Lesson: M8
+
+Title: Robot Reliability & Maintenance – Building a Robot That Finishes Every Match
+
+Reward:
+
+100 XP
+Pit Crew Expert Badge
+
+Unlock:
+
+Mechanical Lesson M9
+
+Estimated lesson time:
+
+20–25 minutes
+Learning Objectives
+
+Students should understand:
+
+Why reliability is as important as performance.
+Common causes of robot failures.
+How preventive maintenance reduces match failures.
+How to perform a systematic pre-match inspection.
+The importance of documenting repairs and maintenance.
+Reuse Existing Lesson Sections
+
+Reuse the existing lesson structure:
+
+Introduction
+Interactive Learning Activities
+Hands-on Practice
+Knowledge Check
+Final Quiz
+Lesson Completion
+
+Do not redesign the lesson layout.
+
+Interactive Activities
+Activity 1 – Robot Health Inspection
+
+Display a virtual FTC robot.
+
+Students inspect:
+
+Wheels
+Gearboxes
+Chain/Belt
+Bearings
+Screws
+Shaft Collars
+Arms
+Slides
+Battery Mount
+Wiring Clearance (check that moving mechanisms won't snag wires)
+
+Each component displays either:
+
+✅ Good Condition
+
+or
+
+⚠ Needs Attention
+
+Explain why.
+
+Activity 2 – Spot the Mechanical Problem
+
+Show several robot images with hidden issues.
+
+Examples:
+
+Missing screw
+Loose shaft collar
+Bent bracket
+Loose chain
+Belt too tight
+Wheel rubbing the frame
+Loose bearing block
+Arm binding
+
+Students click the problem.
+
+Immediate explanation.
+
+Activity 3 – Pre-Match Checklist
+
+Students arrange the checklist into the correct order.
+
+Examples:
+
+Tighten hardware
+Check battery mounting
+Verify wheel movement
+Inspect chains/belts
+Test arm
+Test claw
+Verify slides move smoothly
+Perform full driver test
+
+After completion, explain why each step matters.
+
+Activity 4 – Match Day Decisions
+
+Present real FTC scenarios.
+
+Example:
+
+"The arm suddenly moves slower."
+
+Choices:
+
+Ignore it
+Increase motor power
+Inspect for binding
+Continue the match
+
+Repeat several scenarios.
+
+Explain the best decision.
+
+⭐ Activity 5 – Pit Crew Mission
+
+Reuse the existing Mission Challenge component.
+
+Mission:
+
+The robot must pass inspection before qualification matches.
+
+Students have a simulated countdown timer.
+
+Tasks include:
+
+Tighten loose hardware
+Replace missing spacer
+Adjust chain tension
+Secure battery
+Align wheel
+Test drivetrain
+Cycle the arm and claw
+
+Each correct task increases a visible Reliability Score.
+
+Example:
+
+Robot Reliability
+
+██████████ 100%
+
+Competition Ready
+
+If students miss an issue, show how it could affect match performance.
+
+Coach Tips
+
+Include practical advice throughout the lesson.
+
+Examples:
+
+Coach Tip
+
+The fastest repair is the one you never have to make. Regular inspections prevent many failures.
+
+Coach Tip
+
+Assign one student as the pit checklist leader before every match.
+
+Coach Tip
+
+Always carry spare hardware, shaft collars, belts, and common tools to competitions.
+
+Coach Tip
+
+A robot that scores slightly fewer points but never breaks often outperforms a faster but unreliable robot.
+
+Knowledge Check
+
+Reuse the existing component.
+
+Topics:
+
+Reliability
+Preventive maintenance
+Inspection
+Mechanical failures
+Competition preparation
+Final Quiz
+
+Reuse the existing quiz engine.
+
+Five multiple-choice questions.
+
+Examples:
+
+Why inspect hardware before every match?
+What can happen if a shaft collar loosens?
+Why check chain tension?
+Which maintenance task should be performed before every match?
+Why is preventive maintenance important?
+
+Maintain:
+
+Existing scoring
+Review Answers
+Retry
+Highest score
+localStorage
+Completion
+
+Award:
+
+100 XP
+Pit Crew Expert Badge
+
+Unlock:
+
+Mechanical Lesson M9
+
+FTC Connections
+
+Use realistic FTC examples.
+
+Explain that many elimination matches are decided by reliability rather than maximum scoring potential.
+
+Emphasize good engineering practices over quick fixes.
+
+UI Requirements
+
+Reuse:
+
+Existing lesson layout
+Existing cards
+Existing animations
+Existing buttons
+Existing progress bar
+Existing navigation
+
+Maintain the First Academy cyber-tech design.
+
+Use visual inspections and interactive diagnostics rather than text-heavy explanations.
+
+Code Requirements
+
+Reuse existing components whenever possible.
+
+Only replace lesson content and interaction data.
+
+Generate minimal new code.
+
+Avoid duplicate logic.
+
+Success Criteria
+
+After completing M8, students should:
+
+Perform a complete pre-match mechanical inspection.
+Identify common reliability issues.
+Understand preventive maintenance.
+Appreciate the importance of consistency in FTC competition.
+Feel prepared to maintain a competition robot throughout an event.
