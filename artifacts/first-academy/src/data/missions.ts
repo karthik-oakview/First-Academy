@@ -685,6 +685,25 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-035',
+    title: 'FTC Control System – The Robot\'s Brain',
+    description:
+      'Understand how the Control Hub, Driver Hub, motors, servos, and sensors work together. ' +
+      'Learn which devices go in which ports and how to diagnose the most common control system failures.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'available',
+    category: 'Electrical',
+    objectives: [
+      { id: 1, label: 'Identify the purpose of each major FTC control system component' },
+      { id: 2, label: 'Arrange the Driver Hub → Wi-Fi → Control Hub → Devices communication chain' },
+      { id: 3, label: 'Match six devices to their correct Control Hub port types' },
+      { id: 4, label: 'Diagnose five common control system communication failures' },
+      { id: 5, label: 'Pass the five-question knowledge check with 80% or higher' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:

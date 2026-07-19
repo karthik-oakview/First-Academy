@@ -1,0 +1,261 @@
+IMPORTANT
+
+This is an incremental lesson update.
+
+Copy Electrical Academy Lesson E1 and create Electrical Academy Lesson E2.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT move or rename files.
+
+Do NOT modify shared components.
+
+Reuse:
+
+- Lesson template
+- Navigation
+- Progress tracking
+- XP system
+- Badge system
+- Quiz engine
+- Review Answers
+- Mission Challenge
+- Existing animations
+- Existing score cards
+- localStorage
+
+Generate the minimum amount of new code required.
+
+Only replace the lesson content and interactions described below.
+
+--------------------------------------------------
+
+Academy:
+Electrical Academy
+
+Lesson:
+E2
+
+Title:
+FTC Control System – The Robot's Brain
+
+Reward:
+100 XP
+
+Badge:
+Control System Specialist
+
+Unlock:
+Electrical Academy E3
+
+Estimated Time:
+20–25 minutes
+
+--------------------------------------------------
+
+Lesson Goal
+
+Teach students how the FTC Control System works and how the major electrical devices communicate with one another.
+
+Students should understand the purpose of each major component, but no programming is required.
+
+--------------------------------------------------
+
+Activity 1 – Meet the Control System
+
+Present the major FTC electrical components.
+
+Include:
+
+• Control Hub
+• Driver Hub
+• Robot Controller Phone (legacy overview only)
+• Driver Station Phone (legacy overview only)
+• Motors
+• Servos
+• Sensors
+• Battery
+
+Students click each component.
+
+Display:
+
+• Purpose
+• What it connects to
+• What happens if it fails
+
+--------------------------------------------------
+
+Activity 2 – Build the Robot Network
+
+Students arrange the components into the correct communication flow.
+
+Correct sequence should show:
+
+Driver Hub
+
+↓
+
+Wireless Connection
+
+↓
+
+Control Hub
+
+↓
+
+Motors / Servos / Sensors
+
+Provide immediate feedback.
+
+--------------------------------------------------
+
+Activity 3 – Match the Ports
+
+Display simplified Control Hub ports.
+
+Students match devices to the correct ports.
+
+Examples:
+
+Motor → Motor Port
+
+Servo → Servo Port
+
+Distance Sensor → I2C Port
+
+Digital Touch Sensor → Digital Port
+
+Analog Sensor → Analog Port
+
+USB Device → USB Port
+
+Explain each answer.
+
+--------------------------------------------------
+
+Activity 4 – Communication Problems
+
+Present common FTC situations.
+
+Examples:
+
+• Driver Hub cannot connect.
+
+• Motor plugged into wrong port.
+
+• Sensor disconnected.
+
+• Servo plugged into motor port.
+
+• Low robot battery.
+
+Students choose the most likely problem or solution.
+
+Provide immediate explanations.
+
+--------------------------------------------------
+
+Mission Challenge
+
+Reuse the existing Mission Challenge component.
+
+Mission:
+
+Prepare the robot control system before a match.
+
+Students must:
+
+• Connect Driver Hub.
+
+• Verify Control Hub.
+
+• Check motor connections.
+
+• Check servo ports.
+
+• Verify sensors.
+
+Display a Control System Readiness Score.
+
+--------------------------------------------------
+
+Knowledge Check
+
+Replace with questions covering:
+
+• Control Hub
+
+• Driver Hub
+
+• Communication
+
+• Ports
+
+• Motors
+
+• Servos
+
+• Sensors
+
+--------------------------------------------------
+
+Final Quiz
+
+Create five multiple-choice questions.
+
+Examples:
+
+Which device is considered the robot's brain?
+
+Which port connects a servo?
+
+What happens if a motor is connected incorrectly?
+
+What device communicates with the Control Hub during a match?
+
+Why is the battery important for reliable communication?
+
+Reuse the existing quiz engine.
+
+--------------------------------------------------
+
+Completion
+
+Award:
+
+100 XP
+
+Control System Specialist Badge
+
+Unlock Electrical Academy E3
+
+--------------------------------------------------
+
+FTC Connection
+
+Use current FTC terminology where appropriate.
+
+Explain that the Control Hub manages the robot, while the Driver Hub allows drivers to control it during matches.
+
+Briefly mention Robot Controller and Driver Station phones as part of older FTC systems for historical context only.
+
+Focus primarily on the modern FTC Control Hub ecosystem.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students should be able to:
+
+• Identify the major FTC control system components.
+
+• Explain the role of the Control Hub.
+
+• Understand how drivers communicate with the robot.
+
+• Match common devices to the correct Control Hub ports.
+
+• Diagnose basic control system connection problems.
