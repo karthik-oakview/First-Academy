@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useLocation } from 'wouter';
-import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { CornerCard } from '@/components/CornerCard';
 import {
   Terminal, Zap, Clock, Lock, ChevronRight,
   CheckCircle, PlayCircle, RotateCcw,
@@ -51,11 +51,12 @@ export function MissionCard({ mission, status: statusProp }: MissionCardProps) {
       transition={{ type: 'spring', stiffness: 100, damping: 20 }}
       role="listitem"
     >
-      <Card
-        className={`relative overflow-hidden rounded-sm border-border/40 bg-card/40 transition-colors duration-300 group ${
+      <CornerCard
+        size="sm"
+        className={`group transition-colors duration-300 ${
           isLocked      ? 'opacity-60'
-          : isCompleted ? 'border-emerald-400/20 bg-emerald-400/[0.03]'
-          :               'hover:border-primary/50'
+          : isCompleted ? '!border-emerald-400/20 !bg-emerald-400/[0.03]'
+          :               'hover:!border-primary/50'
         }`}
       >
         {/* Hover glow — only for unlocked, non-completed */}
@@ -67,12 +68,6 @@ export function MissionCard({ mission, status: statusProp }: MissionCardProps) {
         {isCompleted && (
           <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-emerald-400/50" aria-hidden="true" />
         )}
-
-        {/* Corner accents */}
-        <div className="absolute top-0    left-0  w-3 h-3 border-t border-l border-primary/30" aria-hidden="true" />
-        <div className="absolute top-0    right-0 w-3 h-3 border-t border-r border-primary/30" aria-hidden="true" />
-        <div className="absolute bottom-0 left-0  w-3 h-3 border-b border-l border-primary/30" aria-hidden="true" />
-        <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-primary/30" aria-hidden="true" />
 
         {/* Mission ID */}
         <div className="absolute top-3 right-4 font-mono text-[10px] text-muted-foreground/30 tracking-wider" aria-hidden="true">
@@ -159,7 +154,7 @@ export function MissionCard({ mission, status: statusProp }: MissionCardProps) {
             )}
           </div>
         </div>
-      </Card>
+      </CornerCard>
     </motion.div>
   );
 }

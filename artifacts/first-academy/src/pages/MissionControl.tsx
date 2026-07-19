@@ -40,7 +40,7 @@ export default function MissionControl() {
   const [, navigate] = useLocation();
   const {
     xp, completedMissions, badges, currentObjective,
-    getMissionStatus, resetProgress, storageError, dismissStorageError,
+    getMissionStatus, resetProgress, storageError, dismissStorageError, hydrated,
   } = useProgress();
 
   const [confirmReset, setConfirmReset] = useState(false);
@@ -192,18 +192,26 @@ export default function MissionControl() {
                       <Zap className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                       <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">Total XP</span>
                     </div>
-                    <motion.span
-                      className="font-mono text-2xl font-bold text-primary tabular-nums"
-                      key={totalXP}
-                      initial={{ scale: 1.1, opacity: 0.6 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-                    >
-                      {totalXP}
-                    </motion.span>
-                    <span className="font-mono text-[10px] text-muted-foreground/50 uppercase tracking-wider">
-                      Level {level} · {xpPercent}% to next
-                    </span>
+                    {!hydrated ? (
+                      <div className="h-8 w-16 rounded bg-primary/10 animate-pulse" aria-hidden="true" />
+                    ) : (
+                      <motion.span
+                        className="font-mono text-2xl font-bold text-primary tabular-nums"
+                        key={totalXP}
+                        initial={{ scale: 1.1, opacity: 0.6 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ type: 'spring', stiffness: 200, damping: 15 }}
+                      >
+                        {totalXP}
+                      </motion.span>
+                    )}
+                    {!hydrated ? (
+                      <div className="h-3 w-24 rounded bg-muted/20 animate-pulse" aria-hidden="true" />
+                    ) : (
+                      <span className="font-mono text-[10px] text-muted-foreground/50 uppercase tracking-wider">
+                        Level {level} · {xpPercent}% to next
+                      </span>
+                    )}
                   </div>
                 </CornerCard>
 
@@ -214,10 +222,14 @@ export default function MissionControl() {
                       <Terminal className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                       <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">Missions</span>
                     </div>
-                    <span className="font-mono text-2xl font-bold tabular-nums">
-                      {completedMissions.length}
-                      <span className="text-muted-foreground/40 text-base font-normal">/{missions.length}</span>
-                    </span>
+                    {!hydrated ? (
+                      <div className="h-8 w-14 rounded bg-primary/10 animate-pulse" aria-hidden="true" />
+                    ) : (
+                      <span className="font-mono text-2xl font-bold tabular-nums">
+                        {completedMissions.length}
+                        <span className="text-muted-foreground/40 text-base font-normal">/{missions.length}</span>
+                      </span>
+                    )}
                     <span className="font-mono text-[10px] text-muted-foreground/50 uppercase tracking-wider">Completed</span>
                   </div>
                 </CornerCard>
@@ -230,9 +242,16 @@ export default function MissionControl() {
                       <Target className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                       <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">Objective</span>
                     </div>
-                    <p className="font-mono text-xs font-semibold text-primary leading-snug">
-                      {currentObjective}
-                    </p>
+                    {!hydrated ? (
+                      <div className="flex flex-col gap-1.5">
+                        <div className="h-3 w-full rounded bg-primary/15 animate-pulse" aria-hidden="true" />
+                        <div className="h-3 w-2/3 rounded bg-primary/10 animate-pulse" aria-hidden="true" />
+                      </div>
+                    ) : (
+                      <p className="font-mono text-xs font-semibold text-primary leading-snug">
+                        {currentObjective}
+                      </p>
+                    )}
                   </div>
                 </CornerCard>
               </div>
@@ -340,13 +359,24 @@ export default function MissionControl() {
                       <div className="h-9 w-9 rounded-sm bg-primary/10 border border-primary/30 flex items-center justify-center shadow-[0_0_12px_rgba(0,255,255,0.12)]">
                         <Shield className="h-4 w-4 text-primary" aria-hidden="true" />
                       </div>
-                      <div className="absolute -bottom-1 -right-1 h-4 w-4 rounded-sm bg-primary flex items-center justify-center" aria-label={`Level ${student.level}`}>
-                        <span className="font-mono text-[8px] font-bold text-primary-foreground leading-none" aria-hidden="true">{student.level}</span>
-                      </div>
+                      {hydrated && (
+                        <div className="absolute -bottom-1 -right-1 h-4 w-4 rounded-sm bg-primary flex items-center justify-center" aria-label={`Level ${student.level}`}>
+                          <span className="font-mono text-[8px] font-bold text-primary-foreground leading-none" aria-hidden="true">{student.level}</span>
+                        </div>
+                      )}
                     </div>
                     <div>
-                      <p className="font-mono text-[9px] text-muted-foreground uppercase tracking-widest">{student.rank}</p>
-                      <p className="font-mono text-sm font-bold uppercase tracking-widest">Cadet</p>
+                      {!hydrated ? (
+                        <div className="flex flex-col gap-1.5">
+                          <div className="h-2.5 w-16 rounded bg-muted/20 animate-pulse" aria-hidden="true" />
+                          <div className="h-3.5 w-10 rounded bg-muted/20 animate-pulse" aria-hidden="true" />
+                        </div>
+                      ) : (
+                        <>
+                          <p className="font-mono text-[9px] text-muted-foreground uppercase tracking-widest">{student.rank}</p>
+                          <p className="font-mono text-sm font-bold uppercase tracking-widest">Cadet</p>
+                        </>
+                      )}
                     </div>
                   </div>
 
@@ -356,13 +386,17 @@ export default function MissionControl() {
                   <div className="flex items-center gap-4" role="list" aria-label="Progress statistics">
                     <div className="flex items-center gap-1.5" role="listitem">
                       <Star className="h-3 w-3 text-primary" aria-hidden="true" />
-                      <span className="font-mono text-xs font-bold">{student.level}</span>
+                      {!hydrated
+                        ? <div className="h-3 w-4 rounded bg-muted/20 animate-pulse" aria-hidden="true" />
+                        : <span className="font-mono text-xs font-bold">{student.level}</span>}
                       <span className="font-mono text-[9px] text-muted-foreground uppercase tracking-wider">Lvl</span>
                     </div>
                     <div className="w-px h-4 bg-border/40" aria-hidden="true" />
                     <div className="flex items-center gap-1.5" role="listitem">
                       <Zap className="h-3 w-3 text-primary" aria-hidden="true" />
-                      <span className="font-mono text-xs font-bold tabular-nums">{totalXP}</span>
+                      {!hydrated
+                        ? <div className="h-3 w-8 rounded bg-muted/20 animate-pulse" aria-hidden="true" />
+                        : <span className="font-mono text-xs font-bold tabular-nums">{totalXP}</span>}
                       <span className="font-mono text-[9px] text-muted-foreground uppercase tracking-wider">XP</span>
                     </div>
                   </div>
@@ -373,24 +407,30 @@ export default function MissionControl() {
                   <div className="flex-1 min-w-0">
                     <div className="flex justify-between font-mono text-[9px] text-muted-foreground/50 uppercase tracking-widest mb-1.5">
                       <span>XP Progress</span>
-                      <span>{student.xp} / {student.xpToNext}</span>
+                      {hydrated && <span>{student.xp} / {student.xpToNext}</span>}
                     </div>
-                    <div
-                      className="h-1.5 w-full rounded-full bg-primary/10 border border-primary/20 overflow-hidden"
-                      role="progressbar"
-                      aria-valuenow={xpPercent}
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                      aria-label={`XP progress: ${xpPercent}%`}
-                    >
-                      <motion.div
-                        className="h-full bg-primary rounded-full shadow-[0_0_8px_rgba(0,255,255,0.5)]"
-                        initial={{ width: 0 }}
-                        animate={{ width: `${xpPercent}%` }}
-                        transition={{ delay: 0.4, duration: 0.8, ease: 'easeOut' }}
-                      />
-                    </div>
-                    <p className="font-mono text-[9px] text-muted-foreground/40 uppercase tracking-widest mt-1">{xpPercent}% to Level {level + 1}</p>
+                    {!hydrated ? (
+                      <div className="h-1.5 w-full rounded-full bg-primary/10 border border-primary/20 animate-pulse" aria-hidden="true" />
+                    ) : (
+                      <div
+                        className="h-1.5 w-full rounded-full bg-primary/10 border border-primary/20 overflow-hidden"
+                        role="progressbar"
+                        aria-valuenow={xpPercent}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-label={`XP progress: ${xpPercent}%`}
+                      >
+                        <motion.div
+                          className="h-full bg-primary rounded-full shadow-[0_0_8px_rgba(0,255,255,0.5)]"
+                          initial={{ width: 0 }}
+                          animate={{ width: `${xpPercent}%` }}
+                          transition={{ delay: 0.4, duration: 0.8, ease: 'easeOut' }}
+                        />
+                      </div>
+                    )}
+                    {hydrated && (
+                      <p className="font-mono text-[9px] text-muted-foreground/40 uppercase tracking-widest mt-1">{xpPercent}% to Level {level + 1}</p>
+                    )}
                   </div>
 
                 </div>

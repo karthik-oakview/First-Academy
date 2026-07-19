@@ -220,6 +220,8 @@ export interface ProgressContextValue extends ProgressState {
   storageError:     boolean;
   /** Dismiss the storage-error banner */
   dismissStorageError: () => void;
+  /** True after the first render cycle — use to show skeleton loaders */
+  hydrated: boolean;
 }
 
 const ProgressContext = createContext<ProgressContextValue | null>(null);
@@ -229,8 +231,14 @@ const ProgressContext = createContext<ProgressContextValue | null>(null);
 export function ProgressProvider({ children }: { children: ReactNode }) {
   const { state: initialState, corrupted } = load();
 
-  const [state, setState]             = useState<ProgressState>(initialState);
+  const [state, setState]               = useState<ProgressState>(initialState);
   const [storageError, setStorageError] = useState(corrupted);
+  const [hydrated, setHydrated]         = useState(false);
+
+  // Flip hydrated after first render so consumers can show skeleton loaders
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
 
   // Persist every time state changes
   useEffect(() => {
@@ -320,6 +328,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         resetProgress,
         storageError,
         dismissStorageError,
+        hydrated,
       }}
     >
       {children}
