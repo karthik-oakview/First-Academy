@@ -1,0 +1,218 @@
+IMPORTANT
+
+This is an incremental lesson update.
+
+Copy Mechanical Lesson M8 and create Mechanical Lesson M9.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT move or rename files.
+
+Do NOT modify shared components.
+
+Reuse:
+
+- Lesson template
+- Navigation
+- Progress tracking
+- XP system
+- Badge system
+- Quiz engine
+- Review Answers
+- Mission Challenge
+- Existing animations
+- Existing widgets
+- localStorage
+
+Generate the minimum amount of new code required.
+
+Only replace the lesson content and interactions described below.
+
+--------------------------------------------
+
+Lesson Information
+
+Academy: Mechanical
+
+Lesson: M9
+
+Title:
+Robot Design Strategy – Think Like an FTC Engineer
+
+Reward:
+100 XP
+
+Badge:
+Robot Designer
+
+Unlock:
+Mechanical Academy Final Challenge (M10)
+
+Estimated Time:
+20–25 minutes
+
+--------------------------------------------
+
+Lesson Goal
+
+Students learn that designing an FTC robot is about making engineering trade-offs rather than finding one perfect solution.
+
+--------------------------------------------
+
+Replace the lesson activities with the following:
+
+Activity 1 – Understand the Game
+
+Present a fictional FTC challenge.
+
+The robot must:
+
+- Collect game pieces
+- Score at two heights
+- Park in a designated zone
+
+Students identify the robot capabilities needed to succeed.
+
+--------------------------------------------
+
+Activity 2 – Design Decisions
+
+Present several engineering choices.
+
+For each, students select one option and receive immediate feedback.
+
+Examples:
+
+Choose a drivetrain:
+- Tank
+- Mecanum
+
+Choose a lift:
+- Pivot Arm
+- Linear Slides
+
+Choose an end effector:
+- Claw
+- Roller Intake
+
+Choose a priority:
+- Speed
+- Stability
+- Simplicity
+
+Each choice updates a simple robot performance summary.
+
+--------------------------------------------
+
+Activity 3 – Balance the Design
+
+Students adjust sliders for:
+
+- Speed
+- Weight
+- Stability
+- Reliability
+
+Changing one affects the others.
+
+Keep the interaction simple and visual.
+
+No complex calculations are needed.
+
+--------------------------------------------
+
+Activity 4 – Design Review
+
+Present four different robot designs.
+
+Students identify:
+
+- Strengths
+- Weaknesses
+- Possible improvements
+
+Provide explanations after each choice.
+
+--------------------------------------------
+
+Mission Challenge
+
+Reuse the existing Mission Challenge component.
+
+Students build their robot by choosing:
+
+- Drivetrain
+- Lift
+- End Effector
+
+Then complete a simulated match.
+
+At the end display:
+
+Mobility Score
+
+Reliability Score
+
+Scoring Score
+
+Overall Engineering Score
+
+Reuse existing score widgets where possible.
+
+Do not build a new scoring framework.
+
+--------------------------------------------
+
+Knowledge Check
+
+Replace with questions about:
+
+- Design trade-offs
+- Reliability
+- Robot strategy
+- Choosing mechanisms
+- Engineering decisions
+
+--------------------------------------------
+
+Final Quiz
+
+Replace with five new questions covering:
+
+- Robot strategy
+- Drivetrain selection
+- Lift selection
+- End effectors
+- Reliability
+
+Reuse the existing quiz engine.
+
+--------------------------------------------
+
+Completion
+
+Award:
+
+100 XP
+
+Robot Designer Badge
+
+Unlock Mechanical Academy Final Challenge (M10)
+
+--------------------------------------------
+
+FTC Connection
+
+Emphasize that successful FTC robots are designed around the game objectives and team strategy.
+
+There is rarely one perfect design.
+
+Engineering is about making smart trade-offs.
+
+--------------------------------------------
+
+Success Criteria
+
+Students should finish this lesson understanding that robot design involves balancing competing priorities and selecting mechanisms that best support the team's overall strategy.

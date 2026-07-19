@@ -22,7 +22,7 @@ const stagger: Variants = {
 };
 
 // All missions that belong to the Mechanical track, in display order
-const MECHANICAL_IDS = ['MSN-024', 'MSN-025', 'MSN-026', 'MSN-027', 'MSN-028', 'MSN-029', 'MSN-030', 'MSN-031'];
+const MECHANICAL_IDS = ['MSN-024', 'MSN-025', 'MSN-026', 'MSN-027', 'MSN-028', 'MSN-029', 'MSN-030', 'MSN-031', 'MSN-032'];
 
 export default function MechanicalAcademy() {
   const [, navigate] = useLocation();
@@ -257,11 +257,11 @@ export default function MechanicalAcademy() {
                   <div className="p-5 md:p-6 flex flex-col gap-3 relative z-10">
                     <div className="flex items-center gap-2">
                       <Lock className="h-3.5 w-3.5 text-muted-foreground/30" aria-hidden />
-                      <span className="font-mono text-[10px] text-muted-foreground/30 uppercase tracking-widest">M9 — Coming Soon</span>
+                      <span className="font-mono text-[10px] text-muted-foreground/30 uppercase tracking-widest">M10 — Coming Soon</span>
                     </div>
                     <p className="text-xs text-muted-foreground/30">
                       More Mechanical Academy lessons are on the way.
-                      Complete M8 to unlock the next challenge.
+                      Complete M9 to unlock the Final Challenge.
                     </p>
                   </div>
                 </CornerCard>

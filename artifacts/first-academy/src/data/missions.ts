@@ -625,6 +625,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-032',
+    title: 'Robot Design Strategy – Think Like an FTC Engineer',
+    description:
+      'Learn how to design an FTC robot by analyzing game objectives, selecting the right ' +
+      'mechanisms, balancing competing trade-offs, and evaluating robot designs. ' +
+      'Great FTC robots are built around smart decisions, not perfect solutions.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'Mechanical',
+    objectives: [
+      { id: 1, label: 'Analyze a fictional FTC game and identify required robot capabilities' },
+      { id: 2, label: 'Select drivetrain, lift, end effector, and design priority for the game' },
+      { id: 3, label: 'Identify the correct trade-off consequence for five design changes' },
+      { id: 4, label: 'Evaluate four robot designs for strengths, weaknesses, and improvements' },
+      { id: 5, label: 'Order the eight-step FTC robot design process correctly' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:

@@ -1,6 +1,6 @@
 ---
 name: Mechanical Academy pattern
-description: How Mechanical Academy lessons are structured and wired; badge/unlock chain; M1–M8 complete.
+description: How Mechanical Academy lessons are structured and wired; badge/unlock chain; M1–M9 complete.
 ---
 
 # Mechanical Academy Pattern
