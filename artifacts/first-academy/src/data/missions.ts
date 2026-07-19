@@ -723,6 +723,25 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-037',
+    title: 'Sensors – Giving Robots Awareness',
+    description:
+      'Learn how FTC sensors work, where they connect, what data they provide, and how to choose the right sensor. ' +
+      'Covers Touch, Color, Distance, IMU, and Motor Encoder — and how to diagnose common sensor failures.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'available',
+    category: 'Electrical',
+    objectives: [
+      { id: 1, label: 'Identify what each of the five main FTC sensors measures and which port it uses' },
+      { id: 2, label: 'Select the correct sensor for five FTC autonomous scenarios' },
+      { id: 3, label: 'Match each sensor to the correct Control Hub port type' },
+      { id: 4, label: 'Diagnose five common sensor connection and configuration problems' },
+      { id: 5, label: 'Pass the five-question knowledge check with 80% or higher' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:

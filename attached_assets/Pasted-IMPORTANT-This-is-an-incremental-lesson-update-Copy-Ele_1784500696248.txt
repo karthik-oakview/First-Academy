@@ -1,0 +1,244 @@
+IMPORTANT
+
+This is an incremental lesson update.
+
+Copy Electrical Academy Lesson E3 and create Electrical Academy Lesson E4.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT move or rename files.
+
+Do NOT modify shared components.
+
+Reuse:
+
+- Lesson template
+- Navigation
+- Progress tracking
+- XP system
+- Badge system
+- Quiz engine
+- Review Answers
+- Mission Challenge
+- Existing animations
+- Existing score cards
+- localStorage
+
+Generate the minimum amount of new code required.
+
+Only replace the lesson content and interactions described below.
+
+--------------------------------------------------
+
+Academy:
+Electrical Academy
+
+Lesson:
+E4
+
+Title:
+Sensors – Giving Robots Awareness
+
+Reward:
+100 XP
+
+Badge:
+Sensor Specialist
+
+Unlock:
+Electrical Academy E5
+
+Estimated Time:
+20–25 minutes
+
+--------------------------------------------------
+
+Lesson Goal
+
+Teach students how FTC sensors work, where they connect, what information they provide, and how robots use sensor data to make decisions.
+
+Students should understand the purpose of each sensor without needing to write code.
+
+--------------------------------------------------
+
+Activity 1 – Meet the Sensors
+
+Present:
+
+• Touch Sensor
+
+• Color Sensor
+
+• Distance Sensor
+
+• IMU (Inertial Measurement Unit)
+
+• Motor Encoder
+
+Students click each sensor.
+
+Display:
+
+• What it measures
+
+• Typical FTC applications
+
+• Which Control Hub port it connects to
+
+• Advantages
+
+• Limitations
+
+--------------------------------------------------
+
+Activity 2 – Choose the Right Sensor
+
+Present FTC scenarios.
+
+Examples:
+
+• Detect a wall.
+
+• Detect a game piece color.
+
+• Know when an arm reaches home position.
+
+• Drive straight while turning.
+
+• Measure wheel movement.
+
+Students select the correct sensor.
+
+Provide immediate explanations.
+
+--------------------------------------------------
+
+Activity 3 – Match Sensors to Ports
+
+Students connect sensors to the correct Control Hub ports.
+
+Examples:
+
+Touch Sensor → Digital Port
+
+Distance Sensor → I2C Port
+
+Color Sensor → I2C Port
+
+Motor Encoder → Motor Port
+
+Provide immediate feedback.
+
+--------------------------------------------------
+
+Activity 4 – Sensor Troubleshooting
+
+Present common problems.
+
+Examples:
+
+• Robot never detects an object.
+
+• Color readings change unexpectedly.
+
+• Touch sensor always reports pressed.
+
+• Encoder values never change.
+
+• Robot heading is inaccurate.
+
+Students identify the likely cause and the best solution.
+
+--------------------------------------------------
+
+Mission Challenge
+
+Reuse the existing Mission Challenge component.
+
+Mission:
+
+Prepare all robot sensors before autonomous mode.
+
+Students must:
+
+• Verify sensor connections.
+
+• Identify incorrect ports.
+
+• Test sensor operation.
+
+• Confirm encoder feedback.
+
+Display a Sensor Readiness Score.
+
+--------------------------------------------------
+
+Knowledge Check
+
+Replace with questions covering:
+
+• Sensor types
+
+• Sensor functions
+
+• Port connections
+
+• Sensor troubleshooting
+
+--------------------------------------------------
+
+Final Quiz
+
+Create five multiple-choice questions.
+
+Examples:
+
+Which sensor measures distance?
+
+Which sensor detects color?
+
+Which sensor measures robot orientation?
+
+What provides wheel position feedback?
+
+Which port does a touch sensor use?
+
+Reuse the existing quiz engine.
+
+--------------------------------------------------
+
+Completion
+
+Award:
+
+100 XP
+
+Sensor Specialist Badge
+
+Unlock Electrical Academy E5
+
+--------------------------------------------------
+
+FTC Connection
+
+Explain that autonomous robots depend heavily on sensor information to make decisions.
+
+Mention that most successful FTC autonomous routines combine multiple sensors rather than relying on only one.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students should be able to:
+
+• Identify common FTC sensors.
+
+• Explain what each sensor measures.
+
+• Connect sensors to the correct ports.
+
+• Choose the correct sensor for common FTC tasks.
+
+• Diagnose basic sensor connection problems.
