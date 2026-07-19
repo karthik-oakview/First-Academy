@@ -365,7 +365,7 @@ export const STUDIO_LESSON_M5: StudioLesson = {
             'Sprocket is too small — upgrade to a larger sprocket',
             'The robot is driving too fast — reduce motor speed',
           ],
-          correct: 'Chain is overtightened — no slack forces derail the chain under impact; add 1–2 mm of slack',
+          correct: 'Chain is overtightened — no slack means impact forces derail the chain; add 1–2 mm of slack',
         },
         gearSkip: {
           options: [
