@@ -1,0 +1,271 @@
+You are continuing development of the existing First Academy React + TypeScript + Vite project.
+
+Programming Academy is complete.
+Mechanical Academy Lessons M1–M5 are complete.
+
+The reusable lesson framework already exists.
+
+Reuse:
+
+Lesson template
+Navigation
+Progress tracking
+XP system
+Badge system
+Quiz engine
+Review Answers
+localStorage
+Shared UI components
+Existing animations
+Coach Tip callouts
+
+Do NOT recreate any infrastructure.
+
+Generate minimal new code.
+
+Only add Mechanical Academy lesson content.
+
+Lesson Information
+
+Academy: Mechanical
+
+Lesson: M6
+
+Title: Arms & Lifts – Moving Game Elements
+
+Reward:
+
+100 XP
+Mechanism Builder Badge
+
+Unlock:
+
+Mechanical Lesson M7
+
+Estimated lesson time:
+
+25–30 minutes
+Learning Objectives
+
+Students should understand:
+
+The difference between an arm and a lift.
+Common FTC lifting mechanisms.
+Basic concepts of leverage, stability, and center of gravity.
+Why different games require different lifting solutions.
+Common design mistakes.
+
+Focus on understanding the concepts rather than complex engineering calculations.
+
+Reuse Existing Lesson Sections
+
+Reuse the existing lesson structure:
+
+Introduction
+Interactive Learning Activities
+Hands-on Practice
+Knowledge Check
+Final Quiz
+Lesson Completion
+
+Do not redesign the lesson layout.
+
+Interactive Activities
+Activity 1 – Explore Common FTC Mechanisms
+
+Display animated diagrams of:
+
+Pivot Arm
+Linear Slide Lift
+Four-Bar Linkage
+Cascade Lift (overview only)
+
+Students click each mechanism.
+
+Display:
+
+How it moves
+Advantages
+Limitations
+Typical FTC applications
+
+Animate each mechanism so students can see its motion.
+
+Activity 2 – Choose the Right Mechanism
+
+Present FTC game scenarios.
+
+Examples:
+
+Lift a game piece to a high goal.
+Reach over an obstacle.
+Keep a claw level while lifting.
+Extend horizontally without tipping the robot.
+
+Students choose the most appropriate mechanism.
+
+Provide immediate explanations.
+
+Activity 3 – Build the Mechanism
+
+Students assemble:
+
+Motor
+Gearbox
+Lift or arm
+Bearings
+Supports
+
+Press Test Mechanism.
+
+Animate the completed system.
+
+Show smooth movement when assembled correctly.
+
+Activity 4 – Balance the Robot
+
+Display a robot carrying a game piece.
+
+Students move:
+
+Battery
+Lift
+Arm
+Control Hub
+
+Observe:
+
+Center of gravity
+Stability
+Risk of tipping
+
+Provide visual feedback and explanations.
+
+Activity 5 – Diagnose the Failure
+
+Present realistic problems.
+
+Examples:
+
+Arm stalls before reaching the top.
+Lift twists while extending.
+Robot tips forward when lifting.
+Arm shakes under load.
+Slide binds during extension.
+
+Students identify the likely mechanical cause and choose the best solution.
+
+Provide immediate feedback.
+
+Activity 6 – Mission: Score the Game Piece
+
+Reuse the Mission Challenge component.
+
+Students configure the robot to:
+
+Pick up a game piece.
+Raise it to the correct height.
+Extend if needed.
+Place the game piece.
+Return to the starting position.
+
+The robot animation should reflect their choices.
+
+If a poor mechanism is selected, explain why it struggles with the task.
+
+Coach Tips
+
+Include practical tips such as:
+
+Coach Tip: A lower center of gravity improves stability, especially with tall lifts.
+Coach Tip: Keep mechanisms as light as possible to reduce motor load.
+Coach Tip: Test for binding before powering a lift.
+Coach Tip: Design for easy maintenance—you'll likely need to repair mechanisms during a competition.
+Knowledge Check
+
+Reuse the existing component.
+
+Topics:
+
+Arm vs Lift
+Common lifting mechanisms
+Stability
+Center of gravity
+Mechanism selection
+Final Quiz
+
+Reuse the existing quiz engine.
+
+Create five multiple-choice questions.
+
+Examples:
+
+Which mechanism extends vertically?
+Which mechanism pivots around a joint?
+Why does a high center of gravity reduce stability?
+Which mechanism helps keep an end effector level?
+Which issue can cause a lift to bind?
+
+Maintain:
+
+Existing scoring
+Review Answers
+Retry
+Highest score
+localStorage
+Completion
+
+Award:
+
+100 XP
+Mechanism Builder Badge
+
+Unlock:
+
+Mechanical Lesson M7
+
+FTC Connections
+
+Use examples that students are likely to encounter on real FTC robots:
+
+Pivot arms
+Linear slides
+Four-bar linkages
+Compact lifting systems
+
+Explain that teams choose different mechanisms based on the season's game objectives and robot strategy.
+
+UI Requirements
+
+Reuse:
+
+Existing lesson layout
+Existing cards
+Existing animations
+Existing buttons
+Existing progress bar
+Existing navigation
+
+Maintain the First Academy cyber-tech design.
+
+Use animated diagrams to show mechanism movement instead of relying on long text explanations.
+
+Code Requirements
+
+Reuse existing components whenever possible.
+
+Only replace lesson content and interaction data.
+
+Generate minimal new code.
+
+Avoid duplicate logic.
+
+Success Criteria
+
+After completing M6, students should:
+
+Explain the difference between arms and lifts.
+Recognize several common FTC lifting mechanisms.
+Understand how stability and center of gravity affect robot performance.
+Choose an appropriate lifting mechanism for a game challenge.
+Diagnose common mechanical issues with lifting systems.

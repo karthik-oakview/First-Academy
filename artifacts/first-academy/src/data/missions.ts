@@ -565,6 +565,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-029',
+    title: 'Arms & Lifts',
+    description:
+      'Explore the four main FTC lifting mechanisms: pivot arms, linear slide lifts, ' +
+      'four-bar linkages, and cascade lifts. Learn how to choose the right mechanism, ' +
+      'maintain robot stability, and diagnose common lifting failures.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '25-30 min',
+    status: 'locked',
+    category: 'Mechanical',
+    objectives: [
+      { id: 1, label: 'Identify four common FTC lifting mechanisms and their motion profiles' },
+      { id: 2, label: 'Choose the correct mechanism for five FTC game scenarios' },
+      { id: 3, label: 'Understand center of gravity and stability trade-offs' },
+      { id: 4, label: 'Diagnose five common arm and lift failures' },
+      { id: 5, label: 'Configure a complete scoring sequence in the correct order' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:
