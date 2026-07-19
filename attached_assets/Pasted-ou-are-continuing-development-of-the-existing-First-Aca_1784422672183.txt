@@ -1,0 +1,257 @@
+ou are continuing development of the existing First Academy React + TypeScript + Vite project.
+
+Programming Academy is complete.
+Mechanical Academy Lesson M1 is complete.
+
+The reusable lesson framework already exists.
+
+Reuse:
+
+Lesson template
+Navigation
+Progress tracking
+XP system
+Badge system
+Quiz engine
+Review Answers
+localStorage
+Shared UI components
+Existing animations
+
+Do NOT recreate any infrastructure.
+
+Generate minimal new code.
+
+Only add Mechanical Academy lesson content.
+
+Lesson Information
+
+Academy: Mechanical
+
+Lesson: M2
+
+Title: Fasteners & Hardware – Building a Strong Robot
+
+Reward:
+
+100 XP
+Hardware Hero Badge
+
+Unlock:
+
+Mechanical Lesson M3
+
+Estimated lesson time:
+
+20–25 minutes
+Learning Objectives
+
+Students should understand:
+
+Common FTC fasteners and hardware.
+The purpose of screws, nuts, washers, spacers, bearings, collars, and standoffs.
+The difference between structural and motion-support hardware.
+How to assemble strong, reliable mechanisms.
+Common assembly mistakes and how to avoid them.
+Reuse Existing Lesson Sections
+
+Reuse the existing lesson structure:
+
+Introduction
+Interactive Learning Activities
+Hands-on Practice
+Knowledge Check
+Final Quiz
+Lesson Completion
+
+Do not redesign the lesson layout.
+
+Interactive Activities
+Activity 1 – Identify the Hardware
+
+Display common FTC hardware.
+
+Students click each item to learn its purpose.
+
+Include:
+
+Socket Head Screw
+Button Head Screw
+Nylock Nut
+Hex Nut
+Washer
+Spacer
+Standoff
+Bearing
+Shaft Collar
+
+For each item explain:
+
+Name
+Purpose
+Where it is commonly used
+Why teams choose it
+Activity 2 – Match the Hardware
+
+Students match hardware to its purpose.
+
+Examples:
+
+Nylock Nut → Prevents loosening from vibration
+
+Bearing → Supports rotating shafts
+
+Spacer → Maintains proper distance between parts
+
+Washer → Distributes load and protects surfaces
+
+Immediate feedback.
+
+Activity 3 – Assemble the Mechanism
+
+Display:
+
+Plate
+Bracket
+Screw
+Washer
+Spacer
+Nylock Nut
+
+Students drag components into the correct order.
+
+Animate the completed assembly.
+
+Explain why the order matters.
+
+Activity 4 – Find the Mistake
+
+Show several incorrect assemblies.
+
+Examples:
+
+Missing washer
+Bearing installed backwards (or incorrectly seated, if applicable to the illustration)
+Missing spacer
+Loose collar
+Wrong screw length
+
+Students identify the mistake.
+
+Provide explanations and corrections.
+
+Activity 5 – Build It Right
+
+Students assemble a simple wheel support.
+
+They choose:
+
+Correct screw
+Correct spacer
+Bearing
+Collar
+Nut
+
+Press Test Assembly.
+
+The animation shows either:
+
+✅ Smooth wheel rotation
+
+or
+
+❌ Binding, wobble, or loose hardware
+
+Explain why.
+
+Knowledge Check
+
+Reuse the existing component.
+
+Topics:
+
+Hardware identification
+Fastener selection
+Bearings
+Spacers
+Assembly order
+Final Quiz
+
+Reuse the existing quiz engine.
+
+Five multiple-choice questions.
+
+Example topics:
+
+Why use a Nylock nut?
+What does a bearing do?
+Why use a spacer?
+Which hardware prevents wobbling?
+Which assembly is correct?
+
+Maintain:
+
+Existing scoring
+Review Answers
+Retry
+Highest score
+localStorage
+Completion
+
+Award:
+
+100 XP
+Hardware Hero Badge
+
+Unlock:
+
+Mechanical Lesson M3
+
+FTC Connections
+
+Use realistic FTC hardware terminology.
+
+Examples include:
+
+M3, M4, and M5 screws (if your team commonly discusses metric hardware)
+Nylock nuts
+Ball bearings
+Aluminum standoffs
+Shaft collars
+
+Explain that careful hardware selection improves reliability and reduces maintenance during competitions.
+
+UI Requirements
+
+Reuse:
+
+Existing lesson layout
+Existing cards
+Existing animations
+Existing buttons
+Existing progress bar
+Existing navigation
+
+Maintain the First Academy cyber-tech design.
+
+No redesign.
+
+Code Requirements
+
+Reuse existing components whenever possible.
+
+Only replace lesson content and interaction data.
+
+Generate minimal new code.
+
+Avoid duplicate logic.
+
+Success Criteria
+
+After completing M2, students should:
+
+Identify the most common FTC fasteners and hardware.
+Understand the purpose of each hardware component.
+Assemble simple mechanisms correctly.
+Recognize common mechanical assembly mistakes.
+Appreciate how proper hardware choices improve robot reliability.

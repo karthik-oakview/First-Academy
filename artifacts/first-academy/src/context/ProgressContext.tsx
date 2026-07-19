@@ -54,6 +54,7 @@ export const BADGE_CATALOG: Record<string, Badge> = {
   'autonomous-engineer':     { id: 'autonomous-engineer',     label: 'Autonomous Engineer',     icon: '🚀' },
   'master-ftc-programmer':  { id: 'master-ftc-programmer',  label: 'Master FTC Programmer',  icon: '🏆' },
   'chassis-builder':        { id: 'chassis-builder',        label: 'Chassis Builder',        icon: '🔩' },
+  'hardware-hero':          { id: 'hardware-hero',          label: 'Hardware Hero',          icon: '🛠️' },
 };
 
 /** Badges awarded when a mission is completed */
@@ -81,6 +82,7 @@ export const MISSION_BADGES: Record<string, string[]> = {
   'MSN-022': ['autonomous-engineer'],
   'MSN-023': ['master-ftc-programmer'],
   'MSN-024': ['chassis-builder'],
+  'MSN-025': ['hardware-hero'],
 };
 
 /** Which mission each mission unlocks on completion */
@@ -106,7 +108,8 @@ const MISSION_UNLOCKS: Record<string, string> = {
   'MSN-021': 'MSN-022',
   'MSN-022': 'MSN-023',
   'MSN-023': 'MSN-005',
-  // Mechanical track — standalone academy, M1 unlocks M2 (future)
+  // Mechanical track — standalone academy; each lesson unlocks the next
+  'MSN-024': 'MSN-025',
 };
 
 // ─── Default / persistence helpers ───────────────────────────────────────────

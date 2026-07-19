@@ -485,6 +485,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-025',
+    title: 'Fasteners & Hardware',
+    description:
+      'Master the nine essential FTC hardware components: screws, nuts, washers, ' +
+      'spacers, bearings, collars, and standoffs. Learn how to assemble strong, ' +
+      'reliable mechanisms and avoid the most common hardware mistakes.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'Mechanical',
+    objectives: [
+      { id: 1, label: 'Identify the nine essential FTC hardware components' },
+      { id: 2, label: 'Match each hardware item to its primary purpose' },
+      { id: 3, label: 'Assemble a mechanism in the correct order' },
+      { id: 4, label: 'Spot common hardware mistakes before they cause failures' },
+      { id: 5, label: 'Choose the correct hardware for a wheel support assembly' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:

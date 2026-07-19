@@ -22,7 +22,7 @@ const stagger: Variants = {
 };
 
 // All missions that belong to the Mechanical track, in display order
-const MECHANICAL_IDS = ['MSN-024'];
+const MECHANICAL_IDS = ['MSN-024', 'MSN-025'];
 
 export default function MechanicalAcademy() {
   const [, navigate] = useLocation();
@@ -244,11 +244,11 @@ export default function MechanicalAcademy() {
                 );
               })}
 
-              {/* Coming-soon M2 teaser */}
+              {/* Coming-soon M3 teaser */}
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3, type: 'spring', stiffness: 100 }}
+                transition={{ delay: 0.3 + mechanicalMissions.length * 0.08, type: 'spring', stiffness: 100 }}
               >
                 <CornerCard className="opacity-40 cursor-not-allowed">
                   <div className="absolute top-4 right-4 font-mono text-[10px] text-muted-foreground/30 tracking-wider" aria-hidden>
@@ -257,11 +257,11 @@ export default function MechanicalAcademy() {
                   <div className="p-5 md:p-6 flex flex-col gap-3 relative z-10">
                     <div className="flex items-center gap-2">
                       <Lock className="h-3.5 w-3.5 text-muted-foreground/30" aria-hidden />
-                      <span className="font-mono text-[10px] text-muted-foreground/30 uppercase tracking-widest">M2 — Drivetrain Design</span>
+                      <span className="font-mono text-[10px] text-muted-foreground/30 uppercase tracking-widest">M3 — Drivetrain Design</span>
                     </div>
                     <p className="text-xs text-muted-foreground/30">
                       Mecanum vs tank drive, gear ratios, wheel sizing, and motor selection.
-                      Unlocks after completing M1.
+                      Unlocks after completing M2.
                     </p>
                   </div>
                 </CornerCard>
