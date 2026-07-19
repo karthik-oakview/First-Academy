@@ -505,6 +505,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-026',
+    title: 'Drivetrains – How FTC Robots Move',
+    description:
+      'Explore the four main FTC drivetrain types: Tank, Mecanum, Omni, and Traction. ' +
+      'Learn how each one moves, its advantages and disadvantages, and when to choose ' +
+      'one over another. Diagnose common drivetrain problems.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '25-30 min',
+    status: 'locked',
+    category: 'Mechanical',
+    objectives: [
+      { id: 1, label: 'Identify the four common FTC drivetrain types' },
+      { id: 2, label: 'Explain how Tank, Mecanum, Omni, and Traction drives move' },
+      { id: 3, label: 'Choose the best drivetrain for different game strategies' },
+      { id: 4, label: 'Understand why Mecanum wheels allow strafing' },
+      { id: 5, label: 'Diagnose common drivetrain mechanical issues' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:

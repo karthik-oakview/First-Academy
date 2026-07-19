@@ -1,0 +1,296 @@
+ou are continuing development of the existing First Academy React + TypeScript + Vite project.
+
+Programming Academy is complete.
+Mechanical Academy Lessons M1 and M2 are complete.
+
+The reusable lesson framework already exists.
+
+Reuse:
+
+Lesson template
+Navigation
+Progress tracking
+XP system
+Badge system
+Quiz engine
+Review Answers
+localStorage
+Shared UI components
+Existing animations
+
+Do NOT recreate any infrastructure.
+
+Generate minimal new code.
+
+Only add Mechanical Academy lesson content.
+
+Lesson Information
+
+Academy: Mechanical
+
+Lesson: M3
+
+Title: Drivetrains – How FTC Robots Move
+
+Reward:
+
+100 XP
+Drive Specialist Badge
+
+Unlock:
+
+Mechanical Lesson M4
+
+Estimated lesson time:
+
+25–30 minutes
+Learning Objectives
+
+Students should understand:
+
+What a drivetrain is.
+The differences between Tank, Mecanum, Omni, and Traction wheel drivetrains.
+The advantages and disadvantages of each drivetrain.
+When teams choose one drivetrain over another.
+Basic concepts of stability, maneuverability, and traction.
+
+Focus on FTC applications using clear visual comparisons.
+
+Reuse Existing Lesson Sections
+
+Reuse the existing lesson structure:
+
+Introduction
+Interactive Learning Activities
+Hands-on Practice
+Knowledge Check
+Final Quiz
+Lesson Completion
+
+Do not redesign the lesson layout.
+
+Interactive Activities
+Activity 1 – Meet the Drivetrains
+
+Display four FTC robot diagrams:
+
+Tank Drive
+Mecanum Drive
+Omni Drive
+Traction Wheel Drive
+
+Students click each drivetrain.
+
+Display:
+
+Wheel type
+How it moves
+Advantages
+Disadvantages
+Typical FTC uses
+
+Animate each drivetrain moving.
+
+Activity 2 – Drive Simulator
+
+Display a simple virtual FTC field.
+
+Students choose a drivetrain.
+
+Buttons:
+
+Forward
+Backward
+Turn Left
+Turn Right
+Strafe Left
+Strafe Right
+
+Animate movement.
+
+Show:
+
+Tank Drive
+
+Cannot strafe
+
+Mecanum
+
+Can strafe
+
+Omni
+
+Can strafe
+
+Traction
+
+High grip
+No strafing
+Activity 3 – Choose the Best Drivetrain
+
+Present FTC game scenarios.
+
+Example:
+
+"You must collect game pieces quickly from multiple directions."
+
+Students choose the best drivetrain.
+
+Scenarios:
+
+Fast cycling
+Defensive pushing
+Precise alignment
+Heavy robot
+Tight spaces
+
+Provide explanations after each answer.
+
+Activity 4 – Wheel Explorer
+
+Display:
+
+Mecanum Wheel
+Omni Wheel
+Traction Wheel
+
+Students rotate each wheel.
+
+Highlight:
+
+Roller orientation
+Contact with the floor
+Direction of force
+
+Explain why Mecanum wheels allow strafing.
+
+Activity 5 – Build the Drivetrain
+
+Students assemble a robot.
+
+Choose:
+
+Wheels
+Motors
+Wheel positions
+
+Press Test Drive.
+
+Animate the completed robot driving.
+
+Explain how the selected configuration affects robot movement.
+
+Activity 6 – Diagnose the Robot
+
+Present mechanical problems.
+
+Examples:
+
+Robot pulls left.
+Robot cannot strafe.
+Wheels slip.
+Turning is difficult.
+One wheel spins freely.
+
+Students identify the most likely mechanical cause.
+
+Provide explanations and suggested fixes.
+
+Knowledge Check
+
+Reuse the existing component.
+
+Topics:
+
+Drivetrain types
+Wheel types
+Strafing
+Traction
+Robot movement
+Final Quiz
+
+Reuse the existing quiz engine.
+
+Create five multiple-choice questions.
+
+Examples:
+
+Which drivetrain can strafe?
+Which wheel provides the most traction?
+Which drivetrain is easiest for beginners?
+Why are Mecanum wheels angled?
+Which drivetrain would you choose for precise side-to-side movement?
+
+Maintain:
+
+Existing scoring
+Review Answers
+Retry
+Highest score
+localStorage
+Completion
+
+Award:
+
+100 XP
+Drive Specialist Badge
+
+Unlock:
+
+Mechanical Lesson M4
+
+FTC Connections
+
+Use realistic FTC terminology.
+
+Explain:
+
+Tank Drive
+Mecanum Drive
+Omni Wheels
+Traction Wheels
+
+Discuss common trade-offs:
+
+Simplicity vs maneuverability
+Speed vs traction
+Stability vs agility
+
+Keep explanations beginner-friendly.
+
+UI Requirements
+
+Reuse:
+
+Existing lesson layout
+Existing cards
+Existing animations
+Existing buttons
+Existing progress bar
+Existing navigation
+
+Maintain the First Academy cyber-tech design.
+
+No redesign.
+
+Use smooth animations to demonstrate robot movement.
+
+Code Requirements
+
+Reuse existing components whenever possible.
+
+Only replace lesson content and interaction data.
+
+Generate minimal new code.
+
+Avoid duplicate logic.
+
+Success Criteria
+
+After completing M3, students should:
+
+Identify the four common FTC drivetrain types.
+Explain how each drivetrain moves.
+Understand the advantages and disadvantages of each.
+Choose an appropriate drivetrain for different FTC game strategies.
+Recognize common drivetrain-related mechanical issues.
