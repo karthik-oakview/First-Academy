@@ -1,0 +1,264 @@
+IMPORTANT
+
+This is an incremental lesson update.
+
+Copy Electrical Academy Lesson E7 and create Lesson E8.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT rename or move files.
+
+Do NOT modify shared components.
+
+Reuse everything that already exists, including:
+
+- Lesson template
+- Navigation
+- Progress tracking
+- XP system
+- Badge system
+- Quiz engine
+- Review Answers
+- Mission Challenge component
+- Existing animations
+- Existing score cards
+- localStorage
+
+Generate the minimum amount of new code required.
+
+Only replace the lesson content described below.
+
+--------------------------------------------------
+
+Academy:
+Electrical Academy
+
+Lesson:
+E8
+
+Title:
+Electrical Reliability & Inspection
+
+Reward:
+100 XP
+
+Badge:
+Electrical Inspector
+
+Unlock:
+Electrical Academy E9
+
+Estimated Time:
+20–25 minutes
+
+--------------------------------------------------
+
+Lesson Goal
+
+Teach students how to inspect an FTC robot's electrical system before a match and identify reliability issues that could lead to failures during competition.
+
+--------------------------------------------------
+
+Activity 1 – Pass or Fail Inspection
+
+Present a series of robot electrical setups.
+
+Students decide:
+
+✔ Pass Inspection
+
+or
+
+❌ Needs Repair
+
+Examples:
+
+• Loose battery connector
+
+• Proper cable management
+
+• Exposed wire
+
+• Incorrectly plugged servo
+
+• Loose Control Hub mounting
+
+Provide immediate explanations.
+
+--------------------------------------------------
+
+Activity 2 – Find the Electrical Problems
+
+Present a robot with multiple hidden issues.
+
+Examples:
+
+• Loose XT30 connector
+
+• Unsecured battery
+
+• Cable rubbing against a wheel
+
+• Unplugged sensor
+
+• Damaged insulation
+
+Students identify as many issues as possible.
+
+Explain each issue after selection.
+
+--------------------------------------------------
+
+Activity 3 – Pre-Match Inspection Checklist
+
+Students arrange the inspection checklist into the correct order.
+
+Examples:
+
+• Check battery charge
+
+• Verify battery connector
+
+• Inspect wiring
+
+• Check Control Hub status
+
+• Test motors
+
+• Test servos
+
+• Verify sensors
+
+• Run a short driver test
+
+Explain why every step matters.
+
+--------------------------------------------------
+
+Activity 4 – Reliability Decisions
+
+Present match-day situations.
+
+Examples:
+
+"The battery is only partially charged."
+
+"A motor cable feels loose."
+
+"A sensor occasionally disconnects."
+
+"The robot passed yesterday but hasn't been inspected today."
+
+Students choose the best action before the match.
+
+--------------------------------------------------
+
+Mission Challenge – Electrical Inspection
+
+Reuse the existing Mission Challenge component.
+
+Scenario:
+
+"The robot is entering inspection in five minutes."
+
+Students perform a complete electrical inspection.
+
+Tasks include:
+
+• Secure battery
+
+• Verify battery charge
+
+• Inspect all wiring
+
+• Confirm Control Hub operation
+
+• Check motor and servo connections
+
+• Verify sensors
+
+Display:
+
+Electrical Inspection Score
+
+Problems Found
+
+Problems Missed
+
+Competition Readiness
+
+Reuse the existing score card.
+
+Do NOT create new infrastructure.
+
+--------------------------------------------------
+
+Knowledge Check
+
+Replace with questions covering:
+
+• Inspection
+
+• Reliability
+
+• Wiring
+
+• Battery management
+
+• Competition readiness
+
+--------------------------------------------------
+
+Final Quiz
+
+Replace with five questions covering:
+
+• Electrical inspections
+
+• Reliable wiring
+
+• Battery management
+
+• Control Hub checks
+
+• Pre-match preparation
+
+Reuse the existing quiz engine.
+
+--------------------------------------------------
+
+Completion
+
+Award:
+
+100 XP
+
+Electrical Inspector Badge
+
+Unlock Electrical Academy E9
+
+--------------------------------------------------
+
+FTC Connection
+
+Explain that electrical inspections are performed before every match by experienced teams because small electrical issues often become major match failures.
+
+Consistency and reliability win competitions.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students should be able to:
+
+• Perform a complete electrical inspection.
+
+• Identify common electrical reliability problems.
+
+• Prepare a robot for competition.
+
+• Explain why preventative inspections reduce failures.
+
+• Think like an FTC electrical inspector.

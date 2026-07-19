@@ -780,6 +780,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-041',
+    title: 'Electrical Reliability & Inspection',
+    description:
+      'Learn how to inspect an FTC robot\'s electrical system before a match and identify reliability issues ' +
+      'that could lead to failures during competition. Covers pass/fail inspection criteria, hidden problem detection, ' +
+      'pre-match checklists, and match-day reliability decisions.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'available',
+    category: 'Electrical',
+    objectives: [
+      { id: 1, label: 'Decide pass or fail for five common pre-match electrical setups' },
+      { id: 2, label: 'Match five hidden electrical problems to their correct explanations' },
+      { id: 3, label: 'Arrange the eight-step pre-match inspection checklist in the correct order' },
+      { id: 4, label: 'Make the correct reliability decision in four match-day scenarios' },
+      { id: 5, label: 'Pass the five-question knowledge check with 80% or higher' },
+    ],
+  },
+  {
     id: 'MSN-039',
     title: 'Power Distribution & Battery Management',
     description:
