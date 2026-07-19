@@ -22,7 +22,7 @@ const stagger: Variants = {
 };
 
 // All missions that belong to the Mechanical track, in display order
-const MECHANICAL_IDS = ['MSN-024', 'MSN-025', 'MSN-026'];
+const MECHANICAL_IDS = ['MSN-024', 'MSN-025', 'MSN-026', 'MSN-027'];
 
 export default function MechanicalAcademy() {
   const [, navigate] = useLocation();
@@ -257,11 +257,11 @@ export default function MechanicalAcademy() {
                   <div className="p-5 md:p-6 flex flex-col gap-3 relative z-10">
                     <div className="flex items-center gap-2">
                       <Lock className="h-3.5 w-3.5 text-muted-foreground/30" aria-hidden />
-                      <span className="font-mono text-[10px] text-muted-foreground/30 uppercase tracking-widest">M4 — Gear Ratios & Power</span>
+                      <span className="font-mono text-[10px] text-muted-foreground/30 uppercase tracking-widest">M5 — Motors & Power Transmission</span>
                     </div>
                     <p className="text-xs text-muted-foreground/30">
-                      Gear ratios, motor selection, speed vs torque trade-offs, and power transmission.
-                      Unlocks after completing M3.
+                      Motor selection, stall torque, free speed, power transmission, and matching motors to mechanisms.
+                      Unlocks after completing M4.
                     </p>
                   </div>
                 </CornerCard>

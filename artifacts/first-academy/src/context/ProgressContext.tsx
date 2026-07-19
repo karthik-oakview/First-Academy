@@ -56,6 +56,7 @@ export const BADGE_CATALOG: Record<string, Badge> = {
   'chassis-builder':        { id: 'chassis-builder',        label: 'Chassis Builder',        icon: '🔩' },
   'hardware-hero':          { id: 'hardware-hero',          label: 'Hardware Hero',          icon: '🛠️' },
   'drive-specialist':       { id: 'drive-specialist',       label: 'Drive Specialist',       icon: '🛞' },
+  'gear-master':            { id: 'gear-master',            label: 'Gear Master',            icon: '⚙️' },
 };
 
 /** Badges awarded when a mission is completed */
@@ -85,6 +86,7 @@ export const MISSION_BADGES: Record<string, string[]> = {
   'MSN-024': ['chassis-builder'],
   'MSN-025': ['hardware-hero'],
   'MSN-026': ['drive-specialist'],
+  'MSN-027': ['gear-master'],
 };
 
 /** Which mission each mission unlocks on completion */
@@ -113,6 +115,7 @@ const MISSION_UNLOCKS: Record<string, string> = {
   // Mechanical track — standalone academy; each lesson unlocks the next
   'MSN-024': 'MSN-025',
   'MSN-025': 'MSN-026',
+  'MSN-026': 'MSN-027',
 };
 
 // ─── Default / persistence helpers ───────────────────────────────────────────

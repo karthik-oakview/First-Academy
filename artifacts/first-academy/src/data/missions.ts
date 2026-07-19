@@ -525,6 +525,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-027',
+    title: 'Gears & Gear Ratios',
+    description:
+      'Learn what gears do and how gear ratios work. Understand the speed-torque ' +
+      'trade-off, the difference between driver and driven gears, and how to choose ' +
+      'the right ratio for drivetrains, arms, lifts, and intake rollers.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '25-30 min',
+    status: 'locked',
+    category: 'Mechanical',
+    objectives: [
+      { id: 1, label: 'Identify four common FTC gear types and their uses' },
+      { id: 2, label: 'Calculate and interpret simple gear ratios' },
+      { id: 3, label: 'Choose the correct gear ratio for five FTC mechanisms' },
+      { id: 4, label: 'Diagnose common gearing problems on FTC robots' },
+      { id: 5, label: 'Explain the fundamental speed-torque trade-off' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:

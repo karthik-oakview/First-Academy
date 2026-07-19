@@ -1,0 +1,288 @@
+You are continuing development of the existing First Academy React + TypeScript + Vite project.
+
+Programming Academy is complete.
+Mechanical Academy Lessons M1–M3 are complete.
+
+The reusable lesson framework already exists.
+
+Reuse:
+
+Lesson template
+Navigation
+Progress tracking
+XP system
+Badge system
+Quiz engine
+Review Answers
+localStorage
+Shared UI components
+Existing animations
+Coach Tip callout component (introduced in M3)
+
+Do NOT recreate any infrastructure.
+
+Generate minimal new code.
+
+Only add Mechanical Academy lesson content.
+
+Lesson Information
+
+Academy: Mechanical
+
+Lesson: M4
+
+Title: Gears & Gear Ratios – Balancing Speed and Torque
+
+Reward:
+
+100 XP
+Gear Master Badge
+
+Unlock:
+
+Mechanical Lesson M5
+
+Estimated lesson time:
+
+25–30 minutes
+Learning Objectives
+
+Students should understand:
+
+What gears do.
+What a gear ratio is.
+The relationship between speed and torque.
+Driver gear vs driven gear.
+Why FTC teams use different gear ratios for different mechanisms.
+
+Focus on intuitive understanding rather than complex math.
+
+Reuse Existing Lesson Sections
+
+Reuse the existing lesson structure:
+
+Introduction
+Interactive Learning Activities
+Hands-on Practice
+Knowledge Check
+Final Quiz
+Lesson Completion
+
+Do not redesign the lesson layout.
+
+Interactive Activities
+Activity 1 – Meet the Gears
+
+Display several common FTC gears:
+
+Small Spur Gear
+Large Spur Gear
+Bevel Gear
+Worm Gear
+
+Students click each gear to learn:
+
+Purpose
+Where it is commonly used
+Advantages
+Limitations
+
+Animate each gear type.
+
+Activity 2 – Gear Ratio Simulator
+
+Display two connected gears.
+
+Students change:
+
+Driver gear size
+Driven gear size
+
+Animate the gears turning.
+
+Show:
+
+Gear ratio
+Relative speed
+Relative torque
+
+Explain visually:
+
+Small driving large → More torque, less speed
+Large driving small → More speed, less torque
+
+No formulas are required beyond simple ratio examples.
+
+Activity 3 – Choose the Best Gear Ratio
+
+Present FTC scenarios.
+
+Examples:
+
+Heavy arm lift
+Fast intake
+Drive robot across the field
+Precision hanging mechanism
+High-speed launcher (general example)
+
+Students choose:
+
+More speed
+More torque
+Balanced ratio
+
+Provide immediate feedback with explanations.
+
+Activity 4 – Build the Gear Train
+
+Students assemble a gear train.
+
+Choose:
+
+Driver gear
+Driven gear
+Gear sizes
+
+Press Test Mechanism.
+
+Animate:
+
+Rotation
+Speed
+Torque
+
+Explain the result.
+
+Activity 5 – Diagnose the Problem
+
+Present common robot issues.
+
+Examples:
+
+Arm cannot lift game element.
+Intake spins too slowly.
+Robot drives too slowly.
+Lift moves too fast and stalls.
+
+Students identify whether changing the gear ratio would help and in which direction.
+
+Provide explanations.
+
+Activity 6 – Speed vs Torque Challenge
+
+Students adjust a slider between:
+
+Maximum Speed
+Balanced
+Maximum Torque
+
+Display several FTC mechanisms:
+
+Drive Train
+Arm
+Elevator Lift
+Intake
+
+Students choose the best setting for each.
+
+Immediate feedback explains why.
+
+Coach Tips
+
+Include helpful practical tips.
+
+Examples:
+
+Coach Tip: A gear ratio that works well for a drivetrain may be completely wrong for a lifting arm.
+Coach Tip: Test your mechanism before competition. If a motor stalls often, consider increasing torque through gearing.
+Coach Tip: Reliability is usually more valuable than maximum speed.
+Knowledge Check
+
+Reuse the existing component.
+
+Topics:
+
+Gear ratio
+Driver vs driven gear
+Speed
+Torque
+Selecting appropriate gearing
+Final Quiz
+
+Reuse the existing quiz engine.
+
+Create five multiple-choice questions.
+
+Example topics:
+
+What happens when a small gear drives a larger gear?
+Which mechanism usually needs more torque?
+Which setup increases speed?
+What is the purpose of gears?
+Choosing the correct gear ratio for an FTC task.
+
+Maintain:
+
+Existing scoring
+Review Answers
+Retry
+Highest score
+localStorage
+Completion
+
+Award:
+
+100 XP
+Gear Master Badge
+
+Unlock:
+
+Mechanical Lesson M5
+
+FTC Connections
+
+Use realistic FTC examples such as:
+
+Drive trains
+Arm pivots
+Linear slide lifts
+Intake rollers
+
+Explain that different mechanisms often require different gear ratios depending on the game strategy and robot design.
+
+UI Requirements
+
+Reuse:
+
+Existing lesson layout
+Existing cards
+Existing animations
+Existing buttons
+Existing progress bar
+Existing navigation
+
+Maintain the First Academy cyber-tech design.
+
+No redesign.
+
+Use animations to clearly show gear rotation and speed differences.
+
+Code Requirements
+
+Reuse existing components whenever possible.
+
+Only replace lesson content and interaction data.
+
+Generate minimal new code.
+
+Avoid duplicate logic.
+
+Success Criteria
+
+After completing M4, students should:
+
+Understand the purpose of gears.
+Explain the tradeoff between speed and torque.
+Recognize simple gear ratios.
+Choose an appropriate gear setup for common FTC mechanisms.
+Diagnose basic gearing issues in an FTC robot.
