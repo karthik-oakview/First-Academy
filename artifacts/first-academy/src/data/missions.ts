@@ -585,6 +585,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-030',
+    title: 'End Effectors',
+    description:
+      'Learn what end effectors are and how FTC robots manipulate game pieces. ' +
+      'Compare five manipulator designs — claws, roller intakes, passive intakes, ' +
+      'funnel guides, and multi-jaw claws — and choose the right one for each game piece shape.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '25-30 min',
+    status: 'locked',
+    category: 'Mechanical',
+    objectives: [
+      { id: 1, label: 'Explain what an end effector is and identify five common types' },
+      { id: 2, label: 'Match each end effector to the correct game piece shape' },
+      { id: 3, label: 'Assemble a two-finger claw in the correct order' },
+      { id: 4, label: 'Diagnose five common end effector failures' },
+      { id: 5, label: 'Configure a complete scoring sequence using the correct manipulator' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:
