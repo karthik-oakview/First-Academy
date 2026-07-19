@@ -605,6 +605,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-031',
+    title: 'Robot Reliability & Maintenance',
+    description:
+      'Build a robot that finishes every match. Learn preventive maintenance, ' +
+      'systematic pre-match inspection, how to diagnose common mechanical failures, ' +
+      'and the pit crew workflow that keeps your robot competition-ready all day.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'Mechanical',
+    objectives: [
+      { id: 1, label: 'Perform a complete pre-match mechanical inspection' },
+      { id: 2, label: 'Identify the five most common competition failure modes' },
+      { id: 3, label: 'Order a pre-match checklist in the correct sequence' },
+      { id: 4, label: 'Make smart repair decisions under match-day pressure' },
+      { id: 5, label: 'Apply the five reliability principles of FTC engineering' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:

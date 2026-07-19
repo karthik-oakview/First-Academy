@@ -1,35 +1,54 @@
 ---
 name: Mechanical Academy pattern
-description: How Mechanical Academy lessons are structured and integrated — color scheme, unlock strategy, MissionControl hub card wiring.
+description: How Mechanical Academy lessons are structured and wired; badge/unlock chain; M1–M8 complete.
 ---
 
-# Mechanical Academy pattern
+# Mechanical Academy Pattern
 
-## Color scheme
-Orange (`text-orange-400`, `border-orange-400/30`, `bg-orange-400/10`, button `bg-orange-500`) distinguishes Mechanical from cyan (Programming) and amber (Rookie).
+## Academy entry point
+`MSN-024` is M1 (always unlocked via `ALWAYS_UNLOCKED`). Orange color scheme throughout `MechanicalAcademy.tsx`.
 
-## Standalone unlock strategy
-Mechanical Academy is independently accessible — not gated behind completing Rookie or Programming.
+## Lesson file pattern
+Each lesson is a pure data file `src/data/studioLessonM{n}.ts` exporting `STUDIO_LESSON_M{n}: StudioLesson`.
+The challenge component at `src/components/challenges/MechanicalXxxChallenge.tsx` is a 5-line wrapper:
+```tsx
+import { StudioRunner } from '@/components/studio/StudioRunner';
+import { STUDIO_LESSON_MX } from '@/data/studioLessonMX';
+export function MechanicalXxxChallenge() { return <StudioRunner lesson={STUDIO_LESSON_MX} />; }
+```
 
-**Implementation:**
-- `ALWAYS_UNLOCKED = ['MSN-001', 'MSN-024']` constant in `ProgressContext.tsx`
-- `DEFAULT_STATE.unlockedMissions` includes both
-- `load()` merges `ALWAYS_UNLOCKED` into any loaded state: `[...new Set([...parsed.unlockedMissions, ...ALWAYS_UNLOCKED])]`
-- Future standalone academy starting missions → add their ID to `ALWAYS_UNLOCKED`
+## QuizQuestion type (important)
+Fields: `question`, `choices` (NOT `options`), `correctIndex`, `explanation`. No `id` field.
 
-**Why:** Mechanical (and future Electrical/Strategy) are parallel tracks, not sequential gatekeepers. Students should access them from day one without completing prior tracks.
+## Wiring checklist for each new lesson (MSN-0XX)
+1. `src/data/studioLessonM{n}.ts` — lesson data
+2. `src/components/challenges/MechanicalXxxChallenge.tsx` — StudioRunner wrapper
+3. `src/data/missions.ts` — add MSN entry after previous lesson
+4. `src/context/ProgressContext.tsx`:
+   - Add badge to `BADGE_CATALOG`
+   - Add `'MSN-0XX': ['badge-id']` to `MISSION_BADGES`
+   - Add `'MSN-0{prev}': 'MSN-0XX'` to `MISSION_UNLOCKS`
+5. `src/pages/MechanicalAcademy.tsx` — add to `MECHANICAL_IDS` array; update coming-soon teaser to next lesson
+6. `src/pages/MissionPlayer.tsx`:
+   - Add import
+   - Add `|| missionId === 'MSN-0XX'` to `isStudio` expression
+   - Add `: missionId === 'MSN-0XX' ? <MechanicalXxxChallenge />` to challengeContent chain
 
-## How to add a new lesson (e.g. M2)
-1. Create `studioLessonM2.ts` with `STUDIO_LESSON_M2` export
-2. Create `MechanicalM2Challenge.tsx` wrapping `<StudioRunner lesson={STUDIO_LESSON_M2} />`
-3. Add MSN-025 to `missions.ts`
-4. Add `'MSN-024': 'MSN-025'` to `MISSION_UNLOCKS` (M1 unlocks M2)
-5. Add `'MSN-025': ['new-badge']` to `MISSION_BADGES` + badge to `BADGE_CATALOG`
-6. Add `'MSN-024'` to `isStudio` and challenge switch in `MissionPlayer.tsx`
-7. Add `'MSN-025'` to `MECHANICAL_IDS` in `MissionControl.tsx` and `MECHANICAL_IDS` array in `MechanicalAcademy.tsx`
-8. `BADGE_MISSION_ORDER` in MissionControl if the badge should appear in "next badge" tracking
+## Lesson → MSN → Badge map (M1–M8)
+| M# | MSN    | Badge ID             | Emoji |
+|----|--------|----------------------|-------|
+| M1 | MSN-024 | chassis-builder     | 🔩    |
+| M2 | MSN-025 | hardware-hero       | 🛠️   |
+| M3 | MSN-026 | drive-specialist    | 🛞    |
+| M4 | MSN-027 | gear-master         | ⚙️    |
+| M5 | MSN-028 | power-transfer-expert | 🔗  |
+| M6 | MSN-029 | mechanism-builder   | 🦾    |
+| M7 | MSN-030 | game-piece-handler  | 🤝    |
+| M8 | MSN-031 | pit-crew-expert     | 🔧    |
 
-## MissionControl hub card
-The "coming soon" Mechanical placeholder was replaced with a live card at lines ~578 in `MissionControl.tsx`. It uses the same pattern as the Programming Academy card: unlock state, per-lesson list, XP total, and "Enter Academy" button navigating to `/mechanical-academy`.
+## Shared ReliabilityScore widget
+Created at `src/components/ui/ReliabilityScore.tsx`.
+Props: `title`, `statusLabel`, `score` (0–100), `items` (ReliabilityItem[]), `accentClass`, `className`, `animate`.
+Fully stateless — all data injected via props. Reusable for M9 Robot Design Simulator, M10 Certification, Coach Dashboard.
 
-**How to apply:** When adding Electrical or Strategy academies, follow the same pattern — add an `*_IDS` Set, compute stats, and replace the "coming soon" card with the live card block.
+**Why:** Spec required a reusable widget not tied to M8-specific logic; component lives in `ui/` alongside other shared components.

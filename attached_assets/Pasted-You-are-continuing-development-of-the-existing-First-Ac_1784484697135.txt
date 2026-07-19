@@ -1,0 +1,318 @@
+You are continuing development of the existing First Academy React + TypeScript + Vite project.
+Programming Academy is complete.
+Mechanical Academy Lessons M1–M7 are complete.
+The reusable lesson framework already exists.
+Reuse:
+•	Lesson template 
+•	Navigation 
+•	Progress tracking 
+•	XP system 
+•	Badge system 
+•	Quiz engine 
+•	Review Answers 
+•	localStorage 
+•	Shared UI components 
+•	Existing animations 
+•	Mission Challenge component 
+•	Coach Tip callouts 
+Do NOT recreate any infrastructure.
+Generate minimal new code.
+Only add Mechanical Academy lesson content.
+________________________________________
+Lesson Information
+Academy: Mechanical
+Lesson: M8
+Title: Robot Reliability & Maintenance – Building a Robot That Finishes Every Match
+Reward:
+•	100 XP 
+•	Pit Crew Expert Badge 
+Unlock:
+•	Mechanical Lesson M9 
+Estimated lesson time:
+•	20–25 minutes 
+________________________________________
+Learning Objectives
+Students should understand:
+•	Why reliability is as important as performance. 
+•	Common causes of robot failures. 
+•	How preventive maintenance reduces match failures. 
+•	How to perform a systematic pre-match inspection. 
+•	The importance of documenting repairs and maintenance. 
+________________________________________
+Reuse Existing Lesson Sections
+Reuse the existing lesson structure:
+1.	Introduction 
+2.	Interactive Learning Activities 
+3.	Hands-on Practice 
+4.	Knowledge Check 
+5.	Final Quiz 
+6.	Lesson Completion 
+Do not redesign the lesson layout.
+________________________________________
+Interactive Activities
+Activity 1 – Robot Health Inspection
+Display a virtual FTC robot.
+Students inspect:
+•	Wheels 
+•	Gearboxes 
+•	Chain/Belt 
+•	Bearings 
+•	Screws 
+•	Shaft Collars 
+•	Arms 
+•	Slides 
+•	Battery Mount 
+•	Wiring Clearance (check that moving mechanisms won't snag wires) 
+Each component displays either:
+✅ Good Condition
+or
+⚠ Needs Attention
+Explain why.
+________________________________________
+Activity 2 – Spot the Mechanical Problem
+Show several robot images with hidden issues.
+Examples:
+•	Missing screw 
+•	Loose shaft collar 
+•	Bent bracket 
+•	Loose chain 
+•	Belt too tight 
+•	Wheel rubbing the frame 
+•	Loose bearing block 
+•	Arm binding 
+Students click the problem.
+Immediate explanation.
+________________________________________
+Activity 3 – Pre-Match Checklist
+Students arrange the checklist into the correct order.
+Examples:
+•	Tighten hardware 
+•	Check battery mounting 
+•	Verify wheel movement 
+•	Inspect chains/belts 
+•	Test arm 
+•	Test claw 
+•	Verify slides move smoothly 
+•	Perform full driver test 
+After completion, explain why each step matters.
+________________________________________
+Activity 4 – Match Day Decisions
+Present real FTC scenarios.
+Example:
+"The arm suddenly moves slower."
+Choices:
+•	Ignore it 
+•	Increase motor power 
+•	Inspect for binding 
+•	Continue the match 
+Repeat several scenarios.
+Explain the best decision.
+________________________________________
+⭐ Activity 5 – Pit Crew Mission
+Reuse the existing Mission Challenge component.
+Mission:
+The robot must pass inspection before qualification matches.
+Students have a simulated countdown timer.
+Tasks include:
+•	Tighten loose hardware 
+•	Replace missing spacer 
+•	Adjust chain tension 
+•	Secure battery 
+•	Align wheel 
+•	Test drivetrain 
+•	Cycle the arm and claw 
+Each correct task increases a visible Reliability Score.
+Example:
+Robot Reliability
+
+██████████ 100%
+
+Competition Ready
+If students miss an issue, show how it could affect match performance.
+________________________________________
+Coach Tips
+Include practical advice throughout the lesson.
+Examples:
+Coach Tip
+The fastest repair is the one you never have to make. Regular inspections prevent many failures.
+________________________________________
+Coach Tip
+Assign one student as the pit checklist leader before every match.
+________________________________________
+Coach Tip
+Always carry spare hardware, shaft collars, belts, and common tools to competitions.
+________________________________________
+Coach Tip
+A robot that scores slightly fewer points but never breaks often outperforms a faster but unreliable robot.
+________________________________________
+Knowledge Check
+Reuse the existing component.
+Topics:
+•	Reliability 
+•	Preventive maintenance 
+•	Inspection 
+•	Mechanical failures 
+•	Competition preparation 
+________________________________________
+Final Quiz
+Reuse the existing quiz engine.
+Five multiple-choice questions.
+Examples:
+•	Why inspect hardware before every match? 
+•	What can happen if a shaft collar loosens? 
+•	Why check chain tension? 
+•	Which maintenance task should be performed before every match? 
+•	Why is preventive maintenance important? 
+Maintain:
+•	Existing scoring 
+•	Review Answers 
+•	Retry 
+•	Highest score 
+•	localStorage 
+________________________________________
+Completion
+Award:
+•	100 XP 
+•	Pit Crew Expert Badge 
+Unlock:
+Mechanical Lesson M9
+________________________________________
+FTC Connections
+Use realistic FTC examples.
+Explain that many elimination matches are decided by reliability rather than maximum scoring potential.
+Emphasize good engineering practices over quick fixes.
+________________________________________
+UI Requirements
+Reuse:
+•	Existing lesson layout 
+•	Existing cards 
+•	Existing animations 
+•	Existing buttons 
+•	Existing progress bar 
+•	Existing navigation 
+Maintain the First Academy cyber-tech design.
+Use visual inspections and interactive diagnostics rather than text-heavy explanations.
+________________________________________
+Code Requirements
+Reuse existing components whenever possible.
+Only replace lesson content and interaction data.
+Generate minimal new code.
+Avoid duplicate logic.
+________________________________________
+Success Criteria
+After completing M8, students should:
+•	Perform a complete pre-match mechanical inspection. 
+•	Identify common reliability issues. 
+•	Understand preventive maintenance. 
+•	Appreciate the importance of consistency in FTC competition. 
+•	Feel prepared to maintain a competition robot throughout an event.
+
+
+Do NOT build the Reliability Score as lesson-specific code.
+Instead, create it as a reusable component that can be used throughout First Academy.
+Suggested component:
+/components/widgets/ReliabilityScoreWidget
+or reuse the project's existing component organization if a better location already exists.
+Generate minimal reusable code.
+________________________________________
+Widget Purpose
+The widget represents the mechanical health and competition readiness of an FTC robot.
+It should accept configurable inputs rather than hardcoded values.
+Example props:
+•	Overall Score (0–100) 
+•	Inspection Items 
+•	Passed Items 
+•	Failed Items 
+•	Status Message 
+•	Optional Category Scores 
+•	Optional Color Theme (reuse existing theme) 
+________________________________________
+Default Display
+Display a card similar to:
+Robot Reliability
+
+██████████████████
+
+92%
+
+Competition Ready
+
+✔ Hardware
+
+✔ Drivetrain
+
+✔ Lift
+
+✔ End Effector
+
+⚠ Chain Tension
+
+✔ Battery Mount
+The widget should automatically update when inspection items change.
+________________________________________
+Reusability
+This widget must NOT contain lesson-specific text.
+Instead, allow the calling lesson to provide:
+•	Title 
+•	Subtitle 
+•	Score 
+•	Checklist 
+•	Status 
+•	Colors 
+•	Icons 
+so the same widget can later display:
+•	Reliability Score 
+•	Inspection Score 
+•	Engineering Score 
+•	Robot Readiness 
+•	Maintenance Rating 
+without modifying the component.
+________________________________________
+Future Lessons
+Design this widget specifically so it can be reused in:
+Mechanical M9
+Robot Design Simulator
+Display:
+•	Reliability 
+•	Stability 
+•	Mobility 
+•	Scoring Efficiency 
+•	Overall Engineering Score 
+________________________________________
+Mechanical M10
+Certification Challenge
+Display:
+•	Inspection Score 
+•	Reliability Score 
+•	Repair Score 
+•	Final Competition Readiness 
+________________________________________
+Coach Dashboard (Future)
+Display:
+•	Student Reliability Scores 
+•	Mechanical Assessment Results 
+•	Team Progress 
+without modifying the widget.
+________________________________________
+Data Model
+Design the widget to receive its data from props or configuration rather than storing internal lesson-specific values.
+The widget itself should remain stateless whenever possible.
+All lesson progress continues to use the existing localStorage system.
+________________________________________
+Animation
+Reuse existing animation styles.
+Animate:
+•	Score bar filling 
+•	Score percentage counting upward 
+•	Checklist items changing from pending to complete 
+Avoid creating a new animation framework.
+________________________________________
+Code Requirements
+•	Reuse existing UI components whenever possible. 
+•	Generate minimal new code. 
+•	Keep the widget generic and reusable. 
+•	Avoid duplicating logic already present elsewhere in the project. 
+________________________________________
+Success Criteria
+The completed widget should be reusable anywhere in First Academy by simply passing different data, without requiring any code changes inside the component itself.
+

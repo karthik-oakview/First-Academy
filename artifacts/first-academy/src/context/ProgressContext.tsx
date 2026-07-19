@@ -60,6 +60,7 @@ export const BADGE_CATALOG: Record<string, Badge> = {
   'power-transfer-expert':  { id: 'power-transfer-expert',  label: 'Power Transfer Expert',  icon: '🔗' },
   'mechanism-builder':      { id: 'mechanism-builder',      label: 'Mechanism Builder',      icon: '🦾' },
   'game-piece-handler':     { id: 'game-piece-handler',     label: 'Game Piece Handler',     icon: '🤝' },
+  'pit-crew-expert':        { id: 'pit-crew-expert',        label: 'Pit Crew Expert',        icon: '🔧' },
 };
 
 /** Badges awarded when a mission is completed */
@@ -93,6 +94,7 @@ export const MISSION_BADGES: Record<string, string[]> = {
   'MSN-028': ['power-transfer-expert'],
   'MSN-029': ['mechanism-builder'],
   'MSN-030': ['game-piece-handler'],
+  'MSN-031': ['pit-crew-expert'],
 };
 
 /** Which mission each mission unlocks on completion */
@@ -125,6 +127,7 @@ const MISSION_UNLOCKS: Record<string, string> = {
   'MSN-027': 'MSN-028',
   'MSN-028': 'MSN-029',
   'MSN-029': 'MSN-030',
+  'MSN-030': 'MSN-031',
 };
 
 // ─── Default / persistence helpers ───────────────────────────────────────────
