@@ -108,6 +108,25 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-045',
+    title: 'Your First FTC Competition',
+    description:
+      'Prove you\'re competition-ready. Master the competition day timeline, pit crew checklist, ' +
+      'match-day decisions, and team communication — then pass the Rookie Academy certification exam.',
+    xp: 500,
+    difficulty: 'Intermediate',
+    estimatedTime: '30-40 min',
+    status: 'locked',
+    category: 'Rookie Training',
+    objectives: [
+      { id: 1, label: 'Arrange the eight events of a competition day in correct order' },
+      { id: 2, label: 'Complete the five-item pre-match pit crew checklist' },
+      { id: 3, label: 'Choose the best response to four realistic match-day situations' },
+      { id: 4, label: 'Review competition day priorities and readiness scoring' },
+      { id: 5, label: 'Pass the 15-question certification exam with 80% or higher' },
+    ],
+  },
+  {
     id: 'MSN-007',
     title: 'Think Like a Programmer',
     description:

@@ -1,0 +1,429 @@
+I think adding R5 and R6 is a great idea. They round out Rookie Academy by teaching students what it actually feels like to be on an FTC team before they start learning technical skills.
+
+I'd keep Rookie Academy at 6 lessons while leaving the other academies at 10–16 lessons.
+
+Replit Prompt – Rookie Academy R5: FTC Team Roles & Engineering Process
+IMPORTANT
+
+This is an incremental lesson update.
+
+Create Rookie Academy Lesson R5.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT rename or move files.
+
+Do NOT modify shared components.
+
+Reuse everything that already exists, including:
+
+- Lesson template
+- Navigation
+- Progress tracking
+- XP system
+- Badge system
+- Quiz engine
+- Review Answers
+- Mission Challenge component
+- Existing score cards
+- localStorage
+
+Generate the minimum amount of new code required.
+
+Only create the lesson content described below.
+
+--------------------------------------------------
+
+Academy:
+Rookie Academy
+
+Lesson:
+R5
+
+Title:
+FTC Team Roles & The Engineering Process
+
+Reward:
+100 XP
+
+Badge:
+Team Player
+
+Unlock:
+Rookie Academy R6
+
+Estimated Time:
+20–25 minutes
+
+--------------------------------------------------
+
+Lesson Goal
+
+Introduce students to how FTC teams work together and how engineering projects move from idea to competition robot.
+
+--------------------------------------------------
+
+Activity 1 – Meet the Team
+
+Introduce common FTC roles:
+
+• Team Captain
+
+• Programmer
+
+• Mechanical Engineer
+
+• Electrical Engineer
+
+• CAD Designer
+
+• Driver
+
+• Human Player
+
+• Outreach Lead
+
+• Notebook/Documentation Lead
+
+Students click each role to learn:
+
+• Responsibilities
+
+• Skills used
+
+• How they support the team
+
+--------------------------------------------------
+
+Activity 2 – Match the Role
+
+Present real FTC tasks.
+
+Examples:
+
+Write autonomous code.
+
+Repair a gearbox.
+
+Update the engineering notebook.
+
+Drive during a match.
+
+Create CAD models.
+
+Students choose the correct team role.
+
+Provide immediate feedback.
+
+--------------------------------------------------
+
+Activity 3 – Engineering Design Process
+
+Arrange these steps in order:
+
+Identify the problem
+
+Brainstorm ideas
+
+Design
+
+Build
+
+Test
+
+Improve
+
+Compete
+
+Explain that FTC teams repeat this cycle throughout the season.
+
+--------------------------------------------------
+
+Activity 4 – Teamwork Challenge
+
+Present situations requiring teamwork.
+
+Examples:
+
+Robot breaks before a match.
+
+Program won't run.
+
+Battery dies during inspection.
+
+Students select which team members should work together to solve the problem.
+
+--------------------------------------------------
+
+Mission Challenge
+
+Reuse the existing Mission Challenge component.
+
+Scenario:
+
+"Your team has one week before its first competition."
+
+Students prioritize tasks including:
+
+• Finish building
+
+• Test programming
+
+• Charge batteries
+
+• Practice driving
+
+• Update notebook
+
+• Inspect robot
+
+Display a Team Readiness Score.
+
+--------------------------------------------------
+
+Knowledge Check
+
+Replace with questions covering:
+
+• Team roles
+
+• Engineering process
+
+• Collaboration
+
+--------------------------------------------------
+
+Final Quiz
+
+Create five multiple-choice questions.
+
+--------------------------------------------------
+
+Completion
+
+Award:
+
+100 XP
+
+Team Player Badge
+
+Unlock Rookie Academy R6
+
+--------------------------------------------------
+
+FTC Connection
+
+Explain that successful FTC teams rely on collaboration, communication, and continuous improvement rather than one person doing everything.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students should understand team roles, the engineering design process, and the importance of collaboration.
+Replit Prompt – Rookie Academy R6: Your First FTC Competition
+IMPORTANT
+
+This is an incremental lesson update.
+
+Copy Rookie Academy Lesson R5 and create Rookie Academy Lesson R6.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT rename or move files.
+
+Do NOT modify shared components.
+
+Reuse everything that already exists.
+
+Generate the minimum amount of new code required.
+
+Only replace the lesson content described below.
+
+--------------------------------------------------
+
+Academy:
+Rookie Academy
+
+Lesson:
+R6
+
+Title:
+Your First FTC Competition
+
+Reward:
+500 XP
+
+Badge:
+FTC Rookie Graduate
+
+Completion:
+Rookie Academy Certificate
+
+Estimated Time:
+30–40 minutes
+
+--------------------------------------------------
+
+Overview
+
+This is the Rookie Academy certification challenge.
+
+Students demonstrate they understand how an FTC competition works.
+
+--------------------------------------------------
+
+Challenge 1 – Competition Timeline
+
+Arrange the day's events in the correct order.
+
+Examples:
+
+Arrival
+
+Pit Setup
+
+Robot Inspection
+
+Driver Meeting
+
+Qualification Matches
+
+Alliance Selection
+
+Elimination Matches
+
+Awards Ceremony
+
+--------------------------------------------------
+
+Challenge 2 – Pit Crew
+
+Prepare the robot before Match 1.
+
+Students complete:
+
+• Battery check
+
+• Robot inspection
+
+• Driver station setup
+
+• Safety check
+
+• Tool check
+
+Display a Pit Readiness Score.
+
+--------------------------------------------------
+
+Challenge 3 – Match Day Decisions
+
+Present realistic competition situations.
+
+Examples:
+
+Battery forgotten after a match.
+
+Robot arrives late to queue.
+
+Robot fails inspection.
+
+Partner requests strategy discussion.
+
+Students choose the best response.
+
+Provide immediate explanations.
+
+--------------------------------------------------
+
+Challenge 4 – Team Communication
+
+Students prioritize actions during a busy competition day.
+
+Examples:
+
+Fix robot
+
+Talk with alliance partner
+
+Charge battery
+
+Update notebook
+
+Practice driving
+
+Queue for next match
+
+Display a Competition Readiness Score.
+
+--------------------------------------------------
+
+Final Certification Exam
+
+Reuse the existing quiz engine.
+
+Create 15 multiple-choice questions covering:
+
+• FTC terminology
+
+• Match flow
+
+• Team roles
+
+• Engineering process
+
+• Safety
+
+• Competition procedures
+
+Passing Score:
+
+80%
+
+Unlimited retries.
+
+Save highest score.
+
+--------------------------------------------------
+
+Completion
+
+Award:
+
+🏆 Rookie Academy Certificate
+
+🎉 FTC Rookie Graduate Badge
+
+⭐ 500 XP
+
+Display:
+
+• Rookie Lessons Completed
+
+• Final Exam Score
+
+• Total Rookie XP
+
+• Badges Earned
+
+• Certificate Button
+
+Reuse the existing certificate system.
+
+--------------------------------------------------
+
+FTC Connection
+
+Explain that every experienced FTC mentor and team member started as a rookie.
+
+Preparation, teamwork, and learning from each competition are the keys to long-term success.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students should feel confident attending their first FTC competition and understand w

@@ -16,7 +16,7 @@ import { missions } from '@/data/missions';
 import { useProgress, BADGE_CATALOG, MISSION_BADGES } from '@/context/ProgressContext';
 
 // Mission IDs that belong to the Rookie Academy hub
-const ROOKIE_IDS = new Set(['MSN-001', 'MSN-002', 'MSN-003', 'MSN-004', 'MSN-044']);
+const ROOKIE_IDS = new Set(['MSN-001', 'MSN-002', 'MSN-003', 'MSN-004', 'MSN-044', 'MSN-045']);
 
 // Mission IDs that belong to the Programming Academy hub
 const PROGRAMMING_IDS = new Set(['MSN-006', 'MSN-007', 'MSN-008', 'MSN-009', 'MSN-010', 'MSN-011', 'MSN-012', 'MSN-013', 'MSN-014', 'MSN-015', 'MSN-016', 'MSN-017', 'MSN-018', 'MSN-019', 'MSN-020', 'MSN-021', 'MSN-022', 'MSN-023']);
@@ -68,7 +68,7 @@ export default function MissionControl() {
 
   // Next badge: first mission in canonical order whose badge hasn't been earned
   const BADGE_MISSION_ORDER = [
-    'MSN-001', 'MSN-002', 'MSN-003', 'MSN-004', 'MSN-044', 'MSN-006',
+    'MSN-001', 'MSN-002', 'MSN-003', 'MSN-004', 'MSN-044', 'MSN-045', 'MSN-006',
     'MSN-007', 'MSN-008', 'MSN-009', 'MSN-010', 'MSN-011', 'MSN-012', 'MSN-013', 'MSN-014', 'MSN-015', 'MSN-016', 'MSN-017', 'MSN-018', 'MSN-019', 'MSN-020', 'MSN-021', 'MSN-022', 'MSN-023',
     'MSN-024', 'MSN-025', 'MSN-026', 'MSN-027', 'MSN-028', 'MSN-029', 'MSN-030', 'MSN-031', 'MSN-032', 'MSN-033',
     'MSN-034', 'MSN-035', 'MSN-036', 'MSN-037', 'MSN-038', 'MSN-039', 'MSN-040', 'MSN-041', 'MSN-042', 'MSN-043',

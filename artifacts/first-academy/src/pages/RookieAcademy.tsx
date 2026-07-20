@@ -22,7 +22,7 @@ const stagger: Variants = {
 };
 
 // All missions that belong to the Rookie track, in display order
-const ROOKIE_IDS_ORDERED = ['MSN-001', 'MSN-002', 'MSN-003', 'MSN-004', 'MSN-044'];
+const ROOKIE_IDS_ORDERED = ['MSN-001', 'MSN-002', 'MSN-003', 'MSN-004', 'MSN-044', 'MSN-045'];
 
 export default function RookieAcademy() {
   const [, navigate] = useLocation();

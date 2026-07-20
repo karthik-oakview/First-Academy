@@ -18,6 +18,18 @@ description: Complete list of Electrical Academy lessons, IDs, badge keys, and u
 
 Unlock chain: MSN-034 → 035 → 036 → 037 → 038 → 039 → 040 → 041 → 042 → 043. **Electrical Academy is complete (E1–E10).**
 
+Rookie Academy (separate track, amber color scheme):
+| MSN-001 | R1 — Meet Your FTC Robot | `robot-explorer` |
+| MSN-002 | R2 — Power Your Robot | `power-expert` |
+| MSN-003 | R3 — Connect & Drive | `driver-ready` |
+| MSN-004 | R4 — Driving Academy | `driver-operator` |
+| MSN-044 | R5 — FTC Team Roles & The Engineering Process | `team-player` |
+| MSN-045 | R6 — Your First FTC Competition | `rookie-graduate` |
+
+Rookie unlock chain: MSN-001 → 002 → 003 → 004 → 044 → 045 → MSN-007 (Programming).
+Rookie Academy page: /rookie-academy. ALWAYS_UNLOCKED includes MSN-001.
+**Rookie Academy is complete (R1–R6).**
+
 **Why badge keys are prefixed (e4-, e5-, e6-):** `sensor-specialist` already exists on MSN-020 (Programming track); prefixing avoids BADGE_CATALOG key collision.
 
 **Known fixed bug:** E5 Exercise 1 Question 2 (`servo_slack`) — `correct` string was missing the word "putting" vs the option text. Fixed in studioLessonE5.ts.
