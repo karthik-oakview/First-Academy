@@ -41,16 +41,20 @@ export const STUDIO_LESSON_C7: StudioLesson = {
         'Match each component to its correct category.',
       variableMatch: {
         pairs: [
-          { varId: 'chassis-rail',    varName: 'Chassis Rail',    valueId: 'val-structure' },
-          { varId: 'arm',             varName: 'Arm',             valueId: 'val-mechanism' },
-          { varId: 'intake',          varName: 'Intake',          valueId: 'val-mechanism' },
-          { varId: 'mounting-plate',  varName: 'Mounting Plate',  valueId: 'val-structure' },
-          { varId: 'claw',            varName: 'Claw',            valueId: 'val-mechanism' },
-          { varId: 'gearbox',         varName: 'Gearbox',         valueId: 'val-mechanism' },
+          { varId: 'chassis-rail',   varName: 'Chassis Rail',   valueId: 'val-chassis'  },
+          { varId: 'arm',            varName: 'Arm',            valueId: 'val-arm'      },
+          { varId: 'intake',         varName: 'Intake',         valueId: 'val-intake'   },
+          { varId: 'mounting-plate', varName: 'Mounting Plate', valueId: 'val-plate'    },
+          { varId: 'claw',           varName: 'Claw',           valueId: 'val-claw'     },
+          { varId: 'gearbox',        varName: 'Gearbox',        valueId: 'val-gearbox'  },
         ],
         values: [
-          { id: 'val-structure', display: 'Structural Component — holds the robot together; does not move relative to the frame' },
-          { id: 'val-mechanism', display: 'Robot Mechanism — moves to perform a specific game task' },
+          { id: 'val-chassis',  display: 'Structure — rigid frame rail; holds all subsystems in fixed position; never moves during a match' },
+          { id: 'val-arm',      display: 'Mechanism — rotates under motor power to lift or reach game elements; performs a game task' },
+          { id: 'val-intake',   display: 'Mechanism — spins rollers or belts to collect game pieces from the field; performs a game task' },
+          { id: 'val-plate',    display: 'Structure — flat mounting surface; bolts components together in a fixed relationship; does not move' },
+          { id: 'val-claw',     display: 'Mechanism — servo-actuated; opens and closes to grip and release game elements; performs a game task' },
+          { id: 'val-gearbox',  display: 'Mechanism — internal gears rotate to reduce speed and multiply torque; power transmission stage' },
         ],
       },
       hint:
