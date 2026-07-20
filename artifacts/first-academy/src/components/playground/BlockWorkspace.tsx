@@ -35,19 +35,19 @@ function DraggableBlock({
       draggable
       onDragStart={(e) => onDragStart(e, block.id)}
       className={cn(
-        'border border-border/40 border-l-2 rounded-sm px-3 py-1.5 cursor-grab active:cursor-grabbing',
+        'border border-border/40 border-l-2 rounded-sm px-2.5 py-0.5 cursor-grab active:cursor-grabbing',
         'hover:border-primary/40 hover:bg-primary/5 transition-colors duration-150 select-none',
         colorStyle.border,
         colorStyle.bg,
       )}
     >
-      <div className="flex items-start gap-2">
-        <GripVertical className="h-3.5 w-3.5 mt-1 shrink-0 text-muted-foreground/30" aria-hidden />
-        <div className="flex-1 min-w-0">
-          <pre className="font-mono text-[12px] leading-5 text-slate-200 whitespace-pre-wrap break-words">
+      <div className="flex items-center gap-1.5">
+        <GripVertical className="h-3 w-3 shrink-0 text-muted-foreground/30" aria-hidden />
+        <div className="flex-1 min-w-0 flex items-baseline gap-2">
+          <pre className="font-mono text-[10.5px] leading-4 text-slate-200 whitespace-pre-wrap break-words">
             {block.code}
           </pre>
-          <span className={cn('font-mono text-[10px] uppercase tracking-wider mt-1 block', colorStyle.label)}>
+          <span className={cn('font-mono text-[9px] uppercase tracking-wider shrink-0', colorStyle.label)}>
             {block.label}
           </span>
         </div>
@@ -87,7 +87,7 @@ function DropSlot({
       onDrop={(e)      => onDrop(e, index)}
       onDragLeave={onDragLeave}
       className={cn(
-        'border rounded-sm min-h-[42px] transition-all duration-150 relative',
+        'border rounded-sm min-h-[28px] transition-all duration-150 relative',
         blockId
           ? cn('border-border/40 border-l-2', colorStyle?.border, colorStyle?.bg)
           : isOver
@@ -101,25 +101,25 @@ function DropSlot({
       </span>
 
       {blockId && block ? (
-        <div className="px-3 py-1.5 flex items-start gap-2 group">
-          <div className="flex-1 min-w-0">
-            <pre className="font-mono text-[12px] leading-5 text-slate-200 whitespace-pre-wrap break-words">
+        <div className="px-2.5 py-0.5 flex items-center gap-1.5 group">
+          <div className="flex-1 min-w-0 flex items-baseline gap-2">
+            <pre className="font-mono text-[10.5px] leading-4 text-slate-200 whitespace-pre-wrap break-words">
               {block.code}
             </pre>
-            <span className={cn('font-mono text-[10px] uppercase tracking-wider mt-1 block', colorStyle?.label ?? '')}>
+            <span className={cn('font-mono text-[9px] uppercase tracking-wider shrink-0', colorStyle?.label ?? '')}>
               {block.label}
             </span>
           </div>
           <button
             onClick={() => onRemove(index)}
-            className="opacity-0 group-hover:opacity-100 mt-1 shrink-0 text-muted-foreground/40 hover:text-destructive transition-all"
+            className="opacity-0 group-hover:opacity-100 shrink-0 text-muted-foreground/40 hover:text-destructive transition-all"
             aria-label="Remove block"
           >
             <X className="h-3 w-3" />
           </button>
         </div>
       ) : (
-        <div className="flex items-center justify-center h-[42px]">
+        <div className="flex items-center justify-center h-[28px]">
           <span className="font-mono text-[11px] text-muted-foreground/25 uppercase tracking-widest">
             {isOver ? 'Drop here' : 'Empty'}
           </span>
@@ -281,7 +281,7 @@ export function BlockWorkspace({ blocks, solution, onPass, resetKey }: BlockWork
             overTray ? 'border-primary/40 bg-primary/5' : 'border-border/30 bg-muted/5',
             tray.length === 0 && 'items-center justify-center',
           )}
-          style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))' }}
+          style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))' }}
         >
           {tray.length === 0 ? (
             <span className="font-mono text-[11px] text-muted-foreground/25 text-center col-span-full py-2">
