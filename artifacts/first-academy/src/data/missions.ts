@@ -89,6 +89,25 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-044',
+    title: 'FTC Team Roles & The Engineering Process',
+    description:
+      'Learn how FTC teams work together and how engineering projects move from idea to competition robot. ' +
+      'Discover each team role, master the engineering design cycle, and practice collaboration under match-day pressure.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'Rookie Training',
+    objectives: [
+      { id: 1, label: 'Identify the responsibilities of five key FTC team roles' },
+      { id: 2, label: 'Match five FTC tasks to the correct team member' },
+      { id: 3, label: 'Arrange the seven-step engineering design process in order' },
+      { id: 4, label: 'Choose the right team members to solve three competition-day problems' },
+      { id: 5, label: 'Pass the five-question knowledge check with 80% or higher' },
+    ],
+  },
+  {
     id: 'MSN-007',
     title: 'Think Like a Programmer',
     description:
