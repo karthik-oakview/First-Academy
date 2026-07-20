@@ -545,12 +545,27 @@ export default function MissionControl() {
                         })}
                       </div>
 
-                      {/* XP total */}
-                      <div className="flex items-center gap-1.5 pt-1">
-                        <Zap className={`h-3.5 w-3.5 ${rookieAllDone ? 'text-emerald-400' : 'text-amber-400'}`} aria-hidden />
-                        <span className={`font-mono text-xs font-medium ${rookieAllDone ? 'text-emerald-400' : 'text-amber-400'}`}>
-                          {rookieAllDone ? rookieXP : `${rookieEarnedXP} / ${rookieXP}`} XP{rookieAllDone && ' ✓'}
-                        </span>
+                      {/* XP total + button */}
+                      <div className="flex items-center justify-between flex-wrap gap-3 pt-1">
+                        <div className="flex items-center gap-1.5">
+                          <Zap className={`h-3.5 w-3.5 ${rookieAllDone ? 'text-emerald-400' : 'text-amber-400'}`} aria-hidden />
+                          <span className={`font-mono text-xs font-medium ${rookieAllDone ? 'text-emerald-400' : 'text-amber-400'}`}>
+                            {rookieAllDone ? rookieXP : `${rookieEarnedXP} / ${rookieXP}`} XP{rookieAllDone && ' ✓'}
+                          </span>
+                        </div>
+                        <Button
+                          size="sm"
+                          variant={rookieAllDone ? 'outline' : 'default'}
+                          className={
+                            rookieAllDone
+                              ? 'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm border-emerald-400/30 text-emerald-400/80 hover:border-emerald-400/60 hover:bg-emerald-400/10'
+                              : 'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm bg-amber-500 text-black font-bold hover:brightness-110 hover:shadow-[0_0_18px_rgba(251,191,36,0.35)]'
+                          }
+                          onClick={() => navigate('/rookie-academy')}
+                        >
+                          {rookieAllDone ? 'Review' : rookieCompleted > 0 ? 'Continue' : 'Enter Academy'}
+                          <ChevronRight className="h-3.5 w-3.5 ml-1.5" aria-hidden />
+                        </Button>
                       </div>
 
                     </div>
