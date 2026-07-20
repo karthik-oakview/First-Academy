@@ -897,6 +897,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-052',
+    title: 'Designing an FTC Mechanism',
+    description:
+      'Distinguish structural components from robot mechanisms, evaluate three arm design concepts ' +
+      'using engineering trade-offs, identify five mechanism problems, and optimize the complete ' +
+      'FTC arm for competition — 30 matches of reliable performance.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'CAD',
+    objectives: [
+      { id: 1, label: 'Classify 6 robot components as structure or mechanism and explain each' },
+      { id: 2, label: 'Evaluate 3 arm concepts (heavy/strong, lightweight/flexible, balanced) and select the best' },
+      { id: 3, label: 'Review 5 mechanism design problems — CG, weak midspan, range, access, motor overload' },
+      { id: 4, label: 'Apply 4 targeted optimizations: weight, redundancy, cable access, CG balance' },
+      { id: 5, label: 'Pass the 5-question knowledge check with 80% or higher' },
+    ],
+  },
+  {
     id: 'MSN-051',
     title: 'Design for Manufacturing (DFM)',
     description:

@@ -1,0 +1,275 @@
+IMPORTANT
+
+This is an incremental lesson update.
+
+Copy CAD Academy Lesson C6 and create Lesson C7.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT rename or move files.
+
+Do NOT modify shared components.
+
+Reuse everything that already exists:
+
+- Lesson template
+- Navigation
+- Progress tracking
+- XP system
+- Badge system
+- Quiz engine
+- Review Answers
+- Mission Challenge
+- Existing score cards
+- localStorage
+
+Generate only the minimum amount of new code required.
+
+Only replace the lesson content described below.
+
+--------------------------------------------------
+
+Academy:
+CAD Academy
+
+Lesson:
+C7
+
+Title:
+Designing an FTC Mechanism
+
+Reward:
+100 XP
+
+Badge:
+Mechanism Designer
+
+Unlock:
+CAD Academy C8
+
+Estimated Time:
+20–25 minutes
+
+--------------------------------------------------
+
+Lesson Theme
+
+Continue the semester-long project.
+
+The arm bracket and supporting components are now integrated into a complete FTC arm mechanism.
+
+Students learn how individual parts work together to accomplish a game task.
+
+Focus on engineering design decisions rather than CAD software commands.
+
+--------------------------------------------------
+
+Lesson Goal
+
+Teach students:
+
+• What a robot mechanism is
+
+• How mechanisms solve game challenges
+
+• Balancing simplicity, strength, weight, and reliability
+
+• Designing around the game objective
+
+--------------------------------------------------
+
+Activity 1 – Mechanism or Structure?
+
+Present examples.
+
+Students identify whether each example is:
+
+• Structural Component
+
+• Robot Mechanism
+
+Examples:
+
+• Chassis rail
+
+• Arm
+
+• Intake
+
+• Claw
+
+• Gearbox
+
+• Mounting plate
+
+Explain each answer.
+
+--------------------------------------------------
+
+Activity 2 – Choosing the Best Design
+
+Present three arm concepts.
+
+Example comparisons:
+
+• Heavy but strong
+
+• Lightweight but flexible
+
+• Balanced design
+
+Students choose the best option for an FTC robot.
+
+Explain the engineering trade-offs.
+
+--------------------------------------------------
+
+Activity 3 – Identify Design Problems
+
+Present a completed arm mechanism.
+
+Students identify potential issues.
+
+Examples:
+
+• Poor center of gravity
+
+• Weak support
+
+• Limited range of motion
+
+• Difficult maintenance
+
+• Motor overload
+
+Display:
+
+• Reliability Score
+
+• Performance Score
+
+Reuse existing score cards.
+
+--------------------------------------------------
+
+Activity 4 – Optimize the Mechanism
+
+Students improve the arm mechanism.
+
+Possible improvements:
+
+• Reduce weight
+
+• Strengthen support
+
+• Improve accessibility
+
+• Simplify the design
+
+• Improve balance
+
+Provide engineering explanations after each choice.
+
+--------------------------------------------------
+
+Mission Challenge
+
+Reuse the existing Mission Challenge component.
+
+Scenario:
+
+Your FTC team has one final design review before manufacturing.
+
+Optimize the arm mechanism for:
+
+• Reliability
+
+• Weight
+
+• Simplicity
+
+• Performance
+
+• Serviceability
+
+Display:
+
+• Design Score
+
+• Manufacturing Readiness
+
+• Competition Readiness
+
+Reuse existing score cards.
+
+--------------------------------------------------
+
+Knowledge Check
+
+Replace with questions covering:
+
+• Robot mechanisms
+
+• Structural vs moving components
+
+• Design trade-offs
+
+• Reliability
+
+• Performance
+
+--------------------------------------------------
+
+Final Quiz
+
+Create five multiple-choice questions covering:
+
+• Mechanisms
+
+• Structural components
+
+• Design optimization
+
+• Engineering trade-offs
+
+• Reliability
+
+Reuse the existing quiz engine.
+
+--------------------------------------------------
+
+Completion
+
+Award:
+
+100 XP
+
+Mechanism Designer Badge
+
+Unlock CAD Academy C8
+
+--------------------------------------------------
+
+FTC Connection
+
+Explain that successful FTC mechanisms are usually simple, reliable, easy to repair, and specifically designed for the current season's game challenge.
+
+The best mechanism is not always the most complicated—it is the one that performs consistently under competition conditions.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students should be able to:
+
+• Explain the purpose of an FTC mechanism.
+
+• Distinguish structural components from mechanisms.
+
+• Evaluate mechanism designs.
+
+• Improve an existing design using engineering reasoning.
+
+• Complete the semester-long FTC arm mechanism in preparation for full robot integration.
