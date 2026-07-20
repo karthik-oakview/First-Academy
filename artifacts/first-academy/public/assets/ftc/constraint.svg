@@ -1,0 +1,10 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="#1E2A38" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<line x1="130" y1="190" x2="380" y2="150" stroke="#7C6FCF" stroke-width="12"/>
+<line x1="130" y1="330" x2="380" y2="290" stroke="#7C6FCF" stroke-width="12"/>
+<line x1="203.5" y1="158.0" x2="231.5" y2="194.0" stroke="#1E2A38" stroke-width="8"/>
+<line x1="203.5" y1="298.0" x2="231.5" y2="334.0" stroke="#1E2A38" stroke-width="8"/>
+<line x1="253.5" y1="150.0" x2="281.5" y2="186.0" stroke="#1E2A38" stroke-width="8"/>
+<line x1="253.5" y1="290.0" x2="281.5" y2="326.0" stroke="#1E2A38" stroke-width="8"/>
+</g>
+</svg>

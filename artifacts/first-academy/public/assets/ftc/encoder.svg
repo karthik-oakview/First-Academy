@@ -1,0 +1,18 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="#1E2A38" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="256" cy="256" r="150" fill="#FDECD1" stroke="#1E2A38" stroke-width="9"/>
+<circle cx="256" cy="256" r="40" fill="#B9C4CE" stroke="#1E2A38" stroke-width="9"/>
+<line x1="256.0" y1="166.0" x2="256.0" y2="116.0" stroke="#E8A33D" stroke-width="8"/>
+<line x1="301.0" y1="178.05771365940052" x2="326.0" y2="134.75644347017857" stroke="#E8A33D" stroke-width="8"/>
+<line x1="333.9422863405995" y1="211.0" x2="377.2435565298214" y2="186.0" stroke="#E8A33D" stroke-width="8"/>
+<line x1="346.0" y1="256.0" x2="396.0" y2="256.0" stroke="#E8A33D" stroke-width="8"/>
+<line x1="333.9422863405995" y1="301.0" x2="377.24355652982143" y2="326.0" stroke="#E8A33D" stroke-width="8"/>
+<line x1="301.0" y1="333.9422863405995" x2="326.0" y2="377.24355652982143" stroke="#E8A33D" stroke-width="8"/>
+<line x1="256.0" y1="346.0" x2="256.0" y2="396.0" stroke="#E8A33D" stroke-width="8"/>
+<line x1="211.00000000000003" y1="333.9422863405995" x2="186.00000000000006" y2="377.24355652982143" stroke="#E8A33D" stroke-width="8"/>
+<line x1="178.05771365940055" y1="301.00000000000006" x2="134.75644347017862" y2="326.00000000000006" stroke="#E8A33D" stroke-width="8"/>
+<line x1="166.0" y1="256.0" x2="116.0" y2="256.0" stroke="#E8A33D" stroke-width="8"/>
+<line x1="178.05771365940052" y1="211.0" x2="134.7564434701786" y2="186.0" stroke="#E8A33D" stroke-width="8"/>
+<line x1="210.99999999999994" y1="178.05771365940055" x2="185.99999999999994" y2="134.75644347017862" stroke="#E8A33D" stroke-width="8"/>
+</g>
+</svg>

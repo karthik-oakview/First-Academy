@@ -1,0 +1,25 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="#1E2A38" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<rect x="110" y="190" width="292" height="130" rx="20" fill="#DBF2ED" stroke="#1E2A38" stroke-width="9"/>
+<circle cx="180" cy="255" r="40" fill="#B9C4CE" stroke="#1E2A38" stroke-width="9"/>
+<circle cx="332" cy="255" r="40" fill="#B9C4CE" stroke="#1E2A38" stroke-width="9"/>
+<line x1="180" y1="255" x2="214.0" y2="255.0" stroke="#1E2A38" stroke-width="5"/>
+<line x1="180" y1="255" x2="204.0416305603426" y2="279.04163056034264" stroke="#1E2A38" stroke-width="5"/>
+<line x1="180" y1="255" x2="180.0" y2="289.0" stroke="#1E2A38" stroke-width="5"/>
+<line x1="180" y1="255" x2="155.9583694396574" y2="279.04163056034264" stroke="#1E2A38" stroke-width="5"/>
+<line x1="180" y1="255" x2="146.0" y2="255.0" stroke="#1E2A38" stroke-width="5"/>
+<line x1="180" y1="255" x2="155.9583694396574" y2="230.9583694396574" stroke="#1E2A38" stroke-width="5"/>
+<line x1="180" y1="255" x2="180.0" y2="221.0" stroke="#1E2A38" stroke-width="5"/>
+<line x1="180" y1="255" x2="204.0416305603426" y2="230.9583694396574" stroke="#1E2A38" stroke-width="5"/>
+<line x1="332" y1="255" x2="366.0" y2="255.0" stroke="#1E2A38" stroke-width="5"/>
+<line x1="332" y1="255" x2="356.04163056034264" y2="279.04163056034264" stroke="#1E2A38" stroke-width="5"/>
+<line x1="332" y1="255" x2="332.0" y2="289.0" stroke="#1E2A38" stroke-width="5"/>
+<line x1="332" y1="255" x2="307.95836943965736" y2="279.04163056034264" stroke="#1E2A38" stroke-width="5"/>
+<line x1="332" y1="255" x2="298.0" y2="255.0" stroke="#1E2A38" stroke-width="5"/>
+<line x1="332" y1="255" x2="307.95836943965736" y2="230.9583694396574" stroke="#1E2A38" stroke-width="5"/>
+<line x1="332" y1="255" x2="332.0" y2="221.0" stroke="#1E2A38" stroke-width="5"/>
+<line x1="332" y1="255" x2="356.0416305603426" y2="230.9583694396574" stroke="#1E2A38" stroke-width="5"/>
+<path d="M 256 345 L 256 400" fill="none" stroke="#3FA796" stroke-width="12" />
+<polygon points="230,385 282,385 256,415" fill="#3FA796" stroke="none" stroke-width="9"/>
+</g>
+</svg>

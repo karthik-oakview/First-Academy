@@ -1,0 +1,19 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="#1E2A38" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<rect x="160" y="160" width="192" height="192" rx="16" fill="#FDECD1" stroke="#1E2A38" stroke-width="9"/>
+<line x1="190" y1="160" x2="190" y2="145" stroke="#1E2A38" stroke-width="6"/>
+<line x1="190" y1="352" x2="190" y2="367" stroke="#1E2A38" stroke-width="6"/>
+<line x1="234" y1="160" x2="234" y2="145" stroke="#1E2A38" stroke-width="6"/>
+<line x1="234" y1="352" x2="234" y2="367" stroke="#1E2A38" stroke-width="6"/>
+<line x1="278" y1="160" x2="278" y2="145" stroke="#1E2A38" stroke-width="6"/>
+<line x1="278" y1="352" x2="278" y2="367" stroke="#1E2A38" stroke-width="6"/>
+<line x1="322" y1="160" x2="322" y2="145" stroke="#1E2A38" stroke-width="6"/>
+<line x1="322" y1="352" x2="322" y2="367" stroke="#1E2A38" stroke-width="6"/>
+<line x1="256" y1="256" x2="336" y2="256" stroke="#E8A33D" stroke-width="10"/>
+<path d="M 336 256 l -14 -8 M 336 256 l -14 8" fill="none" stroke="#E8A33D" stroke-width="10" />
+<line x1="256" y1="256" x2="256" y2="176" stroke="#E8A33D" stroke-width="10"/>
+<path d="M 256 176 l -8 14 M 256 176 l 8 14" fill="none" stroke="#E8A33D" stroke-width="10" />
+<line x1="256" y1="256" x2="200" y2="312" stroke="#E8A33D" stroke-width="10"/>
+<path d="M 200 312 l 18 -2 M 200 312 l 2 -18" fill="none" stroke="#E8A33D" stroke-width="10" />
+</g>
+</svg>

@@ -1,0 +1,16 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="#1E2A38" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<polygon points="180,360 332,360 300,180 212,180" fill="#DCE6EE" stroke="#1E2A38" stroke-width="9"/>
+<line x1="180" y1="360" x2="332" y2="360" stroke="#1E2A38" stroke-width="9"/>
+<line x1="200" y1="178" x2="190" y2="150" stroke="#1E2A38" stroke-width="9"/>
+<line x1="220" y1="178" x2="210" y2="150" stroke="#1E2A38" stroke-width="9"/>
+<line x1="240" y1="178" x2="230" y2="150" stroke="#1E2A38" stroke-width="9"/>
+<line x1="260" y1="178" x2="250" y2="150" stroke="#1E2A38" stroke-width="9"/>
+<line x1="280" y1="178" x2="270" y2="150" stroke="#1E2A38" stroke-width="9"/>
+<line x1="300" y1="178" x2="290" y2="150" stroke="#1E2A38" stroke-width="9"/>
+<line x1="320" y1="178" x2="310" y2="150" stroke="#1E2A38" stroke-width="9"/>
+<path d="M 200 178 L 190 150 M 332 178 L 322 150" fill="none" stroke="#1E2A38" stroke-width="9" />
+<rect x="236" y="90" width="40" height="95" rx="6" fill="#B9C4CE" stroke="#1E2A38" stroke-width="9"/>
+<line x1="212" y1="180" x2="332" y2="180" stroke="#1E2A38" stroke-width="9"/>
+</g>
+</svg>

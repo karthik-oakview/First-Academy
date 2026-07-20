@@ -1,0 +1,15 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="#1E2A38" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="256" cy="256" r="150" fill="#DCE6EE" stroke="#1E2A38" stroke-width="9"/>
+<circle cx="256" cy="256" r="50" fill="#B9C4CE" stroke="#1E2A38" stroke-width="9"/>
+<path d="M 234.0 106.0 L 278.0 106.0" fill="none" stroke="#5C7A99" stroke-width="16" />
+<path d="M 335.6 127.0 L 369.3 155.2" fill="none" stroke="#5C7A99" stroke-width="16" />
+<path d="M 399.9 208.3 L 407.5 251.6" fill="none" stroke="#5C7A99" stroke-width="16" />
+<path d="M 396.9 311.9 L 374.9 350.1" fill="none" stroke="#5C7A99" stroke-width="16" />
+<path d="M 328.0 389.4 L 286.6 404.5" fill="none" stroke="#5C7A99" stroke-width="16" />
+<path d="M 225.4 404.5 L 184.0 389.4" fill="none" stroke="#5C7A99" stroke-width="16" />
+<path d="M 137.1 350.1 L 115.1 311.9" fill="none" stroke="#5C7A99" stroke-width="16" />
+<path d="M 104.5 251.6 L 112.1 208.3" fill="none" stroke="#5C7A99" stroke-width="16" />
+<path d="M 142.7 155.2 L 176.4 127.0" fill="none" stroke="#5C7A99" stroke-width="16" />
+</g>
+</svg>

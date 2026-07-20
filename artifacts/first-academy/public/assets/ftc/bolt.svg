@@ -1,0 +1,12 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="#1E2A38" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<polygon points="256.0,70.0 316.6217782649107,105.0 316.6217782649107,175.0 256.0,210.0 195.3782217350893,175.00000000000003 195.3782217350893,105.0" fill="#B9C4CE" stroke="#1E2A38" stroke-width="9"/>
+<rect x="226" y="195" width="60" height="200" rx="0" fill="#DCE6EE" stroke="#1E2A38" stroke-width="9"/>
+<line x1="226" y1="210" x2="286" y2="210" stroke="#1E2A38" stroke-width="6"/>
+<line x1="226" y1="240" x2="286" y2="240" stroke="#1E2A38" stroke-width="6"/>
+<line x1="226" y1="270" x2="286" y2="270" stroke="#1E2A38" stroke-width="6"/>
+<line x1="226" y1="300" x2="286" y2="300" stroke="#1E2A38" stroke-width="6"/>
+<line x1="226" y1="330" x2="286" y2="330" stroke="#1E2A38" stroke-width="6"/>
+<line x1="226" y1="360" x2="286" y2="360" stroke="#1E2A38" stroke-width="6"/>
+</g>
+</svg>

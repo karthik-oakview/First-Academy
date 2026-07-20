@@ -1,0 +1,14 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="#1E2A38" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<path d="M 81 256 A 175 175 0 1 0 431 256 A 175 175 0 1 0 81 256 Z M 151 256 A 105 105 0 1 1 361 256 A 105 105 0 1 1 151 256 Z" fill="#DCE6EE" stroke="#1E2A38" stroke-width="9" fill-rule="evenodd"/>
+<circle cx="256.0" cy="116.0" r="20" fill="#B9C4CE" stroke="#1E2A38" stroke-width="9"/>
+<circle cx="354.99494936611666" cy="157.00505063388334" r="20" fill="#B9C4CE" stroke="#1E2A38" stroke-width="9"/>
+<circle cx="396.0" cy="256.0" r="20" fill="#B9C4CE" stroke="#1E2A38" stroke-width="9"/>
+<circle cx="354.99494936611666" cy="354.99494936611666" r="20" fill="#B9C4CE" stroke="#1E2A38" stroke-width="9"/>
+<circle cx="256.0" cy="396.0" r="20" fill="#B9C4CE" stroke="#1E2A38" stroke-width="9"/>
+<circle cx="157.00505063388334" cy="354.99494936611666" r="20" fill="#B9C4CE" stroke="#1E2A38" stroke-width="9"/>
+<circle cx="116.0" cy="256.0" r="20" fill="#B9C4CE" stroke="#1E2A38" stroke-width="9"/>
+<circle cx="157.00505063388334" cy="157.00505063388337" r="20" fill="#B9C4CE" stroke="#1E2A38" stroke-width="9"/>
+<circle cx="256" cy="256" r="55" fill="none" stroke="#1E2A38" stroke-width="6"/>
+</g>
+</svg>
