@@ -1,0 +1,257 @@
+This is an incremental lesson update.
+
+Copy CAD Academy Lesson C2 and create Lesson C3.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT rename or move files.
+
+Do NOT modify shared components.
+
+Reuse everything that already exists:
+
+- Lesson template
+- Navigation
+- Progress tracking
+- XP system
+- Badge system
+- Quiz engine
+- Review Answers
+- Mission Challenge
+- Existing score cards
+- localStorage
+
+Generate only the minimum code required.
+
+Only replace the lesson content below.
+
+--------------------------------------------------
+
+Academy:
+CAD Academy
+
+Lesson:
+C3
+
+Title:
+Parts & Features – From Sketch to 3D Model
+
+Reward:
+100 XP
+
+Badge:
+Part Designer
+
+Unlock:
+CAD Academy C4
+
+Estimated Time:
+20–25 minutes
+
+--------------------------------------------------
+
+Lesson Theme
+
+Continue the semester-long design project.
+
+Students transform the FTC arm mounting bracket sketch from C2 into a finished 3D part using common CAD features.
+
+Focus on engineering concepts, not software-specific commands.
+
+--------------------------------------------------
+
+Lesson Goal
+
+Teach students:
+
+• What a CAD part is
+
+• How sketches become 3D models
+
+• Common CAD features
+
+• Why feature order matters
+
+--------------------------------------------------
+
+Activity 1 – From 2D to 3D
+
+Show the progression:
+
+Sketch
+
+↓
+
+3D Part
+
+Students identify how a flat sketch becomes a physical component.
+
+Explain the concept of creating solid geometry from sketches.
+
+--------------------------------------------------
+
+Activity 2 – Identify the Feature
+
+Present common CAD features.
+
+Examples:
+
+• Extrude
+
+• Cut
+
+• Hole
+
+• Fillet
+
+• Chamfer
+
+• Mirror
+
+Students match each feature to its purpose.
+
+Provide immediate explanations.
+
+--------------------------------------------------
+
+Activity 3 – Choose the Best Feature
+
+Present FTC design situations.
+
+Examples:
+
+Add thickness to a bracket.
+
+Create a mounting hole.
+
+Remove excess material.
+
+Round a sharp edge.
+
+Duplicate a symmetrical feature.
+
+Students choose the correct CAD feature.
+
+Explain why.
+
+--------------------------------------------------
+
+Activity 4 – Complete the Bracket
+
+Students build the simplified FTC arm bracket by selecting the correct sequence of features.
+
+Example sequence:
+
+Sketch
+
+Extrude
+
+Hole
+
+Fillet
+
+Display:
+
+• Part Accuracy Score
+
+• Feature Sequence Score
+
+• Manufacturing Readiness
+
+Reuse the existing score card.
+
+--------------------------------------------------
+
+Mission Challenge
+
+Reuse the existing Mission Challenge.
+
+Scenario:
+
+Your team's arm bracket is almost complete.
+
+Apply the correct CAD features to prepare it for manufacturing.
+
+Students choose the appropriate features in the proper order.
+
+Display:
+
+• Design Score
+
+• Manufacturing Score
+
+• Part Completion
+
+Reuse existing score cards.
+
+--------------------------------------------------
+
+Knowledge Check
+
+Replace with questions covering:
+
+• CAD parts
+
+• Features
+
+• Feature order
+
+• Engineering intent
+
+--------------------------------------------------
+
+Final Quiz
+
+Create five multiple-choice questions covering:
+
+• Extrude
+
+• Cut
+
+• Hole
+
+• Fillet
+
+• Chamfer
+
+• Mirror
+
+Reuse the existing quiz engine.
+
+--------------------------------------------------
+
+Completion
+
+Award:
+
+100 XP
+
+Part Designer Badge
+
+Unlock CAD Academy C4
+
+--------------------------------------------------
+
+FTC Connection
+
+Explain that FTC teams often create custom brackets, spacers, and adapters in CAD before machining or 3D printing them.
+
+Choosing the correct features makes models easier to modify and manufacture.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students should be able to:
+
+• Explain how a sketch becomes a 3D part.
+
+• Identify common CAD features.
+
+• Select the appropriate feature for a design task.
+
+• Understand why feature order affects the final model.
+
+• Complete a simple FTC bracket design using engineering reasoning.

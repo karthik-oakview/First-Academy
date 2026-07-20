@@ -897,6 +897,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-048',
+    title: 'Parts & Features – From Sketch to 3D Model',
+    description:
+      'Transform the fully constrained arm bracket sketch into a finished 3D part. ' +
+      'Learn the six core CAD features, choose the right feature for each design task, ' +
+      'and build the bracket in the correct feature sequence.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'CAD',
+    objectives: [
+      { id: 1, label: 'Explain how a sketch becomes a 3D solid through Extrude' },
+      { id: 2, label: 'Match all six CAD features (Extrude, Cut, Hole, Fillet, Chamfer, Mirror) to their purpose' },
+      { id: 3, label: 'Select the correct CAD feature for five FTC bracket design tasks' },
+      { id: 4, label: 'Arrange the bracket feature sequence (Sketch → Extrude → Hole → Fillet) in the correct order' },
+      { id: 5, label: 'Pass the 5-question knowledge check with 80% or higher' },
+    ],
+  },
+  {
     id: 'MSN-047',
     title: 'Sketches & Constraints – The Foundation of Every CAD Model',
     description:
