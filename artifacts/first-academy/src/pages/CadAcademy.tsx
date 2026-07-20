@@ -22,7 +22,7 @@ const stagger: Variants = {
 };
 
 // All missions that belong to the CAD track, in display order
-const CAD_IDS_ORDERED = ['MSN-046'];
+const CAD_IDS_ORDERED = ['MSN-046', 'MSN-047'];
 
 export default function CadAcademy() {
   const [, navigate] = useLocation();

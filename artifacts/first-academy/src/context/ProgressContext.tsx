@@ -75,7 +75,8 @@ export const BADGE_CATALOG: Record<string, Badge> = {
   'e8-electrical-inspector':     { id: 'e8-electrical-inspector',     label: 'Electrical Inspector',           icon: '🔎' },
   'e9-electrical-systems-designer': { id: 'e9-electrical-systems-designer', label: 'Electrical Systems Designer', icon: '⚡' },
   'master-electrical-engineer':     { id: 'master-electrical-engineer',     label: 'Master Electrical Engineer',  icon: '🏆' },
-  'cad-explorer': { id: 'cad-explorer', label: 'CAD Explorer', icon: '📐' },
+  'cad-explorer':   { id: 'cad-explorer',   label: 'CAD Explorer',   icon: '📐' },
+  'sketch-master':  { id: 'sketch-master',  label: 'Sketch Master',  icon: '✏️' },
 };
 
 /** Badges awarded when a mission is completed */
@@ -125,6 +126,7 @@ export const MISSION_BADGES: Record<string, string[]> = {
   'MSN-042': ['e9-electrical-systems-designer'],
   'MSN-043': ['master-electrical-engineer'],
   'MSN-046': ['cad-explorer'],
+  'MSN-047': ['sketch-master'],
 };
 
 /** Which mission each mission unlocks on completion */
@@ -164,6 +166,7 @@ const MISSION_UNLOCKS: Record<string, string> = {
   'MSN-042': 'MSN-043',
   // CAD track — standalone academy; each lesson unlocks the next
   'MSN-046': 'MSN-047',
+  'MSN-047': 'MSN-048',
   // Mechanical track — standalone academy; each lesson unlocks the next
   'MSN-024': 'MSN-025',
   'MSN-025': 'MSN-026',

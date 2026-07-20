@@ -1,0 +1,233 @@
+IMPORTANT
+
+This is an incremental lesson update.
+
+Copy CAD Academy Lesson C1 and create Lesson C2.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT rename or move files.
+
+Do NOT modify shared components.
+
+Reuse everything that already exists:
+
+- Lesson template
+- Navigation
+- Progress tracking
+- XP system
+- Badge system
+- Quiz engine
+- Review Answers
+- Mission Challenge
+- Existing score cards
+- localStorage
+
+Generate only the minimum code required.
+
+Only replace the lesson content below.
+
+--------------------------------------------------
+
+Academy:
+CAD Academy
+
+Lesson:
+C2
+
+Title:
+Sketches & Constraints – The Foundation of Every CAD Model
+
+Reward:
+100 XP
+
+Badge:
+Sketch Master
+
+Unlock:
+CAD Academy C3
+
+Estimated Time:
+20–25 minutes
+
+--------------------------------------------------
+
+Lesson Theme
+
+Continue the semester-long design project.
+
+Students begin designing an FTC arm mounting bracket by creating its first sketch.
+
+No actual CAD software is required.
+
+Focus on engineering concepts.
+
+--------------------------------------------------
+
+Lesson Goal
+
+Teach students:
+
+• What a sketch is
+
+• Why sketches are important
+
+• Basic dimensions
+
+• Constraints
+
+• Fully constrained vs under-constrained sketches
+
+--------------------------------------------------
+
+Activity 1 – Start with a Sketch
+
+Present several examples.
+
+Students identify which drawing is a proper engineering sketch.
+
+Explain why engineers always begin with accurate sketches.
+
+--------------------------------------------------
+
+Activity 2 – Add Constraints
+
+Present simple sketch examples.
+
+Students choose the correct constraint.
+
+Examples:
+
+• Horizontal
+
+• Vertical
+
+• Parallel
+
+• Perpendicular
+
+• Equal
+
+• Coincident
+
+Provide immediate explanations.
+
+--------------------------------------------------
+
+Activity 3 – Fully Constrained?
+
+Show several sketches.
+
+Students decide whether each sketch is:
+
+• Fully Constrained
+
+• Under-Constrained
+
+• Over-Constrained
+
+Explain the reasoning.
+
+--------------------------------------------------
+
+Activity 4 – Complete the Bracket Sketch
+
+Students add missing dimensions and constraints to complete a simplified FTC arm bracket sketch.
+
+Display a Sketch Quality Score using the existing score card.
+
+--------------------------------------------------
+
+Mission Challenge
+
+Reuse the existing Mission Challenge.
+
+Scenario:
+
+Your team is preparing the first CAD sketch for a new arm bracket.
+
+Students must:
+
+• Add required dimensions.
+
+• Apply correct constraints.
+
+• Verify the sketch is fully constrained.
+
+Display:
+
+• Accuracy Score
+
+• Constraint Score
+
+• Design Readiness
+
+Reuse the existing score card.
+
+--------------------------------------------------
+
+Knowledge Check
+
+Replace with questions covering:
+
+• Sketches
+
+• Dimensions
+
+• Constraints
+
+• Fully constrained sketches
+
+--------------------------------------------------
+
+Final Quiz
+
+Create five multiple-choice questions covering:
+
+• Sketch purpose
+
+• Constraints
+
+• Dimensions
+
+• Fully constrained sketches
+
+• Engineering accuracy
+
+Reuse the existing quiz engine.
+
+--------------------------------------------------
+
+Completion
+
+Award:
+
+100 XP
+
+Sketch Master Badge
+
+Unlock CAD Academy C3
+
+--------------------------------------------------
+
+FTC Connection
+
+Explain that nearly every FTC part begins as a properly constrained sketch.
+
+Accurate sketches reduce manufacturing errors and make future design changes easier.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students should be able to:
+
+• Explain what a CAD sketch is.
+
+• Identify common sketch constraints.
+
+• Recognize fully constrained sketches.
+
+• Understand why accurate sketches are the foundation of good engineering.

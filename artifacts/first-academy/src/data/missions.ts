@@ -897,6 +897,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-047',
+    title: 'Sketches & Constraints – The Foundation of Every CAD Model',
+    description:
+      'Learn why every FTC part starts as a properly constrained 2D sketch. ' +
+      'Master the six essential sketch constraints, understand fully vs under-constrained sketches, ' +
+      'and complete the arm mounting bracket sketch for your team\'s robot.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'CAD',
+    objectives: [
+      { id: 1, label: 'Identify the properties of a proper engineering sketch' },
+      { id: 2, label: 'Match all six sketch constraints to what they enforce' },
+      { id: 3, label: 'Determine whether a sketch is fully constrained, under-constrained, or over-constrained' },
+      { id: 4, label: 'Review the completed FTC arm bracket sketch with a 100% quality score' },
+      { id: 5, label: 'Pass the 5-question knowledge check with 80% or higher' },
+    ],
+  },
+  {
     id: 'MSN-046',
     title: 'Introduction to CAD & Design Thinking',
     description:
