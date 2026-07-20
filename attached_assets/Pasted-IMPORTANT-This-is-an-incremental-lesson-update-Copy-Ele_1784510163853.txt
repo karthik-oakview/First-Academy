@@ -1,0 +1,287 @@
+IMPORTANT
+
+This is an incremental lesson update.
+
+Copy Electrical Academy Lesson E9 and create Lesson E10.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT rename or move files.
+
+Do NOT modify shared components.
+
+Reuse everything that already exists, including:
+
+- Lesson template
+- Navigation
+- Progress tracking
+- XP system
+- Badge system
+- Quiz engine
+- Review Answers
+- Mission Challenge component
+- Existing animations
+- Existing score cards
+- Certificate system
+- localStorage
+
+Generate the minimum amount of new code required.
+
+Only replace the lesson content described below.
+
+--------------------------------------------------
+
+Academy:
+Electrical Academy
+
+Lesson:
+E10
+
+Title:
+Electrical Academy Final Challenge
+
+Reward:
+500 XP
+
+Badge:
+Master Electrical Engineer
+
+Completion:
+Electrical Academy Certificate
+
+Estimated Time:
+30–40 minutes
+
+--------------------------------------------------
+
+Overview
+
+This is NOT a teaching lesson.
+
+It is the Electrical Academy certification assessment.
+
+Students must demonstrate the knowledge and skills learned in E1–E9.
+
+--------------------------------------------------
+
+Challenge 1 – Electrical Inspection
+
+Present a robot with 8–10 electrical issues.
+
+Examples:
+
+• Loose battery connector
+
+• Unsecured battery
+
+• Motor cable unplugged
+
+• Servo in incorrect port
+
+• Sensor disconnected
+
+• Damaged wire insulation
+
+• Cable rubbing a moving mechanism
+
+• Loose Control Hub mounting
+
+Students identify all issues.
+
+Display:
+
+• Inspection Score
+
+• Issues Found
+
+• Issues Missed
+
+--------------------------------------------------
+
+Challenge 2 – Troubleshoot the Robot
+
+Present realistic FTC match scenarios.
+
+Examples:
+
+• Robot will not power on.
+
+• Driver Hub won't connect.
+
+• One motor does not respond.
+
+• Servo jitters.
+
+• Distance sensor reports no readings.
+
+Students identify the most likely cause and the best corrective action.
+
+Provide immediate feedback.
+
+--------------------------------------------------
+
+Challenge 3 – Design Review
+
+Present a complete FTC electrical layout.
+
+Students improve the design by making decisions about:
+
+• Battery placement
+
+• Control Hub location
+
+• Cable routing
+
+• Sensor placement
+
+• Service access
+
+Display:
+
+• Reliability Score
+
+• Serviceability Score
+
+• Safety Score
+
+• Competition Readiness
+
+Reuse the existing score card style.
+
+--------------------------------------------------
+
+Challenge 4 – Match Readiness
+
+Reuse the existing Mission Challenge component.
+
+Scenario:
+
+"The robot is queued for its elimination match."
+
+Students complete a final electrical readiness check.
+
+Tasks include:
+
+• Verify battery charge
+
+• Check battery connection
+
+• Inspect wiring
+
+• Verify motor connections
+
+• Verify servo connections
+
+• Test sensors
+
+• Confirm Driver Hub communication
+
+Display:
+
+• Electrical Readiness Score
+
+• Problems Found
+
+• Competition Ready Percentage
+
+--------------------------------------------------
+
+Final Certification Exam
+
+Reuse the existing quiz engine.
+
+Create 15 multiple-choice questions covering:
+
+• Electrical safety
+
+• Control Hub
+
+• Driver Hub
+
+• Motors
+
+• Servos
+
+• Sensors
+
+• Wiring
+
+• Battery management
+
+• Troubleshooting
+
+• Electrical inspections
+
+• Electrical system design
+
+Passing Score:
+
+80%
+
+If the student does not pass:
+
+Allow unlimited retries.
+
+Save the highest score.
+
+--------------------------------------------------
+
+Completion
+
+If the student passes:
+
+Award:
+
+🏆 Electrical Academy Certificate
+
+⚡ Master Electrical Engineer Badge
+
+⭐ 500 XP
+
+Display a celebration screen showing:
+
+• Electrical Lessons Completed
+
+• Final Exam Score
+
+• Total Electrical XP
+
+• Electrical Badges Earned
+
+• Certificate Button
+
+Reuse the existing certificate system.
+
+Do NOT create a new certificate framework.
+
+--------------------------------------------------
+
+FTC Connection
+
+Explain that reliable electrical systems are essential for successful FTC robots.
+
+The best teams combine strong electrical design, careful inspections, and systematic troubleshooting to keep their robots performing consistently throughout an event.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students earning the Electrical Academy Certificate should be able to:
+
+• Explain electrical power flow in an FTC robot.
+
+• Identify major electrical components.
+
+• Connect motors, servos, and sensors correctly.
+
+• Practice safe electrical procedures.
+
+• Diagnose common electrical failures.
+
+• Perform a complete electrical inspection.
+
+• Design a reliable electrical system.
+
+• Prepare an FTC robot for competition with confidence.

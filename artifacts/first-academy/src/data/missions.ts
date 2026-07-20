@@ -819,6 +819,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-043',
+    title: 'Electrical Academy Final Challenge',
+    description:
+      'The Electrical Academy certification assessment. Demonstrate everything you learned in E1–E9: ' +
+      'inspect a competition robot, troubleshoot electrical failures, improve an electrical design, ' +
+      'complete a match readiness check, and pass the 15-question final exam.',
+    xp: 500,
+    difficulty: 'Intermediate',
+    estimatedTime: '30-40 min',
+    status: 'locked',
+    category: 'Electrical',
+    objectives: [
+      { id: 1, label: 'Identify 8 electrical problems on a competition robot' },
+      { id: 2, label: 'Diagnose 5 FTC electrical failure modes from symptoms' },
+      { id: 3, label: 'Make 5 electrical design decisions for the championship rebuild' },
+      { id: 4, label: 'Complete the elimination match electrical readiness check' },
+      { id: 5, label: 'Pass the 15-question certification exam with 80% or higher' },
+    ],
+  },
+  {
     id: 'MSN-042',
     title: 'Electrical System Design – Engineer for Reliability',
     description:

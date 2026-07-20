@@ -14,8 +14,9 @@ description: Complete list of Electrical Academy lessons, IDs, badge keys, and u
 | MSN-040 | E7 — Electrical Troubleshooting – Think Like a Pit Technician | `e7-electrical-troubleshooter` |
 | MSN-041 | E8 — Electrical Reliability & Inspection | `e8-electrical-inspector` |
 | MSN-042 | E9 — Electrical System Design – Engineer for Reliability | `e9-electrical-systems-designer` |
+| MSN-043 | E10 — Electrical Academy Final Challenge | `master-electrical-engineer` |
 
-Unlock chain: MSN-034 → 035 → 036 → 037 → 038 → 039 → 040 → 041 → 042. Next lesson is **E10 = MSN-043**.
+Unlock chain: MSN-034 → 035 → 036 → 037 → 038 → 039 → 040 → 041 → 042 → 043. **Electrical Academy is complete (E1–E10).**
 
 **Why badge keys are prefixed (e4-, e5-, e6-):** `sensor-specialist` already exists on MSN-020 (Programming track); prefixing avoids BADGE_CATALOG key collision.
 
