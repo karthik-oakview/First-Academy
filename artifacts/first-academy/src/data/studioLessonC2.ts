@@ -127,38 +127,20 @@ export const STUDIO_LESSON_C2: StudioLesson = {
         'relate to each other. Match each constraint name to what it enforces in the sketch.',
       variableMatch: {
         pairs: [
-          {
-            label: 'Horizontal',
-            value: 'Forces a line to be exactly parallel to the X-axis — 0° regardless of how the sketch was drawn',
-          },
-          {
-            label: 'Vertical',
-            value: 'Forces a line to be exactly parallel to the Y-axis — 90° regardless of how the sketch was drawn',
-          },
-          {
-            label: 'Parallel',
-            value: 'Forces two lines to always point in the same direction — they will never intersect no matter how the sketch changes',
-          },
-          {
-            label: 'Perpendicular',
-            value: 'Forces two lines to meet at exactly 90° — the most common constraint for rectangular bracket geometry',
-          },
-          {
-            label: 'Equal',
-            value: 'Forces two lines or arcs to always have the same length or radius — changing one automatically updates the other',
-          },
-          {
-            label: 'Coincident',
-            value: 'Forces a point to sit exactly on another point or on a line — used to connect lines at corners without leaving gaps',
-          },
+          { varId: 'horizontal',    varName: 'Horizontal',    valueId: 'val-h' },
+          { varId: 'vertical',      varName: 'Vertical',      valueId: 'val-v' },
+          { varId: 'parallel',      varName: 'Parallel',      valueId: 'val-par' },
+          { varId: 'perpendicular', varName: 'Perpendicular', valueId: 'val-perp' },
+          { varId: 'equal',         varName: 'Equal',         valueId: 'val-eq' },
+          { varId: 'coincident',    varName: 'Coincident',    valueId: 'val-co' },
         ],
         values: [
-          'Forces a line to be exactly parallel to the X-axis — 0° regardless of how the sketch was drawn',
-          'Forces a line to be exactly parallel to the Y-axis — 90° regardless of how the sketch was drawn',
-          'Forces two lines to always point in the same direction — they will never intersect no matter how the sketch changes',
-          'Forces two lines to meet at exactly 90° — the most common constraint for rectangular bracket geometry',
-          'Forces two lines or arcs to always have the same length or radius — changing one automatically updates the other',
-          'Forces a point to sit exactly on another point or on a line — used to connect lines at corners without leaving gaps',
+          { id: 'val-h',    display: 'Locks line to 0° — parallel to X-axis' },
+          { id: 'val-v',    display: 'Locks line to 90° — parallel to Y-axis' },
+          { id: 'val-par',  display: 'Two lines always point the same direction' },
+          { id: 'val-perp', display: 'Two lines always meet at exactly 90°' },
+          { id: 'val-eq',   display: 'Two lines/arcs always share the same length or radius' },
+          { id: 'val-co',   display: 'A point sits exactly on another point or line' },
         ],
       },
       hint:
