@@ -16,7 +16,7 @@ import { missions } from '@/data/missions';
 import { useProgress, BADGE_CATALOG, MISSION_BADGES } from '@/context/ProgressContext';
 
 // Mission IDs that belong to the Rookie Academy hub
-const ROOKIE_IDS = new Set(['MSN-001', 'MSN-002', 'MSN-003', 'MSN-004', 'MSN-005']);
+const ROOKIE_IDS = new Set(['MSN-001', 'MSN-002', 'MSN-003', 'MSN-004']);
 
 // Mission IDs that belong to the Programming Academy hub
 const PROGRAMMING_IDS = new Set(['MSN-006', 'MSN-007', 'MSN-008', 'MSN-009', 'MSN-010', 'MSN-011', 'MSN-012', 'MSN-013', 'MSN-014', 'MSN-015', 'MSN-016', 'MSN-017', 'MSN-018', 'MSN-019', 'MSN-020', 'MSN-021', 'MSN-022', 'MSN-023']);
@@ -94,8 +94,9 @@ export default function MissionControl() {
 
   // ── Programming Academy stats ────────────────────────────────────────────────
   const programmingMissions = missions.filter(m => PROGRAMMING_IDS.has(m.id));
-  const progCompleted = programmingMissions.filter(m => completedMissions.includes(m.id)).length;
-  const progTotal     = programmingMissions.length;
+  const progLessons   = programmingMissions.filter(m => m.id !== 'MSN-006');
+  const progCompleted = progLessons.filter(m => completedMissions.includes(m.id)).length;
+  const progTotal     = progLessons.length;
   const progXP        = programmingMissions.reduce((s, m) => s + m.xp, 0);
   const progUnlocked  = programmingMissions.some(m => getMissionStatus(m.id) !== 'locked');
   const progAllDone   = progCompleted === progTotal;
@@ -506,7 +507,7 @@ export default function MissionControl() {
 
                       {/* Individual mission links */}
                       <div className="flex flex-col gap-1.5 pl-1">
-                        {rookieMissions.map((rm) => {
+                        {rookieMissions.map((rm, i) => {
                           const s = getMissionStatus(rm.id);
                           return (
                             <button
@@ -527,7 +528,7 @@ export default function MissionControl() {
                                 s !== 'locked'    ? 'text-primary/80 group-hover:text-primary' :
                                                     'text-muted-foreground/35'
                               }`}>
-                                {rm.title}
+                                R{i + 1} — {rm.title}
                               </span>
                               <span className="font-mono text-[10px] text-muted-foreground/30">· {rm.xp} XP</span>
                               {s !== 'locked' && s !== 'completed' && (
@@ -596,7 +597,7 @@ export default function MissionControl() {
                       </div>
 
                       <div className="flex flex-col gap-1.5 pl-1">
-                        {programmingMissions.filter(pm => pm.id !== 'MSN-006').map((pm, i) => {
+                        {progLessons.map((pm, i) => {
                           const s = getMissionStatus(pm.id);
                           return (
                             <div key={pm.id} className="flex items-center gap-2 font-mono text-xs text-muted-foreground/50">
