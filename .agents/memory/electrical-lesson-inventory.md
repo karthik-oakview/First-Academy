@@ -13,8 +13,9 @@ description: Complete list of Electrical Academy lessons, IDs, badge keys, and u
 | MSN-039 | E6 — Power Distribution & Battery Management | `e6-power-systems-specialist` |
 | MSN-040 | E7 — Electrical Troubleshooting – Think Like a Pit Technician | `e7-electrical-troubleshooter` |
 | MSN-041 | E8 — Electrical Reliability & Inspection | `e8-electrical-inspector` |
+| MSN-042 | E9 — Electrical System Design – Engineer for Reliability | `e9-electrical-systems-designer` |
 
-Unlock chain: MSN-034 → 035 → 036 → 037 → 038 → 039 → 040 → 041. Next lesson is **E9 = MSN-042**.
+Unlock chain: MSN-034 → 035 → 036 → 037 → 038 → 039 → 040 → 041 → 042. Next lesson is **E10 = MSN-043**.
 
 **Why badge keys are prefixed (e4-, e5-, e6-):** `sensor-specialist` already exists on MSN-020 (Programming track); prefixing avoids BADGE_CATALOG key collision.
 

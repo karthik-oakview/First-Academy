@@ -22,7 +22,7 @@ const stagger: Variants = {
 };
 
 // All missions that belong to the Electrical track, in display order
-const ELECTRICAL_IDS = ['MSN-034', 'MSN-035', 'MSN-036', 'MSN-037', 'MSN-038', 'MSN-039', 'MSN-040', 'MSN-041'];
+const ELECTRICAL_IDS = ['MSN-034', 'MSN-035', 'MSN-036', 'MSN-037', 'MSN-038', 'MSN-039', 'MSN-040', 'MSN-041', 'MSN-042'];
 
 export default function ElectricalAcademy() {
   const [, navigate] = useLocation();

@@ -819,6 +819,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-042',
+    title: 'Electrical System Design – Engineer for Reliability',
+    description:
+      'Learn how to design a reliable FTC electrical system by making smart engineering decisions about ' +
+      'component placement, wiring, accessibility, and maintenance. ' +
+      'Covers design trade-offs, layout improvement, and building a system that stays running through an entire competition.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'available',
+    category: 'Electrical',
+    objectives: [
+      { id: 1, label: 'Choose the best placement for six key electrical components' },
+      { id: 2, label: 'Make the correct engineering decision for four design trade-offs' },
+      { id: 3, label: 'Match five layout weaknesses to their correct improvements' },
+      { id: 4, label: 'Build the best electrical system design across five final decisions' },
+      { id: 5, label: 'Pass the five-question knowledge check with 80% or higher' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:

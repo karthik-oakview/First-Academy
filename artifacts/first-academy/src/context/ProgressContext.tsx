@@ -71,6 +71,7 @@ export const BADGE_CATALOG: Record<string, Badge> = {
   'e6-power-systems-specialist': { id: 'e6-power-systems-specialist', label: 'Power Systems Specialist',       icon: '⚡' },
   'e7-electrical-troubleshooter':{ id: 'e7-electrical-troubleshooter', label: 'Electrical Troubleshooter',      icon: '🔍' },
   'e8-electrical-inspector':     { id: 'e8-electrical-inspector',     label: 'Electrical Inspector',           icon: '🔎' },
+  'e9-electrical-systems-designer': { id: 'e9-electrical-systems-designer', label: 'Electrical Systems Designer', icon: '⚡' },
 };
 
 /** Badges awarded when a mission is completed */
@@ -115,6 +116,7 @@ export const MISSION_BADGES: Record<string, string[]> = {
   'MSN-039': ['e6-power-systems-specialist'],
   'MSN-040': ['e7-electrical-troubleshooter'],
   'MSN-041': ['e8-electrical-inspector'],
+  'MSN-042': ['e9-electrical-systems-designer'],
 };
 
 /** Which mission each mission unlocks on completion */
@@ -148,6 +150,7 @@ const MISSION_UNLOCKS: Record<string, string> = {
   'MSN-038': 'MSN-039',
   'MSN-039': 'MSN-040',
   'MSN-040': 'MSN-041',
+  'MSN-041': 'MSN-042',
   // Mechanical track — standalone academy; each lesson unlocks the next
   'MSN-024': 'MSN-025',
   'MSN-025': 'MSN-026',

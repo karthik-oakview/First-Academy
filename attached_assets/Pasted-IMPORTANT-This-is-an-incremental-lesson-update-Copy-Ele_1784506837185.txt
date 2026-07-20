@@ -1,0 +1,244 @@
+IMPORTANT
+
+This is an incremental lesson update.
+
+Copy Electrical Academy Lesson E8 and create Lesson E9.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT rename or move files.
+
+Do NOT modify shared components.
+
+Reuse everything that already exists, including:
+
+- Lesson template
+- Navigation
+- Progress tracking
+- XP system
+- Badge system
+- Quiz engine
+- Review Answers
+- Mission Challenge component
+- Existing animations
+- Existing score cards
+- localStorage
+
+Generate the minimum amount of new code required.
+
+Only replace the lesson content described below.
+
+--------------------------------------------------
+
+Academy:
+Electrical Academy
+
+Lesson:
+E9
+
+Title:
+Electrical System Design – Engineer for Reliability
+
+Reward:
+100 XP
+
+Badge:
+Electrical Systems Designer
+
+Unlock:
+Electrical Academy E10
+
+Estimated Time:
+20–25 minutes
+
+--------------------------------------------------
+
+Lesson Goal
+
+Teach students how to design a reliable FTC electrical system by making smart engineering decisions about component placement, wiring, accessibility, and maintenance.
+
+--------------------------------------------------
+
+Activity 1 – Place the Components
+
+Students choose the best locations for:
+
+• Battery
+
+• Control Hub
+
+• Motor cables
+
+• Servo cables
+
+• Sensors
+
+• Power switch
+
+After each choice, explain the advantages and disadvantages.
+
+--------------------------------------------------
+
+Activity 2 – Design Trade-offs
+
+Present engineering decisions.
+
+Examples:
+
+• Shorter wires vs easier maintenance
+
+• Battery centered vs easier access
+
+• Bundle cables together vs separate signal and power cables
+
+• Secure cables tightly vs allow movement for mechanisms
+
+Students choose the best solution and receive immediate feedback.
+
+--------------------------------------------------
+
+Activity 3 – Improve the Layout
+
+Present a robot with several electrical design weaknesses.
+
+Examples:
+
+• Long unnecessary cable runs
+
+• Battery difficult to replace
+
+• Control Hub hard to access
+
+• Cables crossing moving mechanisms
+
+• Sensor wiring under tension
+
+Students identify improvements.
+
+Explain how each change increases reliability.
+
+--------------------------------------------------
+
+Activity 4 – Build the Best Electrical System
+
+Students make final design choices for a complete FTC robot.
+
+Choose:
+
+• Battery location
+
+• Control Hub location
+
+• Cable routing
+
+• Sensor placement
+
+• Service access
+
+Display a summary showing:
+
+• Reliability
+
+• Ease of Maintenance
+
+• Safety
+
+• Competition Readiness
+
+Reuse the existing score card style.
+
+--------------------------------------------------
+
+Mission Challenge – Electrical Design Review
+
+Reuse the existing Mission Challenge component.
+
+Scenario:
+
+"Your team is preparing a brand-new robot for its first competition."
+
+Students review the complete electrical system and make final improvements before inspection.
+
+Display:
+
+• Design Score
+
+• Reliability Score
+
+• Serviceability Score
+
+• Competition Readiness
+
+Reuse existing score cards.
+
+Do NOT create new infrastructure.
+
+--------------------------------------------------
+
+Knowledge Check
+
+Replace with questions covering:
+
+• Component placement
+
+• Cable routing
+
+• Reliability
+
+• Serviceability
+
+• Electrical design decisions
+
+--------------------------------------------------
+
+Final Quiz
+
+Replace with five questions covering:
+
+• Electrical system design
+
+• Battery placement
+
+• Cable management
+
+• Control Hub location
+
+• Reliability best practices
+
+Reuse the existing quiz engine.
+
+--------------------------------------------------
+
+Completion
+
+Award:
+
+100 XP
+
+Electrical Systems Designer Badge
+
+Unlock Electrical Academy E10
+
+--------------------------------------------------
+
+FTC Connection
+
+Explain that high-performing FTC teams don't just build electrical systems that work—they build systems that are reliable, easy to inspect, quick to repair, and simple to maintain throughout an entire competition.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students should be able to:
+
+• Design a reliable FTC electrical system.
+
+• Make smart component placement decisions.
+
+• Improve cable routing and serviceability.
+
+• Explain how electrical design affects robot reliability.
+
+• Think like an FTC electrical engineer.
