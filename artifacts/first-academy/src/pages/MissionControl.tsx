@@ -24,8 +24,9 @@ const PROGRAMMING_IDS = new Set(['MSN-006', 'MSN-007', 'MSN-008', 'MSN-009', 'MS
 // Mission IDs that belong to the Mechanical Academy hub
 const MECHANICAL_IDS = new Set(['MSN-024', 'MSN-025', 'MSN-026', 'MSN-027', 'MSN-028', 'MSN-029', 'MSN-030', 'MSN-031', 'MSN-032', 'MSN-033']);
 
-// Mission IDs that belong to the Electrical Academy hub
-const ELECTRICAL_IDS = new Set(['MSN-034', 'MSN-035', 'MSN-036', 'MSN-037', 'MSN-038', 'MSN-039', 'MSN-040', 'MSN-041']);
+// Mission IDs that belong to the Electrical Academy hub (ordered E1→E8)
+const ELECTRICAL_IDS_ORDERED = ['MSN-034', 'MSN-035', 'MSN-036', 'MSN-037', 'MSN-038', 'MSN-039', 'MSN-040', 'MSN-041'];
+const ELECTRICAL_IDS = new Set(ELECTRICAL_IDS_ORDERED);
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -109,7 +110,9 @@ export default function MissionControl() {
   const mechEarnedXP  = mechanicalMissions.filter(m => completedMissions.includes(m.id)).reduce((s, m) => s + m.xp, 0);
 
   // ── Electrical Academy stats ─────────────────────────────────────────────────
-  const electricalMissions = missions.filter(m => ELECTRICAL_IDS.has(m.id));
+  const electricalMissions = ELECTRICAL_IDS_ORDERED
+    .map(id => missions.find(m => m.id === id))
+    .filter(Boolean) as typeof missions;
   const elecCompleted = electricalMissions.filter(m => completedMissions.includes(m.id)).length;
   const elecTotal     = electricalMissions.length;
   const elecXP        = electricalMissions.reduce((s, m) => s + m.xp, 0);

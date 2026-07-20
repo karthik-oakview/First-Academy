@@ -761,6 +761,25 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-039',
+    title: 'Power Distribution & Battery Management',
+    description:
+      'Discover how electrical power flows through an FTC robot from battery to motors and sensors. ' +
+      'Learn to evaluate battery health, understand how voltage affects performance, and run a pre-match power system inspection.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'available',
+    category: 'Electrical',
+    objectives: [
+      { id: 1, label: 'Trace the power flow from battery through the Control Hub to motors and sensors' },
+      { id: 2, label: 'Evaluate five battery conditions as Ready, Needs Attention, or Unsafe' },
+      { id: 3, label: 'Identify whether battery problems could explain three field performance issues' },
+      { id: 4, label: 'Determine which robot components require electrical power' },
+      { id: 5, label: 'Pass the five-question knowledge check with 80% or higher' },
+    ],
+  },
+  {
     id: 'MSN-040',
     title: 'Electrical Troubleshooting – Think Like a Pit Technician',
     description:
@@ -796,25 +815,6 @@ export const missions: Mission[] = [
       { id: 2, label: 'Match five hidden electrical problems to their correct explanations' },
       { id: 3, label: 'Arrange the eight-step pre-match inspection checklist in the correct order' },
       { id: 4, label: 'Make the correct reliability decision in four match-day scenarios' },
-      { id: 5, label: 'Pass the five-question knowledge check with 80% or higher' },
-    ],
-  },
-  {
-    id: 'MSN-039',
-    title: 'Power Distribution & Battery Management',
-    description:
-      'Discover how electrical power flows through an FTC robot from battery to motors and sensors. ' +
-      'Learn to evaluate battery health, understand how voltage affects performance, and run a pre-match power system inspection.',
-    xp: 100,
-    difficulty: 'Beginner',
-    estimatedTime: '20-25 min',
-    status: 'available',
-    category: 'Electrical',
-    objectives: [
-      { id: 1, label: 'Trace the power flow from battery through the Control Hub to motors and sensors' },
-      { id: 2, label: 'Evaluate five battery conditions as Ready, Needs Attention, or Unsafe' },
-      { id: 3, label: 'Identify whether battery problems could explain three field performance issues' },
-      { id: 4, label: 'Determine which robot components require electrical power' },
       { id: 5, label: 'Pass the five-question knowledge check with 80% or higher' },
     ],
   },

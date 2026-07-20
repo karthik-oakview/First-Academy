@@ -208,10 +208,18 @@ function load(): LoadResult {
           ...DEFAULT_STATE,
           xp: parsed.xp,
           completedMissions: parsed.completedMissions.filter((v) => typeof v === 'string'),
-          // Always include standalone academy starting points for existing users
+          // Always include standalone academy starting points for existing users.
+          // Also re-derive unlocks from completed missions so that users who
+          // finished a lesson before the next one existed get it unlocked.
           unlockedMissions:  [...new Set([
             ...parsed.unlockedMissions.filter((v) => typeof v === 'string'),
             ...ALWAYS_UNLOCKED,
+            ...parsed.completedMissions
+              .filter((v): v is string => typeof v === 'string')
+              .flatMap((id) => {
+                const next = MISSION_UNLOCKS[id];
+                return next ? [next] : [];
+              }),
           ])],
           badges:            parsed.badges.filter(
             (b) => b && typeof (b as Badge).id === 'string'
