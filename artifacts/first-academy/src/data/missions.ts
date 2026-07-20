@@ -897,6 +897,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-054',
+    title: 'Engineering Design Review',
+    description:
+      'Serve as the Engineering Review Committee for the complete FTC robot design — ' +
+      'evaluate structural integrity, accessibility, weight distribution, wiring, and mechanism placement, ' +
+      'then make the most important engineering decision: approve for manufacturing or require redesign.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'CAD',
+    objectives: [
+      { id: 1, label: 'Match 5 review categories to their specific design audit findings' },
+      { id: 2, label: 'Classify all 5 design risks in Robot B as HIGH severity with correct reasoning' },
+      { id: 3, label: 'Review the 6-improvement priority ranking ordered by competition impact' },
+      { id: 4, label: 'Approve or reject 4 robot designs based on engineering criteria — one failure = hold' },
+      { id: 5, label: 'Pass the 5-question knowledge check with 80% or higher' },
+    ],
+  },
+  {
     id: 'MSN-053',
     title: 'Complete Robot Integration',
     description:

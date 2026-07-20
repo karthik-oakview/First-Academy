@@ -1,0 +1,289 @@
+IMPORTANT
+
+This is an incremental lesson update.
+
+Copy CAD Academy Lesson C8 and create Lesson C9.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT rename or move files.
+
+Do NOT modify shared components.
+
+Reuse everything that already exists:
+
+- Lesson template
+- Navigation
+- Progress tracking
+- XP system
+- Badge system
+- Quiz engine
+- Review Answers
+- Mission Challenge
+- Existing score cards
+- localStorage
+
+Generate only the minimum amount of new code required.
+
+Only replace the lesson content described below.
+
+--------------------------------------------------
+
+Academy:
+CAD Academy
+
+Lesson:
+C9
+
+Title:
+Engineering Design Review
+
+Reward:
+100 XP
+
+Badge:
+Design Reviewer
+
+Unlock:
+CAD Academy C10
+
+Estimated Time:
+20–25 minutes
+
+--------------------------------------------------
+
+Lesson Theme
+
+The complete FTC robot design is finished.
+
+Students now serve as the team's Engineering Review Committee, evaluating the robot before manufacturing begins.
+
+Focus on engineering analysis and decision-making rather than CAD software commands.
+
+--------------------------------------------------
+
+Lesson Goal
+
+Teach students how engineers evaluate designs before approving them.
+
+Introduce the concepts of:
+
+• Reliability
+
+• Manufacturability
+
+• Serviceability
+
+• Simplicity
+
+• Safety
+
+• Performance
+
+--------------------------------------------------
+
+Activity 1 – Review the Robot
+
+Present a completed FTC robot design.
+
+Students evaluate categories including:
+
+• Structural integrity
+
+• Accessibility
+
+• Weight distribution
+
+• Wiring layout
+
+• Mechanism placement
+
+Provide engineering explanations after each review.
+
+--------------------------------------------------
+
+Activity 2 – Find the Design Risks
+
+Present several robot designs containing realistic engineering issues.
+
+Examples:
+
+• Unsupported shaft
+
+• Difficult battery replacement
+
+• Motor blocked by another subsystem
+
+• Excessive weight
+
+• Weak structural support
+
+Students identify every issue.
+
+Display:
+
+• Review Accuracy
+
+• Risk Detection Score
+
+Reuse existing score cards.
+
+--------------------------------------------------
+
+Activity 3 – Prioritize Improvements
+
+Students receive a list of possible improvements.
+
+Examples:
+
+Reduce weight
+
+Strengthen arm
+
+Improve wiring
+
+Move battery
+
+Simplify mechanism
+
+Improve maintenance access
+
+Students prioritize improvements based on engineering impact.
+
+Display:
+
+• Engineering Judgment Score
+
+• Optimization Score
+
+--------------------------------------------------
+
+Activity 4 – Approve or Reject
+
+Present several robot designs.
+
+Students choose:
+
+Approve for Manufacturing
+
+or
+
+Requires Redesign
+
+After each decision explain the engineering reasoning.
+
+--------------------------------------------------
+
+Mission Challenge
+
+Reuse the existing Mission Challenge component.
+
+Scenario:
+
+Your FTC team has completed the CAD model.
+
+Before manufacturing begins, perform the final engineering review.
+
+Evaluate:
+
+• Reliability
+
+• Manufacturability
+
+• Serviceability
+
+• Performance
+
+• Safety
+
+Display:
+
+Engineering Review Score
+
+Competition Readiness
+
+Manufacturing Approval
+
+Reuse existing score cards.
+
+--------------------------------------------------
+
+Knowledge Check
+
+Replace with questions covering:
+
+• Design review
+
+• Reliability
+
+• Manufacturability
+
+• Risk assessment
+
+• Engineering judgment
+
+--------------------------------------------------
+
+Final Quiz
+
+Create five multiple-choice questions covering:
+
+• Engineering reviews
+
+• Design risks
+
+• Reliability
+
+• Serviceability
+
+• Manufacturing readiness
+
+Reuse the existing quiz engine.
+
+--------------------------------------------------
+
+Completion
+
+Award:
+
+100 XP
+
+Design Reviewer Badge
+
+Unlock CAD Academy C10
+
+--------------------------------------------------
+
+FTC Connection
+
+Explain that experienced FTC teams regularly review their robot designs before manufacturing and throughout the competition season.
+
+Engineering reviews reduce failures, improve reliability, and help teams build robots that perform consistently under real match conditions.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students should be able to:
+
+• Conduct a structured engineering review.
+
+• Identify common robot design risks.
+
+• Recommend practical engineering improvements.
+
+• Decide whether a design is ready for manufacturing.
+
+• Apply engineering reasoning to improve overall robot quality.
+
+--------------------------------------------------
+
+IMPORTANT
+
+Reuse all existing lesson components.
+
+Do NOT create new reusable components.
+
+Focus entirely on lesson content while minimizing generated code.
