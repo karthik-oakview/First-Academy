@@ -3,7 +3,7 @@
 // Owns: hint visibility, explanation visibility, resetKey.
 // Owned by parent: exIdx, passedSet (persisted via useStudioProgress).
 
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, type ReactNode } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { CornerCard } from '@/components/CornerCard';
@@ -72,6 +72,12 @@ interface ExerciseRunnerProps {
   onExIdxChange: (i: number | ((prev: number) => number)) => void;
   onPassed:      (i: number) => void;
   onComplete:    () => void;
+  /**
+   * Optional per-exercise illustration panels, keyed by exercise.id.
+   * Rendered between the question card and the exercise widget.
+   * No framework-wide impact — only lessons that opt in supply a panelMap.
+   */
+  panelMap?:     Record<string, ReactNode>;
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -83,6 +89,7 @@ export function ExerciseRunner({
   onExIdxChange,
   onPassed,
   onComplete,
+  panelMap,
 }: ExerciseRunnerProps) {
   const exercise = exercises[exIdx];
   const isLast   = exIdx === exercises.length - 1;
@@ -248,6 +255,19 @@ export function ExerciseRunner({
               )}
             </AnimatePresence>
           </CornerCard>
+
+          {/* Illustration panel — optional, per-exercise, supplied by challenge wrapper */}
+          {panelMap?.[exercise.id] && (
+            <motion.div
+              key={`panel-${exercise.id}`}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.2 }}
+              aria-label="Illustration reference"
+            >
+              {panelMap[exercise.id]}
+            </motion.div>
+          )}
 
           {/* Exercise widget */}
           <AnimatePresence mode="wait">

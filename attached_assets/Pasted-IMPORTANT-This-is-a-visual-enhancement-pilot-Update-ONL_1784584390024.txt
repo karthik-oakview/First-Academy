@@ -1,0 +1,165 @@
+IMPORTANT
+
+This is a visual enhancement pilot.
+
+Update ONLY Mechanical Academy Lesson M3.
+
+Do NOT modify any other lesson.
+
+Do NOT redesign the application.
+
+Do NOT modify navigation.
+
+Do NOT modify quizzes.
+
+Do NOT modify XP.
+
+Do NOT modify badges.
+
+Do NOT modify certificates.
+
+Do NOT change lesson progression.
+
+The FTC SVG illustration library has already been uploaded to:
+
+public/assets/ftc/
+
+The reusable components FTCIcon, FTCPartCard, FTCInlineIllustration, FTCComparisonCard, and FTCIllustrationGrid already exist.
+
+Use ONLY these existing components.
+
+--------------------------------------------------
+
+Objective
+
+Improve M3 by adding illustrations only where they genuinely improve learning.
+
+Avoid clutter.
+
+Maintain the existing lesson structure.
+
+--------------------------------------------------
+
+Section 1 – Introduction
+
+At the beginning of the lesson, add a small illustration grid showing:
+
+• Spur Gear
+• Bevel Gear
+• Shaft
+
+Display each using FTCPartCard with:
+
+• SVG
+• Component Name
+• One-sentence description
+
+--------------------------------------------------
+
+Section 2 – Gear Types
+
+Whenever a gear type is introduced:
+
+Display a small FTCInlineIllustration beside the heading.
+
+Example:
+
+⚙ Spur Gear
+
+⚙ Bevel Gear
+
+--------------------------------------------------
+
+Section 3 – Comparison Activity
+
+Replace the existing comparison text with an FTCComparisonCard.
+
+Compare:
+
+Spur Gear
+
+vs
+
+Bevel Gear
+
+Highlight:
+
+• Motion direction
+
+• Typical FTC uses
+
+• Advantages
+
+--------------------------------------------------
+
+Section 4 – Mission Challenge
+
+Before the Mission Challenge begins,
+
+display a small engineering reference panel containing:
+
+• Spur Gear
+
+• Bevel Gear
+
+• Shaft
+
+Do NOT interrupt gameplay.
+
+Keep the panel compact.
+
+--------------------------------------------------
+
+Section 5 – Summary
+
+At the end of the lesson,
+
+display a compact illustration grid containing all components introduced.
+
+Students should visually review what they learned.
+
+--------------------------------------------------
+
+Visual Guidelines
+
+Use existing colors.
+
+Do not enlarge illustrations excessively.
+
+Icons should support learning, not dominate the page.
+
+Maintain generous spacing.
+
+Keep mobile responsiveness.
+
+--------------------------------------------------
+
+Accessibility
+
+Every illustration must include:
+
+• alt text
+
+• accessible labels
+
+--------------------------------------------------
+
+Performance
+
+Reuse the uploaded SVG files.
+
+Do not recreate icons.
+
+Do not duplicate components.
+
+Lazy-load illustrations if appropriate.
+
+--------------------------------------------------
+
+IMPORTANT
+
+Modify ONLY Mechanical Academy Lesson M3.
+
+Do NOT modify any other lesson.
+
+Keep all existing educational content, quizzes, XP, badges, and navigation unchanged

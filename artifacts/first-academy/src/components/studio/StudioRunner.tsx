@@ -136,7 +136,17 @@ function IntroBanner({ lesson }: { lesson: StudioLesson }) {
 
 // ─── StudioRunner ─────────────────────────────────────────────────────────────
 
-export function StudioRunner({ lesson }: { lesson: StudioLesson }) {
+interface StudioRunnerProps {
+  lesson: StudioLesson;
+  /**
+   * Optional per-exercise illustration panels, keyed by exercise.id.
+   * Passed through to ExerciseRunner unchanged.
+   * Only the challenge wrapper for a specific lesson needs to supply this.
+   */
+  exercisePanels?: Record<string, React.ReactNode>;
+}
+
+export function StudioRunner({ lesson, exercisePanels }: StudioRunnerProps) {
   const { completeMission, completedMissions, badges } = useProgress();
 
   // Persistent lesson state (backed by localStorage)
@@ -248,6 +258,7 @@ export function StudioRunner({ lesson }: { lesson: StudioLesson }) {
                 onExIdxChange={setExIdx}
                 onPassed={addPassed}
                 onComplete={handleExercisesComplete}
+                panelMap={exercisePanels}
               />
             </motion.div>
           )}
