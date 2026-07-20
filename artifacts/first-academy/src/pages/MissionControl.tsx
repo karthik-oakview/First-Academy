@@ -24,9 +24,13 @@ const PROGRAMMING_IDS = new Set(['MSN-006', 'MSN-007', 'MSN-008', 'MSN-009', 'MS
 // Mission IDs that belong to the Mechanical Academy hub
 const MECHANICAL_IDS = new Set(['MSN-024', 'MSN-025', 'MSN-026', 'MSN-027', 'MSN-028', 'MSN-029', 'MSN-030', 'MSN-031', 'MSN-032', 'MSN-033']);
 
-// Mission IDs that belong to the Electrical Academy hub (ordered E1→E8)
+// Mission IDs that belong to the Electrical Academy hub (ordered E1→E10)
 const ELECTRICAL_IDS_ORDERED = ['MSN-034', 'MSN-035', 'MSN-036', 'MSN-037', 'MSN-038', 'MSN-039', 'MSN-040', 'MSN-041', 'MSN-042', 'MSN-043'];
 const ELECTRICAL_IDS = new Set(ELECTRICAL_IDS_ORDERED);
+
+// Mission IDs that belong to the CAD Academy hub (ordered C1→…)
+const CAD_IDS_ORDERED = ['MSN-046'];
+const CAD_IDS = new Set(CAD_IDS_ORDERED);
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -72,6 +76,7 @@ export default function MissionControl() {
     'MSN-007', 'MSN-008', 'MSN-009', 'MSN-010', 'MSN-011', 'MSN-012', 'MSN-013', 'MSN-014', 'MSN-015', 'MSN-016', 'MSN-017', 'MSN-018', 'MSN-019', 'MSN-020', 'MSN-021', 'MSN-022', 'MSN-023',
     'MSN-024', 'MSN-025', 'MSN-026', 'MSN-027', 'MSN-028', 'MSN-029', 'MSN-030', 'MSN-031', 'MSN-032', 'MSN-033',
     'MSN-034', 'MSN-035', 'MSN-036', 'MSN-037', 'MSN-038', 'MSN-039', 'MSN-040', 'MSN-041', 'MSN-042', 'MSN-043',
+    'MSN-046',
   ];
   const earnedBadgeIds = new Set(badges.map(b => b.id));
   const nextBadgeMissionId = BADGE_MISSION_ORDER.find(mId => {
@@ -120,6 +125,17 @@ export default function MissionControl() {
   const elecUnlocked  = electricalMissions.some(m => getMissionStatus(m.id) !== 'locked');
   const elecAllDone   = elecCompleted === elecTotal;
   const elecEarnedXP  = electricalMissions.filter(m => completedMissions.includes(m.id)).reduce((s, m) => s + m.xp, 0);
+
+  // ── CAD Academy stats ────────────────────────────────────────────────────────
+  const cadMissions  = CAD_IDS_ORDERED
+    .map(id => missions.find(m => m.id === id))
+    .filter(Boolean) as typeof missions;
+  const cadCompleted = cadMissions.filter(m => completedMissions.includes(m.id)).length;
+  const cadTotal     = cadMissions.length;
+  const cadXP        = cadMissions.reduce((s, m) => s + m.xp, 0);
+  const cadUnlocked  = cadMissions.some(m => getMissionStatus(m.id) !== 'locked');
+  const cadAllDone   = cadCompleted === cadTotal;
+  const cadEarnedXP  = cadMissions.filter(m => completedMissions.includes(m.id)).reduce((s, m) => s + m.xp, 0);
 
   const level       = 1 + Math.floor(xp / XP_PER_LEVEL);
   const xpIntoLevel = xp % XP_PER_LEVEL;
@@ -830,6 +846,96 @@ export default function MissionControl() {
                           onClick={() => navigate('/electrical-academy')}
                         >
                           {elecAllDone ? 'Review' : !elecUnlocked ? 'Preview' : elecCompleted > 0 ? 'Continue' : 'Enter Academy'}
+                          <ChevronRight className="h-3.5 w-3.5 ml-1.5" aria-hidden />
+                        </Button>
+                      </div>
+
+                    </div>
+                  </CornerCard>
+                </motion.div>
+
+                {/* ── CAD Academy ──────────────────────────────────────────────── */}
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ type: 'spring', stiffness: 100, damping: 20, delay: 0.24 }}
+                  role="listitem"
+                >
+                  <CornerCard className={!cadUnlocked ? 'opacity-60' : cadAllDone ? '!border-emerald-400/20 !bg-emerald-400/[0.03]' : 'hover:!border-sky-400/50'}>
+                    {cadAllDone && <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-emerald-400/50" aria-hidden />}
+                    <div className="absolute top-3 right-4 font-mono text-[10px] text-muted-foreground/30 tracking-wider" aria-hidden>TRACK</div>
+                    <div className="relative z-10 p-4 sm:p-6 flex flex-col gap-4">
+
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="inline-flex items-center rounded-sm border border-sky-400/30 bg-sky-400/10 px-2.5 py-1 font-mono text-[10px] text-sky-400 uppercase tracking-widest">
+                          CAD
+                        </span>
+                        <span className={`inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest ${
+                          cadAllDone  ? 'text-emerald-400' :
+                          cadUnlocked ? 'text-sky-400' :
+                                        'text-muted-foreground/40'
+                        }`}>
+                          {cadAllDone  ? <><CheckCircle className="h-3 w-3" /> Completed</>  :
+                           cadUnlocked ? <><PlayCircle  className="h-3 w-3" /> {cadCompleted}/{cadTotal} lessons</> :
+                                         <><Lock        className="h-3 w-3" /> Locked</>}
+                        </span>
+                      </div>
+
+                      <div>
+                        <div className="flex items-center gap-2 mb-2">
+                          <Code2 className="h-4 w-4 text-sky-400" aria-hidden />
+                          <h3 className="font-mono text-base sm:text-lg font-bold uppercase tracking-wider">CAD Academy</h3>
+                        </div>
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                          Design your FTC robot in software before cutting a single piece of metal.
+                          Master engineering design thinking, trade-off analysis, and the iterative
+                          design process used by championship teams.
+                          Contains {cadTotal} lesson{cadTotal !== 1 ? 's' : ''} — complete them in order.
+                        </p>
+                      </div>
+
+                      <div className="flex flex-col gap-1.5 pl-1">
+                        {cadMissions.map((cm, i) => {
+                          const s = getMissionStatus(cm.id);
+                          return (
+                            <div key={cm.id} className="flex items-center gap-2 font-mono text-xs text-muted-foreground/50">
+                              <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${
+                                s === 'completed' ? 'bg-emerald-400' :
+                                s !== 'locked'    ? 'bg-sky-400 animate-pulse' :
+                                                    'bg-border/40'
+                              }`} aria-hidden />
+                              <span className={s === 'completed' ? 'text-emerald-400/70' : s !== 'locked' ? 'text-sky-400/70' : ''}>
+                                C{i + 1} — {cm.title}
+                              </span>
+                              <span className="text-muted-foreground/30">· {cm.xp} XP</span>
+                              {s === 'completed' && <CheckCircle className="h-3 w-3 text-emerald-400/50 ml-auto shrink-0" aria-hidden />}
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      <div className="flex items-center justify-between flex-wrap gap-3 pt-1">
+                        <div className="flex items-center gap-1.5">
+                          <Zap className={`h-3.5 w-3.5 ${cadAllDone ? 'text-emerald-400' : 'text-sky-400'}`} aria-hidden />
+                          <span className={`font-mono text-xs font-medium ${cadAllDone ? 'text-emerald-400' : 'text-sky-400'}`}>
+                            {cadAllDone ? cadXP : `${cadEarnedXP} / ${cadXP}`} XP
+                            {cadAllDone && ' ✓'}
+                          </span>
+                        </div>
+                        <Button
+                          size="sm"
+                          variant={cadAllDone ? 'outline' : !cadUnlocked ? 'outline' : 'default'}
+                          className={
+                            cadAllDone
+                              ? 'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm border-emerald-400/30 text-emerald-400/80 hover:border-emerald-400/60 hover:bg-emerald-400/10'
+                              : !cadUnlocked
+                                ? 'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm border-border/30 text-muted-foreground/50 hover:border-sky-400/40 hover:text-sky-400/70 hover:bg-sky-400/5'
+                                : 'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm bg-sky-500 text-white hover:brightness-110 hover:shadow-[0_0_18px_rgba(56,189,248,0.35)]'
+                          }
+                          onClick={() => navigate('/cad-academy')}
+                        >
+                          {cadAllDone ? 'Review' : !cadUnlocked ? 'Preview' : cadCompleted > 0 ? 'Continue' : 'Enter Academy'}
                           <ChevronRight className="h-3.5 w-3.5 ml-1.5" aria-hidden />
                         </Button>
                       </div>

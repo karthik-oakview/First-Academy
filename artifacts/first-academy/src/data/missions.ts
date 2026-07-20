@@ -897,6 +897,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-046',
+    title: 'Introduction to CAD & Design Thinking',
+    description:
+      'Discover why FTC champions design before they build. Learn what CAD is, master the ' +
+      'Engineering Design Process, navigate real engineering trade-offs, and conduct your first ' +
+      'design review — all before touching a single piece of metal.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'available',
+    category: 'CAD',
+    objectives: [
+      { id: 1, label: 'Identify the advantages of designing in CAD before building' },
+      { id: 2, label: 'Arrange the 7 steps of the Engineering Design Process in order' },
+      { id: 3, label: 'Make the correct engineering trade-off decision across 4 FTC scenarios' },
+      { id: 4, label: 'Evaluate a robot concept in a structured design review' },
+      { id: 5, label: 'Pass the 5-question knowledge check with 80% or higher' },
+    ],
+  },
+  {
     id: 'MSN-005',
     title: 'Engineering Notebook 101',
     description:

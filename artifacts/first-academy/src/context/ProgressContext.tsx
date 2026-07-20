@@ -75,6 +75,7 @@ export const BADGE_CATALOG: Record<string, Badge> = {
   'e8-electrical-inspector':     { id: 'e8-electrical-inspector',     label: 'Electrical Inspector',           icon: '🔎' },
   'e9-electrical-systems-designer': { id: 'e9-electrical-systems-designer', label: 'Electrical Systems Designer', icon: '⚡' },
   'master-electrical-engineer':     { id: 'master-electrical-engineer',     label: 'Master Electrical Engineer',  icon: '🏆' },
+  'cad-explorer': { id: 'cad-explorer', label: 'CAD Explorer', icon: '📐' },
 };
 
 /** Badges awarded when a mission is completed */
@@ -123,6 +124,7 @@ export const MISSION_BADGES: Record<string, string[]> = {
   'MSN-041': ['e8-electrical-inspector'],
   'MSN-042': ['e9-electrical-systems-designer'],
   'MSN-043': ['master-electrical-engineer'],
+  'MSN-046': ['cad-explorer'],
 };
 
 /** Which mission each mission unlocks on completion */
@@ -160,6 +162,8 @@ const MISSION_UNLOCKS: Record<string, string> = {
   'MSN-040': 'MSN-041',
   'MSN-041': 'MSN-042',
   'MSN-042': 'MSN-043',
+  // CAD track — standalone academy; each lesson unlocks the next
+  'MSN-046': 'MSN-047',
   // Mechanical track — standalone academy; each lesson unlocks the next
   'MSN-024': 'MSN-025',
   'MSN-025': 'MSN-026',
@@ -176,7 +180,7 @@ const MISSION_UNLOCKS: Record<string, string> = {
 
 // Missions that are always unlocked regardless of progression
 // (standalone academy starting points)
-const ALWAYS_UNLOCKED = ['MSN-001', 'MSN-024', 'MSN-034'] as const;
+const ALWAYS_UNLOCKED = ['MSN-001', 'MSN-024', 'MSN-034', 'MSN-046'] as const;
 
 const DEFAULT_STATE: ProgressState = {
   xp: 0,

@@ -1,0 +1,240 @@
+This is a new academy.
+
+Create CAD Academy Lesson C1.
+
+Reuse the existing application architecture.
+
+Do NOT redesign the UI.
+
+Do NOT refactor existing code.
+
+Do NOT modify shared components.
+
+Reuse:
+
+- Lesson template
+- Navigation
+- XP system
+- Badge system
+- Progress tracking
+- Quiz engine
+- Mission Challenge
+- Score cards
+- Certificate framework
+- localStorage
+
+Generate only the code required for this lesson.
+
+--------------------------------------------------
+
+Academy
+
+CAD Academy
+
+Lesson C1
+
+Title
+
+Introduction to CAD & Design Thinking
+
+Reward
+
+100 XP
+
+Badge
+
+CAD Explorer
+
+Unlock
+
+C2
+
+Estimated Time
+
+20–25 minutes
+
+--------------------------------------------------
+
+Lesson Theme
+
+Throughout CAD Academy, students will gradually design an FTC robot subsystem.
+
+This lesson begins that journey by planning the design before creating any CAD models.
+
+--------------------------------------------------
+
+Lesson Goal
+
+Help students understand:
+
+• What CAD is
+
+• Why FTC teams use CAD
+
+• The Engineering Design Process
+
+• Why great robots begin with great design
+
+Avoid teaching software-specific buttons or menus.
+
+Focus on engineering thinking.
+
+--------------------------------------------------
+
+Activity 1
+
+Why Use CAD?
+
+Students compare two FTC teams.
+
+Team A builds immediately.
+
+Team B plans using CAD.
+
+Students identify the advantages of designing first.
+
+--------------------------------------------------
+
+Activity 2
+
+Engineering Design Process
+
+Students place these steps in order:
+
+Identify the Problem
+
+Research
+
+Brainstorm
+
+Design
+
+Prototype
+
+Test
+
+Improve
+
+Explain that engineering is an iterative process.
+
+--------------------------------------------------
+
+Activity 3
+
+Engineering Trade-offs
+
+Present realistic FTC decisions.
+
+Examples:
+
+Lightweight vs Strong
+
+Simple vs Complex
+
+Fast vs Precise
+
+Cheap vs Durable
+
+Students choose the better design based on the scenario.
+
+Explain that engineering rarely has one perfect answer.
+
+--------------------------------------------------
+
+Activity 4
+
+Your First Design Review
+
+Students review a simple robot concept.
+
+Identify strengths.
+
+Identify weaknesses.
+
+Recommend improvements.
+
+Provide immediate feedback.
+
+--------------------------------------------------
+
+Mission Challenge
+
+Reuse the existing Mission Challenge.
+
+Scenario:
+
+Your team has just received this season's FTC game.
+
+Before building begins, create a design plan.
+
+Students prioritize:
+
+Understand the game
+
+Brainstorm
+
+Sketch ideas
+
+Choose a design
+
+Build a prototype
+
+Display a Design Readiness Score.
+
+--------------------------------------------------
+
+Knowledge Check
+
+Replace with CAD and design-thinking questions.
+
+--------------------------------------------------
+
+Final Quiz
+
+Create five multiple-choice questions covering:
+
+• CAD
+
+• Design thinking
+
+• Engineering Design Process
+
+• Trade-offs
+
+• Design reviews
+
+Reuse the existing quiz engine.
+
+--------------------------------------------------
+
+Completion
+
+Award:
+
+100 XP
+
+CAD Explorer Badge
+
+Unlock C2
+
+--------------------------------------------------
+
+FTC Connection
+
+Explain that experienced FTC teams spend significant time planning and reviewing designs before manufacturing parts.
+
+CAD allows teams to identify problems early, compare multiple concepts, and communicate ideas effectively.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students should be:
+
+• Comfortable explaining what CAD is.
+
+• Familiar with the Engineering Design Process.
+
+• Able to recognize engineering trade-offs.
+
+• Ready to begin designing an FTC robot subsystem in the next lesson.
