@@ -897,6 +897,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-055',
+    title: 'CAD Engineering Certification Challenge',
+    description:
+      'Apply everything from CAD Academy C1–C9 to evaluate, improve, and approve a complete FTC robot design. ' +
+      'Pass the 15-question final exam at 80% or higher to earn the Certified FTC CAD Designer badge ' +
+      'and the CAD Academy Certificate.',
+    xp: 500,
+    difficulty: 'Beginner',
+    estimatedTime: '30-40 min',
+    status: 'locked',
+    category: 'CAD',
+    objectives: [
+      { id: 1, label: 'Interpret 6 robot design parameters and classify each as pass, fail, or risk' },
+      { id: 2, label: 'Classify 6 design issues by severity (HIGH/MEDIUM/PASS) with correct engineering reasoning' },
+      { id: 3, label: 'Apply 4 targeted optimizations: redundancy, cable clips, mass, expandability' },
+      { id: 4, label: 'Approve or reject 3 designs — Kestrel (approve), Merlin (reject), Osprey (reject)' },
+      { id: 5, label: 'Pass the 15-question certification exam with 80% or higher (12/15)' },
+    ],
+  },
+  {
     id: 'MSN-054',
     title: 'Engineering Design Review',
     description:

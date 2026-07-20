@@ -190,17 +190,31 @@ export function StudioRunner({ lesson }: { lesson: StudioLesson }) {
   return (
     <div className="h-full flex flex-col gap-3">
 
-      {/* Certificate modal — MSN-023 and MSN-033 */}
+      {/* Certificate modal — MSN-023, MSN-033, MSN-043, MSN-045, MSN-055 */}
       {showCertificate && (
         <CertificateModal
           finalScore={capturedScore ?? score}
           totalQuestions={lesson.quiz.length}
           totalXP={lesson.xp}
           onClose={() => setShowCertificate(false)}
-          academyTitle={lesson.missionId === 'MSN-033' ? 'Mechanical Academy' : undefined}
-          academyDescription={lesson.missionId === 'MSN-033'
-            ? 'has successfully completed the First Academy Mechanical track, demonstrating proficiency in FTC robot design, mechanisms, maintenance, and engineering decision-making.'
-            : undefined}
+          academyTitle={
+            lesson.missionId === 'MSN-033' ? 'Mechanical Academy' :
+            lesson.missionId === 'MSN-043' ? 'Electrical Academy' :
+            lesson.missionId === 'MSN-045' ? 'Rookie Academy' :
+            lesson.missionId === 'MSN-055' ? 'CAD Academy' :
+            undefined
+          }
+          academyDescription={
+            lesson.missionId === 'MSN-033'
+              ? 'has successfully completed the First Academy Mechanical track, demonstrating proficiency in FTC robot design, mechanisms, maintenance, and engineering decision-making.'
+            : lesson.missionId === 'MSN-043'
+              ? 'has successfully completed the First Academy Electrical track, demonstrating proficiency in FTC robot wiring, power systems, sensor integration, and electrical troubleshooting.'
+            : lesson.missionId === 'MSN-045'
+              ? 'has successfully completed the First Academy Rookie track, demonstrating foundational knowledge of FTC robotics, competition rules, and engineering fundamentals.'
+            : lesson.missionId === 'MSN-055'
+              ? 'has successfully completed the First Academy CAD track, demonstrating proficiency in engineering design, 3D modeling, mechanism evaluation, robot integration, and manufacturing review.'
+            : undefined
+          }
         />
       )}
 
@@ -309,7 +323,7 @@ export function StudioRunner({ lesson }: { lesson: StudioLesson }) {
                 badgeEmoji={lesson.badgeEmoji}
                 badgeLabel={lesson.badgeLabel}
                 completionMessage={lesson.completionMessage}
-                celebration={(lesson.missionId === 'MSN-023' || lesson.missionId === 'MSN-033') ? {
+                celebration={(lesson.missionId === 'MSN-023' || lesson.missionId === 'MSN-033' || lesson.missionId === 'MSN-043' || lesson.missionId === 'MSN-045' || lesson.missionId === 'MSN-055') ? {
                   finalScore:       capturedScore ?? score,
                   totalQuestions:   lesson.quiz.length,
                   lessonsCompleted: completedMissions.length,

@@ -84,6 +84,7 @@ export const BADGE_CATALOG: Record<string, Badge> = {
   'mechanism-designer':    { id: 'mechanism-designer',    label: 'Mechanism Designer',    icon: '🦾' },
   'system-integrator':    { id: 'system-integrator',     label: 'System Integrator',     icon: '🔧' },
   'design-reviewer':      { id: 'design-reviewer',       label: 'Design Reviewer',        icon: '🔍' },
+  'certified-cad-designer': { id: 'certified-cad-designer', label: 'Certified FTC CAD Designer', icon: '🏆' },
 };
 
 /** Badges awarded when a mission is completed */
@@ -141,6 +142,7 @@ export const MISSION_BADGES: Record<string, string[]> = {
   'MSN-052': ['mechanism-designer'],
   'MSN-053': ['system-integrator'],
   'MSN-054': ['design-reviewer'],
+  'MSN-055': ['certified-cad-designer'],
 };
 
 /** Which mission each mission unlocks on completion */
@@ -188,6 +190,7 @@ const MISSION_UNLOCKS: Record<string, string> = {
   'MSN-052': 'MSN-053',
   'MSN-053': 'MSN-054',
   'MSN-054': 'MSN-055',
+  // MSN-055 is the CAD Academy final — no further unlock
   // Mechanical track — standalone academy; each lesson unlocks the next
   'MSN-024': 'MSN-025',
   'MSN-025': 'MSN-026',

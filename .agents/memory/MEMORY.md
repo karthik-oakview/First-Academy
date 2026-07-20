@@ -7,4 +7,4 @@
 - [Mechanical Academy pattern](mechanical-academy-pattern.md) — MSN-024 is M1; orange color scheme; ALWAYS_UNLOCKED ensures standalone academy access for new+existing users; hub card replaces "coming soon" placeholder in MissionControl.
 - [Electrical Academy pattern](electrical-academy-pattern.md) — MSN-034 is E1; yellow-400 color scheme; ALWAYS_UNLOCKED; next ID is MSN-042 (E9); unlock chain ends at MSN-041 for now.
 - [Electrical lesson inventory](electrical-lesson-inventory.md) — E1–E10 complete (MSN-034–043); Rookie R1–R6 complete (MSN-001–004, 044–045); CAD C1 complete (MSN-046).
-- [CAD Academy pattern](cad-academy-pattern.md) — MSN-046 is C1; sky-400 color scheme; ALWAYS_UNLOCKED; next ID is MSN-047 (C2 placeholder in MISSION_UNLOCKS).
+- [CAD Academy pattern](cad-academy-pattern.md) — C1–C10 complete (MSN-046–055); certificate wired for MSN-055; next available ID is MSN-056.

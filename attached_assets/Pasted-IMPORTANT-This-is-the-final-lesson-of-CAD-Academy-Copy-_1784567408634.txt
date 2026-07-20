@@ -1,0 +1,286 @@
+IMPORTANT
+
+This is the final lesson of CAD Academy.
+
+Copy CAD Academy Lesson C9 and create Lesson C10.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT rename or move files.
+
+Do NOT modify shared components.
+
+Reuse everything that already exists:
+
+- Lesson template
+- Navigation
+- Progress tracking
+- XP system
+- Badge system
+- Quiz engine
+- Review Answers
+- Mission Challenge
+- Existing score cards
+- Certificate system
+- localStorage
+
+Generate only the minimum amount of new code required.
+
+Only replace the lesson content described below.
+
+--------------------------------------------------
+
+Academy:
+CAD Academy
+
+Lesson:
+C10
+
+Title:
+CAD Engineering Certification Challenge
+
+Reward:
+500 XP
+
+Badge:
+Certified FTC CAD Designer
+
+Completion:
+CAD Academy Certificate
+
+Estimated Time:
+30–40 minutes
+
+--------------------------------------------------
+
+Lesson Theme
+
+This is the final engineering review before your FTC robot enters manufacturing.
+
+Students apply everything learned throughout CAD Academy to evaluate, improve, and approve a complete FTC robot design.
+
+Focus on engineering thinking rather than CAD software commands.
+
+--------------------------------------------------
+
+Certification Objectives
+
+Students must demonstrate they can:
+
+• Apply the Engineering Design Process
+
+• Evaluate robot mechanisms
+
+• Review assemblies
+
+• Assess manufacturability
+
+• Improve reliability
+
+• Optimize robot integration
+
+• Think like an FTC design engineer
+
+--------------------------------------------------
+
+Challenge 1 – Robot Design Review
+
+Present a completed FTC robot design.
+
+Students evaluate:
+
+• Weight distribution
+
+• Structural integrity
+
+• Accessibility
+
+• Wiring space
+
+• Maintenance access
+
+• Overall reliability
+
+Display:
+
+Engineering Review Score
+
+--------------------------------------------------
+
+Challenge 2 – Find the Design Issues
+
+Present a robot containing realistic engineering mistakes.
+
+Examples:
+
+• Unsupported shaft
+
+• Poor battery location
+
+• Difficult motor access
+
+• Weak mounting bracket
+
+• Crowded wiring area
+
+• Poor center of gravity
+
+Students identify every issue.
+
+Display:
+
+Problem Detection Score
+
+--------------------------------------------------
+
+Challenge 3 – Optimize the Robot
+
+Students choose the best improvements.
+
+Examples:
+
+Reduce weight
+
+Strengthen critical supports
+
+Simplify mechanisms
+
+Improve maintenance access
+
+Improve balance
+
+Reduce unnecessary parts
+
+Display:
+
+Optimization Score
+
+--------------------------------------------------
+
+Challenge 4 – Manufacturing Approval
+
+Students decide whether the robot is:
+
+Ready for Manufacturing
+
+or
+
+Needs Redesign
+
+Require students to justify each decision with engineering reasoning before revealing the correct explanation.
+
+Display:
+
+Engineering Judgment Score
+
+Manufacturing Readiness
+
+--------------------------------------------------
+
+Final Certification Exam
+
+Reuse the existing quiz engine.
+
+Create 15 multiple-choice questions covering:
+
+• CAD fundamentals
+
+• Sketches
+
+• Constraints
+
+• Features
+
+• Assemblies
+
+• FTC hardware
+
+• Manufacturability
+
+• Robot integration
+
+• Design reviews
+
+• Engineering trade-offs
+
+Passing Score:
+
+80%
+
+Unlimited retries.
+
+Save the highest score.
+
+--------------------------------------------------
+
+Completion
+
+Award:
+
+🏆 CAD Academy Certificate
+
+📐 Certified FTC CAD Designer Badge
+
+⭐ 500 XP
+
+Display:
+
+CAD Lessons Completed
+
+Certification Exam Score
+
+Total CAD XP
+
+Badges Earned
+
+Certificate Button
+
+Reuse the existing certificate framework.
+
+--------------------------------------------------
+
+FTC Connection
+
+Explain that CAD is much more than creating 3D models.
+
+Successful FTC engineers use CAD to communicate ideas, reduce mistakes, improve manufacturability, increase reliability, and build robots that perform consistently throughout an entire competition season.
+
+--------------------------------------------------
+
+Graduation Message
+
+Congratulate students for completing CAD Academy.
+
+Encourage them to apply these engineering principles while designing future FTC robots and to continue improving through iteration, testing, and teamwork.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students should be able to:
+
+• Think like an engineering designer.
+
+• Evaluate complete FTC robot designs.
+
+• Identify weaknesses before manufacturing.
+
+• Make informed engineering trade-offs.
+
+• Apply the complete Engineering Design Process.
+
+• Earn certification as a Certified FTC CAD Designer.
+
+--------------------------------------------------
+
+IMPORTANT
+
+Reuse all existing lesson components.
+
+Reuse the existing certification framework.
+
+Do NOT create new reusable components.
+
+Focus entirely on lesson content while minimizing generated code.
