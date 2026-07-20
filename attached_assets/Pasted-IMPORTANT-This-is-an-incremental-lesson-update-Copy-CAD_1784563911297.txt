@@ -1,0 +1,283 @@
+IMPORTANT
+
+This is an incremental lesson update.
+
+Copy CAD Academy Lesson C5 and create Lesson C6.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT rename or move files.
+
+Do NOT modify shared components.
+
+Reuse everything that already exists:
+
+- Lesson template
+- Navigation
+- Progress tracking
+- XP system
+- Badge system
+- Quiz engine
+- Review Answers
+- Mission Challenge
+- Existing score cards
+- localStorage
+
+Generate only the minimum amount of new code required.
+
+Only replace the lesson content described below.
+
+--------------------------------------------------
+
+Academy:
+CAD Academy
+
+Lesson:
+C6
+
+Title:
+Design for Manufacturing (DFM)
+
+Reward:
+100 XP
+
+Badge:
+Manufacturing Thinker
+
+Unlock:
+CAD Academy C7
+
+Estimated Time:
+20–25 minutes
+
+--------------------------------------------------
+
+Lesson Theme
+
+Continue the semester-long FTC arm project.
+
+The CAD model is complete, but before it can be manufactured, students must evaluate whether it is practical, reliable, and easy to build.
+
+Focus on engineering decision-making rather than CAD software commands.
+
+--------------------------------------------------
+
+Lesson Goal
+
+Teach students how good CAD models become good physical parts.
+
+Introduce the principles of:
+
+• Manufacturability
+
+• Simplicity
+
+• Strength
+
+• Weight
+
+• Serviceability
+
+• Reliability
+
+--------------------------------------------------
+
+Activity 1 – Can It Be Manufactured?
+
+Present several FTC bracket designs.
+
+For each design, students determine whether it is:
+
+• Easy to manufacture
+
+• Difficult to manufacture
+
+Explain why.
+
+Examples include:
+
+• Unnecessary cutouts
+
+• Extremely thin sections
+
+• Tiny unsupported features
+
+• Overly complex shapes
+
+--------------------------------------------------
+
+Activity 2 – Improve the Design
+
+Present a bracket with several design problems.
+
+Students identify improvements.
+
+Possible improvements:
+
+• Increase strength
+
+• Reduce unnecessary material
+
+• Add fillets to reduce stress
+
+• Simplify geometry
+
+• Improve mounting locations
+
+Provide immediate engineering explanations.
+
+--------------------------------------------------
+
+Activity 3 – Reliability Review
+
+Present several FTC design scenarios.
+
+Examples:
+
+A motor mount flexes under load.
+
+A shaft is poorly supported.
+
+Fasteners are difficult to reach.
+
+Students select the best engineering improvement.
+
+Display:
+
+• Reliability Score
+
+• Manufacturability Score
+
+Reuse the existing score card.
+
+--------------------------------------------------
+
+Activity 4 – Serviceability
+
+Students compare two robot assemblies.
+
+Determine which robot is easier to:
+
+• Repair
+
+• Upgrade
+
+• Replace parts
+
+• Inspect
+
+Explain why experienced FTC teams design robots that are easy to maintain during competitions.
+
+--------------------------------------------------
+
+Mission Challenge
+
+Reuse the existing Mission Challenge component.
+
+Scenario:
+
+Your FTC team is preparing the arm bracket for manufacturing.
+
+Review the CAD design before sending it for machining or 3D printing.
+
+Students identify:
+
+• Weak areas
+
+• Difficult manufacturing features
+
+• Maintenance concerns
+
+• Opportunities to simplify the design
+
+Display:
+
+• Manufacturing Readiness
+
+• Reliability Score
+
+• Serviceability Score
+
+Reuse the existing score cards.
+
+--------------------------------------------------
+
+Knowledge Check
+
+Replace with questions covering:
+
+• Manufacturability
+
+• Reliability
+
+• Strength
+
+• Weight
+
+• Serviceability
+
+--------------------------------------------------
+
+Final Quiz
+
+Create five multiple-choice questions covering:
+
+• Design for Manufacturing
+
+• Reliability
+
+• Serviceability
+
+• Simplification
+
+• Engineering trade-offs
+
+Reuse the existing quiz engine.
+
+--------------------------------------------------
+
+Completion
+
+Award:
+
+100 XP
+
+Manufacturing Thinker Badge
+
+Unlock CAD Academy C7
+
+--------------------------------------------------
+
+FTC Connection
+
+Explain that successful FTC teams rarely win because they have the most complicated robot.
+
+They succeed because they build robots that are reliable, easy to manufacture, easy to repair, and simple enough to perform consistently throughout an entire competition.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students should be able to:
+
+• Evaluate whether a CAD design can realistically be manufactured.
+
+• Identify common design weaknesses.
+
+• Improve reliability through better engineering decisions.
+
+• Recognize the importance of serviceability during competitions.
+
+• Continue refining the semester-long FTC arm assembly using sound engineering principles.
+
+--------------------------------------------------
+
+IMPORTANT
+
+Reuse all existing lesson components.
+
+Do NOT introduce new reusable components.
+
+Focus entirely on lesson content and reuse the existing application framework to minimize code generation.

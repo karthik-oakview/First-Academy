@@ -897,6 +897,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-051',
+    title: 'Design for Manufacturing (DFM)',
+    description:
+      'Evaluate CAD designs for manufacturability, identify structural weaknesses, ' +
+      'apply reliability improvements, and learn why serviceability wins competitions — ' +
+      'before a single part is machined or printed.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'CAD',
+    objectives: [
+      { id: 1, label: 'Classify 4 bracket designs as easy or difficult to manufacture and explain why' },
+      { id: 2, label: 'Identify and resolve 5 design problems (fillets, edge distance, cutouts, fasteners, bearing support)' },
+      { id: 3, label: 'Review reliability improvements across 3 common FTC failure scenarios' },
+      { id: 4, label: 'Compare Robot A vs Robot B serviceability and determine which survives competition' },
+      { id: 5, label: 'Pass the 5-question knowledge check with 80% or higher' },
+    ],
+  },
+  {
     id: 'MSN-050',
     title: 'FTC Parts Library – Designing with Real Robot Components',
     description:
