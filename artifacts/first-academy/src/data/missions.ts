@@ -897,6 +897,27 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-049',
+    title: 'Assemblies & Mates – Building Mechanisms',
+    description:
+      'Bring individual parts together into a working FTC arm mechanism. ' +
+      'Learn the difference between parts and assemblies, identify every component ' +
+      'in a typical arm mechanism, choose the correct mate for each assembly situation, ' +
+      'and recognize common assembly mistakes before they reach competition.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'CAD',
+    objectives: [
+      { id: 1, label: 'Classify motor bracket, gearbox, wheel, and robot arm as part or assembly' },
+      { id: 2, label: 'Match Motor, Bracket, Shaft, Bearing, Hub, and Fasteners to their roles' },
+      { id: 3, label: 'Select the correct mate for four FTC assembly situations' },
+      { id: 4, label: 'Review the completed arm assembly build sequence with 100% scores' },
+      { id: 5, label: 'Pass the 5-question knowledge check with 80% or higher' },
+    ],
+  },
+  {
     id: 'MSN-048',
     title: 'Parts & Features – From Sketch to 3D Model',
     description:

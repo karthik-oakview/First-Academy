@@ -1,0 +1,271 @@
+This is an incremental lesson update.
+
+Copy CAD Academy Lesson C3 and create Lesson C4.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT rename or move files.
+
+Do NOT modify shared components.
+
+Reuse everything that already exists:
+
+- Lesson template
+- Navigation
+- Progress tracking
+- XP system
+- Badge system
+- Quiz engine
+- Review Answers
+- Mission Challenge
+- Existing score cards
+- localStorage
+
+Generate only the minimum amount of new code required.
+
+Only replace the lesson content described below.
+
+--------------------------------------------------
+
+Academy:
+CAD Academy
+
+Lesson:
+C4
+
+Title:
+Assemblies & Mates – Building Mechanisms
+
+Reward:
+100 XP
+
+Badge:
+Assembly Builder
+
+Unlock:
+CAD Academy C5
+
+Estimated Time:
+20–25 minutes
+
+--------------------------------------------------
+
+Lesson Theme
+
+Continue the semester-long design project.
+
+Students use the arm mounting bracket created in C3 and assemble it with common FTC components to create the beginning of a working arm mechanism.
+
+Focus on engineering concepts rather than CAD software commands.
+
+--------------------------------------------------
+
+Lesson Goal
+
+Teach students:
+
+• What an assembly is
+
+• The difference between parts and assemblies
+
+• How components fit together
+
+• Why mates and constraints define movement
+
+--------------------------------------------------
+
+Activity 1 – Part or Assembly?
+
+Present examples.
+
+Students decide whether each example is:
+
+• Single Part
+
+or
+
+• Assembly
+
+Examples:
+
+• Motor bracket
+
+• Gearbox
+
+• Wheel
+
+• Complete robot arm
+
+Provide immediate explanations.
+
+--------------------------------------------------
+
+Activity 2 – Match the Components
+
+Students match common FTC components.
+
+Examples:
+
+• Motor
+
+• Mounting Bracket
+
+• Shaft
+
+• Bearing
+
+• Hub
+
+• Fasteners
+
+Explain each component's role in the assembly.
+
+--------------------------------------------------
+
+Activity 3 – Choose the Correct Mate
+
+Present assembly situations.
+
+Examples:
+
+• Keep two surfaces touching
+
+• Align two holes
+
+• Allow a shaft to rotate
+
+• Prevent unwanted movement
+
+Students choose the appropriate assembly relationship.
+
+Focus on understanding movement rather than software terminology.
+
+--------------------------------------------------
+
+Activity 4 – Build the Arm Assembly
+
+Students assemble:
+
+• Bracket
+
+• Motor
+
+• Shaft
+
+• Bearing
+
+• Fasteners
+
+Display:
+
+• Assembly Accuracy
+
+• Alignment Score
+
+• Motion Readiness
+
+Reuse the existing score card.
+
+--------------------------------------------------
+
+Mission Challenge
+
+Reuse the existing Mission Challenge.
+
+Scenario:
+
+Your FTC team must complete the arm assembly before robot integration.
+
+Students inspect the assembly and correct mistakes.
+
+Possible issues include:
+
+• Missing fastener
+
+• Misaligned shaft
+
+• Incorrect bearing placement
+
+• Loose motor mount
+
+Display:
+
+• Assembly Score
+
+• Reliability Score
+
+• Build Readiness
+
+Reuse existing score cards.
+
+--------------------------------------------------
+
+Knowledge Check
+
+Replace with questions covering:
+
+• Parts
+
+• Assemblies
+
+• Assembly relationships
+
+• Motion
+
+• Alignment
+
+--------------------------------------------------
+
+Final Quiz
+
+Create five multiple-choice questions covering:
+
+• Parts vs assemblies
+
+• Bearings
+
+• Shafts
+
+• Fasteners
+
+• Assembly principles
+
+Reuse the existing quiz engine.
+
+--------------------------------------------------
+
+Completion
+
+Award:
+
+100 XP
+
+Assembly Builder Badge
+
+Unlock CAD Academy C5
+
+--------------------------------------------------
+
+FTC Connection
+
+Explain that FTC robots are built from hundreds of individual parts that must fit together accurately.
+
+A well-designed assembly reduces friction, improves reliability, and makes maintenance easier during competitions.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students should be able to:
+
+• Explain the difference between a part and an assembly.
+
+• Identify common FTC mechanical components.
+
+• Understand how assemblies allow controlled movement.
+
+• Recognize common assembly mistakes.
+
+• Assemble a simple FTC arm mechanism using sound engineering principles.
