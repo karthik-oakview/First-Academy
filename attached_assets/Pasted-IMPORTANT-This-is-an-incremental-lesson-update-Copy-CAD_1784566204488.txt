@@ -1,0 +1,293 @@
+IMPORTANT
+
+This is an incremental lesson update.
+
+Copy CAD Academy Lesson C7 and create Lesson C8.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT rename or move files.
+
+Do NOT modify shared components.
+
+Reuse everything that already exists:
+
+- Lesson template
+- Navigation
+- Progress tracking
+- XP system
+- Badge system
+- Quiz engine
+- Review Answers
+- Mission Challenge
+- Existing score cards
+- localStorage
+
+Generate only the minimum amount of new code required.
+
+Only replace the lesson content described below.
+
+--------------------------------------------------
+
+Academy:
+CAD Academy
+
+Lesson:
+C8
+
+Title:
+Complete Robot Integration
+
+Reward:
+100 XP
+
+Badge:
+System Integrator
+
+Unlock:
+CAD Academy C9
+
+Estimated Time:
+20–25 minutes
+
+--------------------------------------------------
+
+Lesson Theme
+
+Continue the semester-long FTC robot project.
+
+The arm mechanism is complete.
+
+Now students integrate it into a complete FTC robot while considering the interaction between all major robot systems.
+
+Focus on engineering systems thinking rather than CAD software commands.
+
+--------------------------------------------------
+
+Lesson Goal
+
+Teach students how successful FTC robots are designed as complete systems.
+
+Introduce concepts including:
+
+• Packaging
+
+• Center of Gravity
+
+• Weight Distribution
+
+• Accessibility
+
+• Wiring Space
+
+• Maintenance
+
+• Expandability
+
+--------------------------------------------------
+
+Activity 1 – Robot Layout
+
+Present multiple robot layouts.
+
+Students determine which layout best supports:
+
+• Balance
+
+• Stability
+
+• Easy maintenance
+
+• Efficient use of space
+
+Provide immediate engineering explanations.
+
+--------------------------------------------------
+
+Activity 2 – Component Placement
+
+Students position major robot components.
+
+Examples:
+
+• Battery
+
+• Control Hub
+
+• Expansion Hub (if applicable)
+
+• Motors
+
+• Arm
+
+• Intake
+
+• Electronics
+
+• Wiring paths
+
+Explain how placement affects robot performance.
+
+--------------------------------------------------
+
+Activity 3 – Find Integration Problems
+
+Present a completed robot layout.
+
+Students identify issues such as:
+
+• Poor center of gravity
+
+• Wiring interference
+
+• Difficult battery access
+
+• Crowded maintenance areas
+
+• Arm collisions
+
+Display:
+
+• Integration Score
+
+• Reliability Score
+
+• Accessibility Score
+
+Reuse the existing score cards.
+
+--------------------------------------------------
+
+Activity 4 – Improve the Robot
+
+Students optimize the complete robot.
+
+Possible improvements:
+
+• Move heavy components lower
+
+• Improve service access
+
+• Shorten wiring routes
+
+• Reduce interference
+
+• Improve weight balance
+
+Provide engineering explanations after each decision.
+
+--------------------------------------------------
+
+Mission Challenge
+
+Reuse the existing Mission Challenge component.
+
+Scenario:
+
+Your FTC team is preparing the complete robot for its final design review.
+
+Optimize the overall robot before manufacturing begins.
+
+Students evaluate:
+
+• Weight distribution
+
+• Accessibility
+
+• Reliability
+
+• Serviceability
+
+• Expandability
+
+Display:
+
+• Robot Readiness
+
+• Engineering Score
+
+• Competition Readiness
+
+Reuse the existing score cards.
+
+--------------------------------------------------
+
+Knowledge Check
+
+Replace with questions covering:
+
+• Robot integration
+
+• Center of gravity
+
+• Weight distribution
+
+• Accessibility
+
+• Serviceability
+
+--------------------------------------------------
+
+Final Quiz
+
+Create five multiple-choice questions covering:
+
+• Robot packaging
+
+• Component placement
+
+• Center of gravity
+
+• Maintenance
+
+• System integration
+
+Reuse the existing quiz engine.
+
+--------------------------------------------------
+
+Completion
+
+Award:
+
+100 XP
+
+System Integrator Badge
+
+Unlock CAD Academy C9
+
+--------------------------------------------------
+
+FTC Connection
+
+Explain that successful FTC robots are engineered as complete systems rather than collections of individual mechanisms.
+
+Excellent teams consider reliability, maintenance, wiring, balance, and accessibility from the very beginning of the design process.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students should be able to:
+
+• Explain why robot integration is critical.
+
+• Design a balanced robot layout.
+
+• Recognize common integration mistakes.
+
+• Improve accessibility and serviceability.
+
+• Prepare a complete FTC robot for engineering review and manufacturing.
+
+--------------------------------------------------
+
+IMPORTANT
+
+Reuse all existing lesson components.
+
+Do NOT create new reusable components.
+
+Focus entirely on lesson content while minimizing generated code.

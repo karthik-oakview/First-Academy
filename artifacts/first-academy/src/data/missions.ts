@@ -897,6 +897,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-053',
+    title: 'Complete Robot Integration',
+    description:
+      'Integrate the semester-long FTC arm into a complete robot by evaluating component placement, ' +
+      'center of gravity, wiring routes, accessibility, and expandability — ' +
+      'engineering the robot as a system, not a collection of individual mechanisms.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'CAD',
+    objectives: [
+      { id: 1, label: 'Match 4 robot layout concepts to their key engineering trade-off' },
+      { id: 2, label: 'Place battery, Control Hub, motors, and wiring for optimal performance' },
+      { id: 3, label: 'Review 5 integration problems — CG, wiring, access, hub orientation, arm interference' },
+      { id: 4, label: 'Apply 4 optimizations: balance, service access, wiring length, expandability' },
+      { id: 5, label: 'Pass the 5-question knowledge check with 80% or higher' },
+    ],
+  },
+  {
     id: 'MSN-052',
     title: 'Designing an FTC Mechanism',
     description:
