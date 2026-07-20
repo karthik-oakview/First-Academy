@@ -526,13 +526,9 @@ export default function MissionControl() {
                         {rookieMissions.map((rm, i) => {
                           const s = getMissionStatus(rm.id);
                           return (
-                            <button
+                            <div
                               key={rm.id}
-                              onClick={() => s !== 'locked' ? navigate(`/missions/${rm.id}`) : undefined}
-                              disabled={s === 'locked'}
-                              className={`flex items-center gap-2 text-left group transition-colors duration-150 ${
-                                s === 'locked' ? 'cursor-default' : 'cursor-pointer'
-                              }`}
+                              className="flex items-center gap-2"
                             >
                               <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${
                                 s === 'completed' ? 'bg-emerald-400' :
@@ -541,22 +537,19 @@ export default function MissionControl() {
                               }`} aria-hidden />
                               <span className={`font-mono text-xs ${
                                 s === 'completed' ? 'text-emerald-400/70' :
-                                s !== 'locked'    ? 'text-primary/80 group-hover:text-primary' :
+                                s !== 'locked'    ? 'text-primary/80' :
                                                     'text-muted-foreground/35'
                               }`}>
                                 R{i + 1} — {rm.title}
                               </span>
                               <span className="font-mono text-[10px] text-muted-foreground/30">· {rm.xp} XP</span>
-                              {s !== 'locked' && s !== 'completed' && (
-                                <ChevronRight className="h-3 w-3 text-primary/40 group-hover:text-primary transition-colors ml-auto shrink-0" aria-hidden />
-                              )}
                               {s === 'completed' && (
                                 <CheckCircle className="h-3 w-3 text-emerald-400/50 ml-auto shrink-0" aria-hidden />
                               )}
                               {s === 'locked' && (
                                 <Lock className="h-3 w-3 text-muted-foreground/20 ml-auto shrink-0" aria-hidden />
                               )}
-                            </button>
+                            </div>
                           );
                         })}
                       </div>
