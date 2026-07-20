@@ -1,0 +1,345 @@
+IMPORTANT
+
+This is an incremental lesson update.
+
+Copy CAD Academy Lesson C4 and create Lesson C5.
+
+Do NOT redesign the application.
+
+Do NOT refactor existing code.
+
+Do NOT rename or move files.
+
+Do NOT modify shared components.
+
+Reuse everything that already exists:
+
+- Lesson template
+- Navigation
+- Progress tracking
+- XP system
+- Badge system
+- Quiz engine
+- Review Answers
+- Mission Challenge
+- Existing score cards
+- localStorage
+
+Generate only the minimum amount of new code required.
+
+--------------------------------------------------
+NEW REQUIREMENT (One-Time Investment)
+
+Create ONE reusable FTC Parts Illustration component that can be reused throughout the entire CAD Academy.
+
+The component should display:
+
+• Simple flat SVG illustration
+• Component name
+• Short educational description
+
+Create reusable SVG illustrations for:
+
+• DC Motor
+• Servo
+• Gear
+• Sprocket
+• Timing Pulley
+• Shaft
+• Bearing
+• Hub
+• Spacer
+• Standoff
+• Channel
+• Bracket
+• Plate
+• Wheel
+• Fastener
+
+Design Requirements:
+
+• Clean educational style
+• Flat vector graphics (SVG)
+• Simple labels
+• Consistent appearance
+• Responsive
+• Lightweight
+
+Reuse existing styling.
+
+Do NOT use:
+
+• 3D rendering
+• Canvas
+• Three.js
+• External image libraries
+• Downloaded assets
+
+The illustrations should be reusable across future CAD lessons.
+
+--------------------------------------------------
+
+Academy:
+CAD Academy
+
+Lesson:
+C5
+
+Title:
+FTC Parts Library – Designing with Real Robot Components
+
+Reward:
+100 XP
+
+Badge:
+Parts Specialist
+
+Unlock:
+CAD Academy C6
+
+Estimated Time:
+20–25 minutes
+
+--------------------------------------------------
+
+Lesson Theme
+
+Continue the semester-long design project.
+
+Students expand the FTC arm assembly by selecting and integrating common FTC hardware.
+
+--------------------------------------------------
+
+Lesson Goal
+
+Teach students to identify common FTC hardware and understand how standard components simplify robot design.
+
+Students should recognize components commonly used in REV and goBILDA ecosystems without depending on a specific vendor.
+
+--------------------------------------------------
+
+Activity 1 – Identify the Component
+
+Present each FTC component using the reusable SVG illustration.
+
+Hide the component name initially.
+
+Students identify the part before revealing:
+
+• Name
+
+• Purpose
+
+• Common FTC use
+
+Examples:
+
+Motor
+
+Servo
+
+Gear
+
+Bearing
+
+Hub
+
+Shaft
+
+Spacer
+
+Standoff
+
+Bracket
+
+Channel
+
+Wheel
+
+Fastener
+
+Provide immediate explanations.
+
+--------------------------------------------------
+
+Activity 2 – Match the Part to the Job
+
+Present engineering tasks alongside simple mechanism diagrams built using the reusable SVG illustrations.
+
+Examples:
+
+Support a rotating shaft
+
+Transmit rotational power
+
+Mount a motor
+
+Connect a wheel
+
+Separate moving parts
+
+Build the robot frame
+
+Students choose the correct component.
+
+Explain why.
+
+--------------------------------------------------
+
+Activity 3 – Build the Subsystem
+
+Students complete the arm assembly using reusable FTC part illustrations.
+
+Select:
+
+Motor
+
+Bracket
+
+Shaft
+
+Bearing
+
+Hub
+
+Fasteners
+
+Display:
+
+Component Selection Score
+
+Assembly Completeness
+
+Design Readiness
+
+Reuse existing score cards.
+
+--------------------------------------------------
+
+Activity 4 – Reduce Part Count
+
+Present two arm assembly layouts using the reusable illustrations.
+
+Students determine:
+
+• Which design is simpler
+
+• Which is easier to manufacture
+
+• Which is easier to maintain
+
+Explain why reducing unnecessary complexity often improves reliability.
+
+--------------------------------------------------
+
+Mission Challenge
+
+Reuse the existing Mission Challenge component.
+
+Scenario:
+
+Your FTC team has received its parts shipment.
+
+Build the arm assembly using only the correct components.
+
+Display a simple exploded-view style diagram using the reusable illustrations.
+
+Students identify:
+
+• Missing parts
+
+• Incorrect parts
+
+• Unnecessary parts
+
+Display:
+
+Parts Selection Score
+
+Efficiency Score
+
+Build Readiness
+
+Reuse existing score cards.
+
+--------------------------------------------------
+
+Knowledge Check
+
+Replace with questions covering:
+
+• FTC hardware
+
+• Bearings
+
+• Shafts
+
+• Gears
+
+• Structural components
+
+• Component selection
+
+--------------------------------------------------
+
+Final Quiz
+
+Create five multiple-choice questions covering:
+
+• Component identification
+
+• Component purpose
+
+• Efficient part selection
+
+• Structural design
+
+• FTC hardware
+
+Reuse the existing quiz engine.
+
+--------------------------------------------------
+
+Completion
+
+Award:
+
+100 XP
+
+Parts Specialist Badge
+
+Unlock CAD Academy C6
+
+--------------------------------------------------
+
+FTC Connection
+
+Explain that successful FTC teams rely heavily on standard robot components because they are reliable, compatible, and easy to replace during competitions.
+
+Good engineers design around proven components rather than reinventing them.
+
+--------------------------------------------------
+
+Success Criteria
+
+Students should be able to:
+
+• Identify common FTC hardware.
+
+• Explain the purpose of major robot components.
+
+• Select appropriate components for a mechanism.
+
+• Understand why standard components improve reliability.
+
+• Continue building the semester-long FTC arm assembly.
+
+--------------------------------------------------
+
+IMPORTANT
+
+The reusable FTC Parts Illustration component created in this lesson should be reused throughout CAD Lessons C6–C10 whenever robot components are displayed.
+
+Do not recreate illustrations in future lessons.
+
+Always reuse the existing component library.

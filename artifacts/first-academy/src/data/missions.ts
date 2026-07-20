@@ -897,6 +897,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-050',
+    title: 'FTC Parts Library – Designing with Real Robot Components',
+    description:
+      'Identify every major FTC hardware category, select the right component for each ' +
+      'mechanism task, and learn why standard parts outperform custom-machined alternatives ' +
+      'when it matters most — on competition day.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'CAD',
+    objectives: [
+      { id: 1, label: 'Match 6 FTC components (Bearing, Hub, Shaft, Spacer, Standoff, Sprocket) to their functions' },
+      { id: 2, label: 'Select the best standard component for 6 mechanism design tasks' },
+      { id: 3, label: 'Review the complete arm subsystem parts manifest with 100% scores' },
+      { id: 4, label: 'Compare over-engineered vs standard-component designs and explain why simpler wins' },
+      { id: 5, label: 'Pass the 5-question knowledge check with 80% or higher' },
+    ],
+  },
+  {
     id: 'MSN-049',
     title: 'Assemblies & Mates – Building Mechanisms',
     description:

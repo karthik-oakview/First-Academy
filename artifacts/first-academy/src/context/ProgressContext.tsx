@@ -78,7 +78,8 @@ export const BADGE_CATALOG: Record<string, Badge> = {
   'cad-explorer':   { id: 'cad-explorer',   label: 'CAD Explorer',   icon: '📐' },
   'sketch-master':  { id: 'sketch-master',  label: 'Sketch Master',  icon: '✏️' },
   'part-designer':    { id: 'part-designer',    label: 'Part Designer',    icon: '🧱' },
-  'assembly-builder': { id: 'assembly-builder', label: 'Assembly Builder', icon: '⚙️' },
+  'assembly-builder':  { id: 'assembly-builder',  label: 'Assembly Builder',  icon: '⚙️' },
+  'parts-specialist':  { id: 'parts-specialist',  label: 'Parts Specialist',  icon: '🗂️' },
 };
 
 /** Badges awarded when a mission is completed */
@@ -131,6 +132,7 @@ export const MISSION_BADGES: Record<string, string[]> = {
   'MSN-047': ['sketch-master'],
   'MSN-048': ['part-designer'],
   'MSN-049': ['assembly-builder'],
+  'MSN-050': ['parts-specialist'],
 };
 
 /** Which mission each mission unlocks on completion */
@@ -173,6 +175,7 @@ const MISSION_UNLOCKS: Record<string, string> = {
   'MSN-047': 'MSN-048',
   'MSN-048': 'MSN-049',
   'MSN-049': 'MSN-050',
+  'MSN-050': 'MSN-051',
   // Mechanical track — standalone academy; each lesson unlocks the next
   'MSN-024': 'MSN-025',
   'MSN-025': 'MSN-026',
