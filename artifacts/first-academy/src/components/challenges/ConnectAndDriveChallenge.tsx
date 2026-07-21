@@ -2,6 +2,7 @@ import { useState, useRef } from 'react';
 import { Link } from 'wouter';
 import { useProgress } from '@/hooks/useProgress';
 import { FTCInlineIllustration } from '@/components/ftc';
+import { shuffleQuestions } from '@/utils/shuffleQuiz';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -982,7 +983,7 @@ function ResultsScreen({
       <div>
         <p className="font-mono text-xs text-muted-foreground uppercase tracking-widest mb-2">Mission Check Complete</p>
         <h2 className="font-mono text-3xl font-bold uppercase tracking-wider">
-          {score} / {QUIZ_QUESTIONS.length}
+          {score} / {answers.length}
         </h2>
         <p className="font-mono text-sm text-muted-foreground/70 mt-1">
           {passed ? 'Mission passed!' : 'Keep studying and try again.'}
@@ -1036,8 +1037,9 @@ function ResultsScreen({
 // ─── Review screen ────────────────────────────────────────────────────────────
 
 function ReviewScreen({
-  answers, onRetake,
+  questions, answers, onRetake,
 }: {
+  questions: QuizQuestion[];
   answers: { choiceIndex: number; correct: boolean }[];
   onRetake: () => void;
 }) {
@@ -1054,7 +1056,7 @@ function ReviewScreen({
         </Button>
       </div>
 
-      {QUIZ_QUESTIONS.map((q, qi) => {
+      {questions.map((q, qi) => {
         const a         = answers[qi];
         const userChoice = q.choices[a?.choiceIndex ?? -1];
         const correct    = a?.correct ?? false;
@@ -1145,6 +1147,7 @@ export function ConnectAndDriveChallenge() {
 
   const [screen,      setScreen]     = useState<Screen>('lesson');
   const [lessonStep,  setLessonStep] = useState<LessonStep>(1);
+  const [shuffledQ, setShuffledQ]   = useState(() => shuffleQuestions(QUIZ_QUESTIONS));
   const [quizIndex,   setQuizIndex]  = useState(0);
   const [quizAnswers, setQuizAnswers] = useState<{ choiceIndex: number; correct: boolean }[]>([]);
   const [missionDone, setMissionDone] = useState(isMissionComplete(MISSION_ID));
@@ -1162,7 +1165,7 @@ export function ConnectAndDriveChallenge() {
   function handleQuizAnswer(correct: boolean, choiceIndex: number) {
     const newAnswers = [...quizAnswers, { choiceIndex, correct }];
     setQuizAnswers(newAnswers);
-    if (quizIndex + 1 < QUIZ_QUESTIONS.length) {
+    if (quizIndex + 1 < shuffledQ.length) {
       setQuizIndex((i) => i + 1);
     } else {
       setScreen('results');
@@ -1170,6 +1173,7 @@ export function ConnectAndDriveChallenge() {
   }
 
   function retakeQuiz() {
+    setShuffledQ(shuffleQuestions(QUIZ_QUESTIONS));
     setQuizIndex(0);
     setQuizAnswers([]);
     setScreen('quiz');
@@ -1277,9 +1281,9 @@ export function ConnectAndDriveChallenge() {
           {screen === 'quiz' && (
             <motion.div key={`q-${quizIndex}`} variants={slideUp} initial="hidden" animate="show" exit="exit">
               <QuizCard
-                question={QUIZ_QUESTIONS[quizIndex]}
+                question={shuffledQ[quizIndex]}
                 questionNumber={quizIndex + 1}
-                totalQuestions={QUIZ_QUESTIONS.length}
+                totalQuestions={shuffledQ.length}
                 onAnswer={handleQuizAnswer}
               />
             </motion.div>
@@ -1297,7 +1301,7 @@ export function ConnectAndDriveChallenge() {
           )}
           {screen === 'review' && (
             <motion.div key="review" variants={slideUp} initial="hidden" animate="show" exit="exit">
-              <ReviewScreen answers={quizAnswers} onRetake={retakeQuiz} />
+              <ReviewScreen questions={shuffledQ} answers={quizAnswers} onRetake={retakeQuiz} />
             </motion.div>
           )}
         </AnimatePresence>

@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Link } from 'wouter';
 import { useProgress } from '@/hooks/useProgress';
 import { FTCInlineIllustration } from '@/components/ftc';
+import { shuffleQuestions } from '@/utils/shuffleQuiz';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -576,14 +577,14 @@ function SequenceBoard({ onComplete }: { onComplete: () => void }) {
 
 // ─── Quiz ─────────────────────────────────────────────────────────────────────
 
-function MissionCheckQuiz({ onFinish }: { onFinish: (answers: number[]) => void }) {
+function MissionCheckQuiz({ questions, onFinish }: { questions: QuizQuestion[]; onFinish: (answers: number[]) => void }) {
   const [qIndex, setQIndex]     = useState(0);
-  const [answers, setAnswers]   = useState<(number | null)[]>(Array(QUIZ_QUESTIONS.length).fill(null));
+  const [answers, setAnswers]   = useState<(number | null)[]>(Array(questions.length).fill(null));
   const [selected, setSelected] = useState<number | null>(null);
   const [answered, setAnswered] = useState(false);
 
-  const q       = QUIZ_QUESTIONS[qIndex];
-  const isLast  = qIndex === QUIZ_QUESTIONS.length - 1;
+  const q       = questions[qIndex];
+  const isLast  = qIndex === questions.length - 1;
   const correct = answered && selected === q.correctIndex;
 
   function handleSelect(i: number) {
@@ -614,10 +615,10 @@ function MissionCheckQuiz({ onFinish }: { onFinish: (answers: number[]) => void 
         </div>
         <div className="flex items-center gap-2.5">
           <span className="font-mono text-xs text-muted-foreground/60 uppercase tracking-wider tabular-nums">
-            {qIndex + 1}/{QUIZ_QUESTIONS.length}
+            {qIndex + 1}/{questions.length}
           </span>
           <div className="flex gap-1">
-            {QUIZ_QUESTIONS.map((_, i) => (
+            {questions.map((_, i) => (
               <div key={i} className={`h-1.5 w-5 rounded-[2px] transition-all duration-500 ${
                 i < qIndex        ? 'bg-primary shadow-[0_0_6px_rgba(0,255,255,0.5)]'
                 : i === qIndex    ? 'bg-primary/60'
@@ -633,7 +634,7 @@ function MissionCheckQuiz({ onFinish }: { onFinish: (answers: number[]) => void 
         <div className="px-5 py-6 flex flex-col gap-5">
           <div>
             <p className="font-mono text-[9px] text-primary/70 uppercase tracking-[0.28em] mb-2">
-              Question {qIndex + 1} of {QUIZ_QUESTIONS.length}
+              Question {qIndex + 1} of {questions.length}
             </p>
             <p className="font-mono text-base font-semibold text-foreground leading-snug">{q.question}</p>
           </div>
@@ -719,9 +720,9 @@ function MissionCheckQuiz({ onFinish }: { onFinish: (answers: number[]) => void 
 
 // ─── Quiz Results ─────────────────────────────────────────────────────────────
 
-function QuizResults({ answers, onReview }: { answers: number[]; onReview: () => void }) {
-  const score    = answers.filter((a, i) => a === QUIZ_QUESTIONS[i].correctIndex).length;
-  const total    = QUIZ_QUESTIONS.length;
+function QuizResults({ questions, answers, onReview }: { questions: QuizQuestion[]; answers: number[]; onReview: () => void }) {
+  const score    = answers.filter((a, i) => a === questions[i].correctIndex).length;
+  const total    = questions.length;
   const lowScore = score <= 3;
 
   return (
@@ -844,7 +845,7 @@ function QuizResults({ answers, onReview }: { answers: number[]; onReview: () =>
 
 // ─── Review Answers ───────────────────────────────────────────────────────────
 
-function ReviewAnswers({ answers, onRetake }: { answers: number[]; onRetake: () => void }) {
+function ReviewAnswers({ questions, answers, onRetake }: { questions: QuizQuestion[]; answers: number[]; onRetake: () => void }) {
   return (
     <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
       transition={{ type: 'spring', stiffness: 110, damping: 20 }}
@@ -856,7 +857,7 @@ function ReviewAnswers({ answers, onRetake }: { answers: number[]; onRetake: () 
       </div>
 
       <div className="flex flex-col gap-4">
-        {QUIZ_QUESTIONS.map((q, qi) => {
+        {questions.map((q, qi) => {
           const studentAnswer = answers[qi];
           const wasCorrect    = studentAnswer === q.correctIndex;
           return (
@@ -933,6 +934,7 @@ function ReviewAnswers({ answers, onRetake }: { answers: number[]; onRetake: () 
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 export function PowerYourRobotChallenge() {
+  const [shuffledQ, setShuffledQ]       = useState(() => shuffleQuestions(QUIZ_QUESTIONS));
   const [screen, setScreen]             = useState<AppScreen>('lesson');
   const [lessonStep, setLessonStep]     = useState<LessonStep>(1);
   const [completedSteps, setCompleted]  = useState<Set<LessonStep>>(new Set());
@@ -956,13 +958,13 @@ export function PowerYourRobotChallenge() {
 
   // ── Screen routing ──────────────────────────────────────────────────────────
   if (screen === 'quiz') {
-    return <AnimatePresence mode="wait"><MissionCheckQuiz key="quiz" onFinish={handleQuizFinish} /></AnimatePresence>;
+    return <AnimatePresence mode="wait"><MissionCheckQuiz key="quiz" questions={shuffledQ} onFinish={handleQuizFinish} /></AnimatePresence>;
   }
   if (screen === 'results' && quizAnswers) {
-    return <AnimatePresence mode="wait"><QuizResults key="results" answers={quizAnswers} onReview={() => setScreen('review')} /></AnimatePresence>;
+    return <AnimatePresence mode="wait"><QuizResults key="results" questions={shuffledQ} answers={quizAnswers} onReview={() => setScreen('review')} /></AnimatePresence>;
   }
   if (screen === 'review' && quizAnswers) {
-    return <AnimatePresence mode="wait"><ReviewAnswers key="review" answers={quizAnswers} onRetake={() => setScreen('quiz')} /></AnimatePresence>;
+    return <AnimatePresence mode="wait"><ReviewAnswers key="review" questions={shuffledQ} answers={quizAnswers} onRetake={() => { setShuffledQ(shuffleQuestions(QUIZ_QUESTIONS)); setScreen('quiz'); }} /></AnimatePresence>;
   }
 
   // ── Step content config ─────────────────────────────────────────────────────

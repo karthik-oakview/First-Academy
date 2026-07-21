@@ -5,6 +5,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { shuffleQuestion } from '@/utils/shuffleQuiz';
 import { CornerCard } from '@/components/CornerCard';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import type { QuizQuestion } from '@/components/playground/types';
@@ -23,14 +24,15 @@ function QuestionCard({
   totalQ:   number;
   onAnswer: (correct: boolean) => void;
 }) {
+  const [shuffled] = useState(() => shuffleQuestion(question));
   const [selected, setSelected] = useState<number | null>(null);
   const answered  = selected !== null;
-  const isCorrect = selected === question.correctIndex;
+  const isCorrect = selected === shuffled.correctIndex;
 
   function pick(i: number) {
     if (answered) return;
     setSelected(i);
-    setTimeout(() => onAnswer(i === question.correctIndex), 1200);
+    setTimeout(() => onAnswer(i === shuffled.correctIndex), 1200);
   }
 
   return (
@@ -62,10 +64,10 @@ function QuestionCard({
 
       {/* Choices */}
       <div className="grid gap-2">
-        {question.choices.map((choice, i) => {
+        {shuffled.choices.map((choice, i) => {
           let stateClass = '';
           if (answered) {
-            if (i === question.correctIndex)    stateClass = 'border-emerald-400/70 text-emerald-400 bg-emerald-400/10';
+            if (i === shuffled.correctIndex)    stateClass = 'border-emerald-400/70 text-emerald-400 bg-emerald-400/10';
             else if (i === selected)            stateClass = 'border-destructive/70 text-destructive bg-destructive/10';
             else                                stateClass = 'opacity-30';
           }

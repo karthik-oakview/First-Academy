@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react';
+import { shuffleQuestions } from '@/utils/shuffleQuiz';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'wouter';
 import { Button } from '@/components/ui/button';
@@ -382,9 +383,11 @@ function ResultsScreen({
 }
 
 function ReviewScreen({
+  questions,
   answers,
   onRetake,
 }: {
+  questions: QuizQuestion[];
   answers: number[];
   onRetake: () => void;
 }) {
@@ -395,7 +398,7 @@ function ReviewScreen({
       className="flex flex-col gap-5"
     >
       <SectionDivider label="Review Answers" />
-      {QUIZ_QUESTIONS.map((q, qi) => {
+      {questions.map((q, qi) => {
         const given   = answers[qi];
         const correct = given === q.correctIndex;
         return (
@@ -480,6 +483,7 @@ export function DrivingAcademyChallenge() {
   const { completeMission, isMissionComplete } = useProgress();
 
   const [phase, setPhase] = useState<Phase>({ kind: 'driving', lessonIdx: 0 });
+  const [shuffledQ, setShuffledQ]   = useState(() => shuffleQuestions(QUIZ_QUESTIONS));
   const [quizIndex, setQuizIndex]   = useState(0);
   const [quizScore, setQuizScore]   = useState(0);
   const [quizAnswers, setQuizAnswers] = useState<number[]>([]);
@@ -506,20 +510,21 @@ export function DrivingAcademyChallenge() {
 
   // Quiz answer
   const handleAnswer = useCallback((choiceIdx: number) => {
-    const correct = QUIZ_QUESTIONS[quizIndex].correctIndex === choiceIdx;
+    const correct = shuffledQ[quizIndex].correctIndex === choiceIdx;
     const newScore   = quizScore + (correct ? 1 : 0);
     const newAnswers = [...quizAnswers, choiceIdx];
-    if (quizIndex + 1 < QUIZ_QUESTIONS.length) {
+    if (quizIndex + 1 < shuffledQ.length) {
       setQuizScore(newScore);
       setQuizAnswers(newAnswers);
       setQuizIndex(prev => prev + 1);
     } else {
       setPhase({ kind: 'results', score: newScore, answers: newAnswers });
     }
-  }, [quizIndex, quizScore, quizAnswers]);
+  }, [quizIndex, quizScore, quizAnswers, shuffledQ]);
 
   // Retake
   const handleRetake = useCallback(() => {
+    setShuffledQ(shuffleQuestions(QUIZ_QUESTIONS));
     setQuizIndex(0);
     setQuizScore(0);
     setQuizAnswers([]);
@@ -586,8 +591,8 @@ export function DrivingAcademyChallenge() {
           <QuizScreen
             key={quizIndex}
             qIndex={quizIndex}
-            question={QUIZ_QUESTIONS[quizIndex]}
-            totalQ={QUIZ_QUESTIONS.length}
+            question={shuffledQ[quizIndex]}
+            totalQ={shuffledQ.length}
             score={quizScore}
             onAnswer={handleAnswer}
           />
@@ -601,7 +606,7 @@ export function DrivingAcademyChallenge() {
       <CornerCard>
         <ResultsScreen
           score={phase.score}
-          total={QUIZ_QUESTIONS.length}
+          total={shuffledQ.length}
           onReview={() => setPhase({ kind: 'review', score: phase.score, answers: phase.answers })}
           onRetake={handleRetake}
           onComplete={handleMissionComplete}
@@ -613,6 +618,7 @@ export function DrivingAcademyChallenge() {
   if (phase.kind === 'review') {
     return (
       <ReviewScreen
+        questions={shuffledQ}
         answers={phase.answers}
         onRetake={handleRetake}
       />
