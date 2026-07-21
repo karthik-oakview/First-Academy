@@ -75,9 +75,26 @@ const staggerContainer: Variants = {
   show:   { opacity: 1, transition: { staggerChildren: 0.1 } },
 };
 
+// ─── Academy back-link helper ─────────────────────────────────────────────────
+const ROOKIE_IDS       = new Set(['MSN-001','MSN-002','MSN-003','MSN-004','MSN-044','MSN-045']);
+const PROGRAMMING_IDS  = new Set(['MSN-006','MSN-007','MSN-008','MSN-009','MSN-010','MSN-011','MSN-012','MSN-013','MSN-014','MSN-015','MSN-016','MSN-017','MSN-018','MSN-019','MSN-020','MSN-021','MSN-022','MSN-023']);
+const MECHANICAL_IDS   = new Set(['MSN-024','MSN-025','MSN-026','MSN-027','MSN-028','MSN-029','MSN-030','MSN-031','MSN-032','MSN-033']);
+const ELECTRICAL_IDS   = new Set(['MSN-034','MSN-035','MSN-036','MSN-037','MSN-038','MSN-039','MSN-040','MSN-041','MSN-042','MSN-043']);
+const CAD_IDS          = new Set(['MSN-046','MSN-047','MSN-048','MSN-049','MSN-050','MSN-051','MSN-052','MSN-053','MSN-054','MSN-055']);
+
+function getAcademyBack(missionId: string): { path: string; label: string } {
+  if (ROOKIE_IDS.has(missionId))      return { path: '/rookie-academy',      label: 'Rookie Academy' };
+  if (PROGRAMMING_IDS.has(missionId)) return { path: '/programming-academy', label: 'Programming Academy' };
+  if (MECHANICAL_IDS.has(missionId))  return { path: '/mechanical-academy',  label: 'Mechanical Academy' };
+  if (ELECTRICAL_IDS.has(missionId))  return { path: '/electrical-academy',  label: 'Electrical Academy' };
+  if (CAD_IDS.has(missionId))         return { path: '/cad-academy',         label: 'CAD Academy' };
+  return { path: '/mission-control', label: 'Mission Control' };
+}
+
 // ─── Shared nav bar used in both the briefing and challenge screens ───────────
 
 function MissionNav({ missionId, label }: { missionId: string; label: string }) {
+  const back = getAcademyBack(missionId);
   return (
     <nav
       className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60"
@@ -94,11 +111,11 @@ function MissionNav({ missionId, label }: { missionId: string; label: string }) 
         </Link>
         <div className="flex items-center gap-4">
           <Link
-            href="/mission-control"
+            href={back.path}
             className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground/60 uppercase tracking-widest hover:text-primary transition-colors group"
           >
             <ChevronLeft className="h-3 w-3 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
-            Mission Control
+            {back.label}
           </Link>
           <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground uppercase tracking-wider" aria-hidden="true">
             <Radio className="h-3 w-3 text-primary animate-pulse" />
@@ -253,11 +270,11 @@ export default function MissionPlayer() {
             {/* Back link */}
             <motion.div variants={fadeUp}>
               <Link
-                href="/mission-control"
+                href={getAcademyBack(missionId).path}
                 className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground uppercase tracking-widest hover:text-primary transition-colors group"
               >
                 <ChevronLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
-                Back to Mission Control
+                Back to {getAcademyBack(missionId).label}
               </Link>
             </motion.div>
 
@@ -380,10 +397,10 @@ export default function MissionPlayer() {
               <Button
                 size="lg" variant="outline"
                 className="h-14 flex-1 sm:flex-none sm:px-8 font-mono uppercase tracking-widest text-sm rounded-sm border-border/50 text-muted-foreground hover:border-primary/50 hover:text-primary hover:bg-primary/5 transition-all duration-300 group"
-                onClick={() => navigate('/mission-control')}
+                onClick={() => navigate(getAcademyBack(missionId).path)}
               >
                 <ChevronLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
-                Back to Mission Control
+                Back to {getAcademyBack(missionId).label}
               </Button>
             </motion.div>
 

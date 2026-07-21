@@ -116,11 +116,9 @@ function Navbar() {
 
 function Hero() {
   const [, navigate]  = useLocation();
-  const [comingSoon, setComingSoon] = useState(false);
 
   return (
     <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden border-b border-border/50 bg-background" aria-label="Hero">
-      <ComingSoonDialog open={comingSoon} onClose={() => setComingSoon(false)} />
 
       {/* Decorative background */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:3rem_3rem] pointer-events-none" aria-hidden="true" />
@@ -158,20 +156,13 @@ function Hero() {
             Interactive robotics training for FIRST Tech Challenge students and teams.
           </motion.p>
 
-          <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+          <motion.div variants={fadeUp}>
             <Button
               size="lg"
               className="h-14 px-8 text-sm md:text-base font-mono uppercase tracking-widest bg-primary text-primary-foreground hover:bg-primary hover:brightness-110 hover:shadow-[0_0_25px_rgba(0,255,255,0.4)] transition-all duration-300 rounded-sm"
               onClick={() => navigate('/mission-control')}
             >
               Start Learning
-            </Button>
-            <Button
-              size="lg" variant="outline"
-              className="h-14 px-8 text-sm md:text-base font-mono uppercase tracking-widest border-primary/50 text-primary hover:bg-primary/10 hover:border-primary transition-all duration-300 rounded-sm"
-              onClick={() => setComingSoon(true)}
-            >
-              Create Team
             </Button>
           </motion.div>
         </motion.div>
