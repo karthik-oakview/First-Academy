@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'wouter';
 import { useProgress } from '@/hooks/useProgress';
+import { FTCInlineIllustration } from '@/components/ftc';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -1096,6 +1097,11 @@ export function PowerYourRobotChallenge() {
                           <li key={i} className="font-mono text-xs text-muted-foreground/70 leading-snug">{fact}</li>
                         ))}
                       </ul>
+                    )}
+                    {lessonStep === 1 && (
+                      <div className="flex flex-wrap gap-1.5 border-t border-border/25 pt-3">
+                        <FTCInlineIllustration name="battery" label="Battery" size={24} />
+                      </div>
                     )}
                     {isStep2 && !powered && (
                       <p className="font-mono text-[10px] text-primary/60 uppercase tracking-widest animate-pulse">

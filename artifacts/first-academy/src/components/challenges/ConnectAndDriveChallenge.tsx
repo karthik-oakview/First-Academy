@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { Link } from 'wouter';
 import { useProgress } from '@/hooks/useProgress';
+import { FTCInlineIllustration } from '@/components/ftc';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -338,6 +339,9 @@ function GamepadStep({ onComplete }: { onComplete: () => void }) {
         <p className="text-muted-foreground text-sm leading-relaxed">
           Each gamepad input maps to a robot action in your OpMode code. Click every zone to see how they're typically used.
         </p>
+        <div className="flex flex-wrap gap-1.5 mt-2">
+          <FTCInlineIllustration name="controller" label="Gamepad" size={24} />
+        </div>
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6 items-start">

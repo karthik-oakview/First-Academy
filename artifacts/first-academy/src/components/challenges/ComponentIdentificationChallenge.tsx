@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'wouter';
 import { useProgress } from '@/hooks/useProgress';
+import { FTCInlineIllustration } from '@/components/ftc';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -1141,6 +1142,16 @@ function ReviewAnswers({ answers, onRetake }: { answers: number[]; onRetake: () 
   );
 }
 
+// ─── FTC Illustration chip IDs ────────────────────────────────────────────────
+// Maps each R1 component ID to its ftcComponents catalogue entry (where one exists).
+
+const FTC_CHIP_ID: Record<string, string> = {
+  battery:        'battery',
+  motor:          'dc-motor',
+  wheel:          'mecanum-wheel',
+  'color-sensor': 'color-sensor',
+};
+
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 export function ComponentIdentificationChallenge() {
@@ -1356,6 +1367,11 @@ export function ComponentIdentificationChallenge() {
                     <p className="text-xs text-muted-foreground leading-relaxed border-t border-border/25 pt-3">
                       {activeComp.explanation}
                     </p>
+                    {FTC_CHIP_ID[activeComp.id] && (
+                      <div className="flex flex-wrap gap-1.5">
+                        <FTCInlineIllustration name={FTC_CHIP_ID[activeComp.id]} label={activeComp.label} size={24} />
+                      </div>
+                    )}
                     <div className="flex justify-end pt-1">
                       <Button
                         size="sm"
