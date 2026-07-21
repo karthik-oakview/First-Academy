@@ -1,0 +1,84 @@
+The FTC illustration chip system and centralized component database are now complete.
+
+Your task is to integrate the existing system throughout the Mechanical Academy.
+
+IMPORTANT:
+Do NOT redesign the UI.
+Do NOT change lesson text.
+Do NOT modify quizzes.
+Do NOT change XP, badges, navigation, lesson order, styling, spacing, or progress tracking.
+
+Only integrate the existing reusable illustration system.
+
+Requirements:
+
+1. Review every Mechanical Academy lesson.
+
+2. Whenever a lesson introduces or discusses an FTC hardware component, insert the existing FTC illustration chip directly below the relevant paragraph or concept.
+
+3. Use ONLY the existing reusable components:
+   - FTCIcon
+   - FTCComponentPopup
+   - ftcComponents.ts database
+
+4. Do NOT duplicate descriptions inside lessons.
+   All educational content must continue to come from ftcComponents.ts.
+
+5. Each illustration chip should:
+   - Display the SVG icon.
+   - Display the component name.
+   - Open the existing popup when tapped.
+   - Load all information from ftcComponents.ts.
+
+6. Use only components that already exist in the database.
+
+Examples include:
+- Bearing
+- Shaft
+- Hex Shaft
+- Hub
+- Gear
+- Spur Gear
+- Bevel Gear
+- Sprocket
+- Timing Belt
+- Pulley
+- Wheel
+- Mecanum Wheel
+- Omni Wheel
+- Linear Slide
+- Plate
+- Channel
+- Bracket
+- Bolt
+- Nut
+- Washer
+- Standoff
+- Arm
+- Claw
+- Intake
+- Drivetrain
+
+7. If multiple components are discussed together, display them in a horizontal wrapping row using the existing chip layout.
+
+8. Do NOT create duplicate popups.
+Every chip must reuse the existing popup component.
+
+9. Keep lesson readability as the highest priority.
+Insert chips only where they naturally reinforce learning.
+Avoid adding chips after every sentence.
+
+10. Preserve the current lesson appearance.
+The new illustration chips should feel like a natural part of the lesson, not a new section or header.
+
+11. Verify that every inserted chip:
+- Opens correctly.
+- Displays the correct SVG.
+- Displays the correct title.
+- Displays the description.
+- Displays Common Uses.
+- Displays Related Components.
+
+12. If a lesson contains no FTC hardware concepts, leave it unchanged.
+
+Do not make any other modifications outside of integrating the existing reusable illustration system.
