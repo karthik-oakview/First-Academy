@@ -3,6 +3,7 @@
 // Usage:
 //   import { FTCIcon, FTCPartCard, FTCIllustrationGrid } from '@/components/ftc';
 //   import { FTCInlineIllustration, FTCComparisonCard }  from '@/components/ftc';
+//   import { FTCComponentPopup }                         from '@/components/ftc';
 //   import type { FTCIconName } from '@/components/ftc';
 
 export { FTCIcon, FTC_ICON_MAP }       from './FTCIcon';
@@ -12,3 +13,4 @@ export { FTCIllustrationGrid }          from './FTCIllustrationGrid';
 export { FTCInlineIllustration }        from './FTCInlineIllustration';
 export { FTCComparisonCard }            from './FTCComparisonCard';
 export type { ComparisonSide }          from './FTCComparisonCard';
+export { FTCComponentPopup }            from './FTCComponentPopup';
