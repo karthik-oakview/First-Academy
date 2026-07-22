@@ -3,11 +3,11 @@ import type { BlankDef } from './types';
 import { cn } from '@/lib/utils';
 import { CheckCircle2, XCircle } from 'lucide-react';
 
-// ─── Template parser ──────────────────────────────────────────────────────────
+// ─── Template parser (unchanged) ─────────────────────────────────────────────
 
 type Segment =
-  | { kind: 'text';  text:  string }
-  | { kind: 'blank'; id:    string };
+  | { kind: 'text';  text: string }
+  | { kind: 'blank'; id:   string };
 
 function parseTemplate(template: string): Segment[] {
   const parts: Segment[] = [];
@@ -24,84 +24,109 @@ function parseTemplate(template: string): Segment[] {
   return parts;
 }
 
-// ─── Inline blank selector ────────────────────────────────────────────────────
+// ─── Inline blank button ──────────────────────────────────────────────────────
+// No popup logic — clicking just makes this blank the active target.
 
-function BlankSelector({
+function BlankButton({
   blankId,
   def,
   selected,
-  onSelect,
+  isActive,
+  onClick,
 }: {
   blankId:  string;
   def:      BlankDef;
   selected: string | null;
-  onSelect: (id: string, value: string) => void;
+  isActive: boolean;
+  onClick:  (id: string) => void;
 }) {
-  const [open, setOpen] = useState(false);
-
   const status = selected === null
     ? 'empty'
     : selected === def.correct
       ? 'correct'
       : 'wrong';
 
-  function pick(val: string) {
-    onSelect(blankId, val);
-    setOpen(false);
-  }
-
   return (
-    <span className="relative inline-block">
-      {/* Trigger */}
-      <button
-        onClick={() => setOpen((v) => !v)}
-        className={cn(
-          'inline-flex items-center gap-1 font-mono text-[12px] rounded px-2 py-0.5 border transition-all duration-150',
-          status === 'empty'
-            ? 'border-dashed border-primary/40 bg-primary/5 text-primary/60 hover:border-primary/70 hover:text-primary'
-            : status === 'correct'
-              ? 'border-emerald-400/50 bg-emerald-400/10 text-emerald-300'
-              : 'border-rose-400/50 bg-rose-400/10 text-rose-300',
-        )}
-        aria-label={`Fill blank: ${blankId}`}
-      >
-        {status === 'empty'   && <span className="tracking-widest opacity-60">___</span>}
-        {status !== 'empty'   && <span>{selected}</span>}
-        {status === 'correct' && <CheckCircle2 className="h-3 w-3" aria-hidden />}
-        {status === 'wrong'   && <XCircle      className="h-3 w-3" aria-hidden />}
-      </button>
-
-      {/* Dropdown options */}
-      {open && (
-        <span
-          className="absolute left-0 top-full mt-1.5 z-30 flex flex-wrap gap-1 p-2 rounded-sm border border-border/50 bg-[#0d1628] shadow-xl shadow-black/60 min-w-[160px]"
-        >
-          {def.options.map((opt) => (
-            <button
-              key={opt}
-              onClick={() => pick(opt)}
-              className={cn(
-                'font-mono text-[12px] px-2 py-1 rounded border transition-colors',
-                opt === selected
-                  ? 'border-primary/60 bg-primary/15 text-primary'
-                  : 'border-border/40 bg-muted/10 text-slate-300 hover:border-primary/40 hover:text-primary',
-              )}
-            >
-              {opt}
-            </button>
-          ))}
-        </span>
+    <button
+      onClick={() => onClick(blankId)}
+      aria-label={`Blank ${blankId}${selected ? `: ${selected}` : ' — empty'}`}
+      className={cn(
+        'inline-flex items-center gap-1 font-mono text-[12px] rounded px-2 py-0.5 border transition-all duration-150',
+        // Active + empty
+        isActive && status === 'empty' &&
+          'border-primary bg-primary/15 text-primary shadow-[0_0_10px_rgba(0,255,255,0.25)] scale-[1.04]',
+        // Active + correct
+        isActive && status === 'correct' &&
+          'border-emerald-400 bg-emerald-400/15 text-emerald-300 shadow-[0_0_10px_rgba(52,211,153,0.25)] scale-[1.04]',
+        // Active + wrong
+        isActive && status === 'wrong' &&
+          'border-rose-400 bg-rose-400/15 text-rose-300 shadow-[0_0_10px_rgba(244,63,94,0.25)] scale-[1.04]',
+        // Inactive + empty
+        !isActive && status === 'empty' &&
+          'border-dashed border-primary/40 bg-primary/5 text-primary/60 hover:border-primary/70 hover:text-primary',
+        // Inactive + correct
+        !isActive && status === 'correct' &&
+          'border-emerald-400/50 bg-emerald-400/10 text-emerald-300',
+        // Inactive + wrong
+        !isActive && status === 'wrong' &&
+          'border-rose-400/50 bg-rose-400/10 text-rose-300',
       )}
-    </span>
+    >
+      {status === 'empty'   && <span className="tracking-widest opacity-60">___</span>}
+      {status !== 'empty'   && <span>{selected}</span>}
+      {status === 'correct' && <CheckCircle2 className="h-3 w-3 shrink-0" aria-hidden />}
+      {status === 'wrong'   && <XCircle      className="h-3 w-3 shrink-0" aria-hidden />}
+    </button>
   );
 }
 
-// ─── Token-aware line renderer ────────────────────────────────────────────────
-// Renders a line that may contain blank markers mixed with plain code text.
+// ─── Word-bank chip tray ──────────────────────────────────────────────────────
+// Renders all options for the active blank as full-width-capable chips.
+// "Used elsewhere" chips are dimmed but still clickable.
+
+function ChipTray({
+  options,
+  activeSelected,
+  usedValues,
+  onPick,
+}: {
+  options:        string[];
+  activeSelected: string | null;
+  usedValues:     Set<string>;
+  onPick:         (val: string) => void;
+}) {
+  return (
+    <div className="flex flex-wrap gap-2 px-4 pb-3">
+      {options.map((opt) => {
+        const isChosen       = opt === activeSelected;
+        const isUsedElsewhere = usedValues.has(opt) && !isChosen;
+
+        return (
+          <button
+            key={opt}
+            onClick={() => onPick(opt)}
+            className={cn(
+              'font-mono text-[12px] px-3 py-2 rounded-sm border transition-all duration-150 text-left',
+              isChosen
+                ? 'border-primary bg-primary/15 text-primary shadow-[0_0_12px_rgba(0,255,255,0.2)] scale-[1.02]'
+                : isUsedElsewhere
+                  ? 'border-border/20 bg-border/5 text-muted-foreground/35 hover:border-primary/30 hover:text-muted-foreground/70'
+                  : 'border-border/40 bg-[#0d1628] text-slate-300 hover:border-primary/50 hover:text-primary hover:bg-primary/5',
+            )}
+          >
+            {opt}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+// ─── Token-aware line renderer (unchanged) ────────────────────────────────────
 
 // Simple Java colouring without imports (we duplicate just a few rules here
 // to avoid a circular dependency with JavaHighlight)
-const KW_RE = /\b(public|private|class|extends|implements|void|new|return|if|else|while|for|import|static|final|abstract|int|double|boolean|String|true|false|null|this|super)\b/g;
+const KW_RE  = /\b(public|private|class|extends|implements|void|new|return|if|else|while|for|import|static|final|abstract|int|double|boolean|String|true|false|null|this|super)\b/g;
 const ANN_RE = /(@[A-Za-z_][A-Za-z0-9_]*)/g;
 const STR_RE = /("(?:[^"\\]|\\.)*")/g;
 const CMT_RE = /(\/\/[^\n]*)/g;
@@ -118,7 +143,7 @@ function colourText(text: string): React.ReactNode {
   for (const m of text.matchAll(ALL)) {
     const i = m.index ?? 0;
     if (i > last) tokens.push({ style: 'color:#cdd9e5', text: text.slice(last, i) });
-    if (m[1]) tokens.push({ style: 'color:#4a6070', text: m[1] });
+    if      (m[1]) tokens.push({ style: 'color:#4a6070', text: m[1] });
     else if (m[2]) tokens.push({ style: 'color:#e5b96b', text: m[2] });
     else if (m[3]) tokens.push({ style: 'color:#b48eff', text: m[3] });
     else if (m[4]) tokens.push({ style: 'color:#00dcff', text: m[4] });
@@ -144,47 +169,78 @@ export function FillBlanksEditor({
   onPass,
   resetKey,
 }: FillBlanksEditorProps) {
+  // All existing scoring/validation state — unchanged
   const [selected, setSelected] = useState<Record<string, string>>({});
 
-  // Reset when resetKey changes
+  // Which blank is the current target for chip selection
+  const [activeBlank, setActiveBlank] = useState<string | null>(
+    () => Object.keys(blanks)[0] ?? null,
+  );
+
+  // Reset when resetKey changes (same logic as before + re-focus first blank)
   useEffect(() => {
     setSelected({});
-  }, [resetKey]);
+    setActiveBlank(Object.keys(blanks)[0] ?? null);
+  }, [resetKey, blanks]);
 
-  // Validate on every change
+  // Validate on every change — identical to original
   useEffect(() => {
-    const ids = Object.keys(blanks);
+    const ids        = Object.keys(blanks);
     const allFilled  = ids.every((id) => selected[id] !== undefined);
     const allCorrect = ids.every((id) => selected[id] === blanks[id].correct);
     onPass(allFilled && allCorrect);
   }, [selected, blanks, onPass]);
 
-  function handleSelect(blankId: string, value: string) {
-    setSelected((prev) => ({ ...prev, [blankId]: value }));
+  // Clicking a blank in the code makes it the active target
+  function handleBlankClick(blankId: string) {
+    setActiveBlank(blankId);
   }
 
-  // ── Render the template line-by-line ────────────────────────────────────────
-  // Split on newlines first so we can render line numbers
-  const lines = codeTemplate.split('\n');
+  // Clicking a chip fills the active blank and auto-advances to the next empty one
+  function handleChipPick(value: string) {
+    if (!activeBlank) return;
+
+    const newSelected = { ...selected, [activeBlank]: value };
+    setSelected(newSelected);
+
+    // Auto-advance: find the next unfilled blank after the current one
+    const ids        = Object.keys(blanks);
+    const curIdx     = ids.indexOf(activeBlank);
+    const nextEmpty  = ids.find((id, i) => i > curIdx && newSelected[id] === undefined);
+    const firstEmpty = ids.find((id) => id !== activeBlank && newSelected[id] === undefined);
+
+    if (nextEmpty)       setActiveBlank(nextEmpty);
+    else if (firstEmpty) setActiveBlank(firstEmpty);
+    // else all filled — keep active blank so student can still swap answers
+  }
+
+  // Values that are currently used in any blank (for "used elsewhere" dimming)
+  const usedValues = new Set(Object.values(selected));
+
+  // Active blank's option set and current selection
+  const activeOptions  = activeBlank ? (blanks[activeBlank]?.options ?? []) : [];
+  const activeSelected = activeBlank ? (selected[activeBlank] ?? null)       : null;
+
+  const lines    = codeTemplate.split('\n');
+  const blankIds = Object.keys(blanks);
 
   return (
-    <div className="rounded-sm border border-border/30 bg-[#060c18] overflow-x-auto">
-      {/* Header bar */}
+    <div className="rounded-sm border border-border/30 bg-[#060c18]">
+
+      {/* ── Header bar ───────────────────────────────────────────────────── */}
       <div className="flex items-center gap-2 px-3 py-1.5 border-b border-border/20 bg-muted/5">
-        <span className="h-2 w-2 rounded-full bg-rose-500/60"   aria-hidden />
-        <span className="h-2 w-2 rounded-full bg-amber-500/60"  aria-hidden />
-        <span className="h-2 w-2 rounded-full bg-emerald-500/60"aria-hidden />
+        <span className="h-2 w-2 rounded-full bg-rose-500/60"    aria-hidden />
+        <span className="h-2 w-2 rounded-full bg-amber-500/60"   aria-hidden />
+        <span className="h-2 w-2 rounded-full bg-emerald-500/60" aria-hidden />
         <span className="ml-2 font-mono text-[10px] text-muted-foreground/40 uppercase tracking-widest">
           OpMode.java
         </span>
       </div>
 
-      {/* Code lines */}
-      <div className="px-4 py-3">
+      {/* ── Code block — horizontal scroll only here, not around the tray ── */}
+      <div className="px-4 py-3 overflow-x-auto">
         {lines.map((line, li) => {
           const segs = parseTemplate(line);
-          const hasBlanks = segs.some((s) => s.kind === 'blank');
-
           return (
             <div key={li} className="flex items-baseline leading-7">
               {/* Line number */}
@@ -197,12 +253,13 @@ export function FillBlanksEditor({
                   seg.kind === 'text' ? (
                     <span key={si}>{colourText(seg.text)}</span>
                   ) : (
-                    <BlankSelector
+                    <BlankButton
                       key={si}
                       blankId={seg.id}
                       def={blanks[seg.id]}
                       selected={selected[seg.id] ?? null}
-                      onSelect={handleSelect}
+                      isActive={activeBlank === seg.id}
+                      onClick={handleBlankClick}
                     />
                   ),
                 )}
@@ -212,12 +269,42 @@ export function FillBlanksEditor({
         })}
       </div>
 
-      {/* Legend */}
-      <div className="px-4 pb-3">
-        <p className="font-mono text-[10px] text-muted-foreground/40 uppercase tracking-widest">
-          Click the <span className="text-primary/60 border border-dashed border-primary/40 px-1 rounded">___</span> blanks to choose an answer
+      {/* ── Divider + tray header ─────────────────────────────────────────── */}
+      <div className="border-t border-border/20" />
+      <div className="px-4 pt-3 pb-2">
+        <p className="font-mono text-[10px] text-muted-foreground/50 uppercase tracking-widest">
+          {activeBlank
+            ? <>Blank {blankIds.indexOf(activeBlank) + 1} of {blankIds.length} — <span className="text-primary/60">pick an answer</span></>
+            : 'Click a blank above to select an answer'}
         </p>
       </div>
+
+      {/* ── Word-bank chip tray ───────────────────────────────────────────── */}
+      {activeBlank && (
+        <ChipTray
+          options={activeOptions}
+          activeSelected={activeSelected}
+          usedValues={usedValues}
+          onPick={handleChipPick}
+        />
+      )}
+
+      {/* ── Legend ───────────────────────────────────────────────────────── */}
+      <div className="px-4 pb-3 pt-1 flex flex-wrap gap-x-4 gap-y-1">
+        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground/30 uppercase tracking-widest">
+          <CheckCircle2 className="h-2.5 w-2.5 text-emerald-500/50" aria-hidden />
+          Correct
+        </span>
+        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground/30 uppercase tracking-widest">
+          <XCircle className="h-2.5 w-2.5 text-rose-500/50" aria-hidden />
+          Try again
+        </span>
+        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground/30 uppercase tracking-widest">
+          <span className="inline-block h-2 w-2 rounded-sm border border-border/30 bg-border/5" aria-hidden />
+          Used elsewhere
+        </span>
+      </div>
+
     </div>
   );
 }
