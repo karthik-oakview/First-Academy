@@ -269,40 +269,47 @@ export function FillBlanksEditor({
         })}
       </div>
 
-      {/* ── Divider + tray header ─────────────────────────────────────────── */}
-      <div className="border-t border-border/20" />
-      <div className="px-4 pt-3 pb-2">
-        <p className="font-mono text-[10px] text-muted-foreground/50 uppercase tracking-widest">
-          {activeBlank
-            ? <>Blank {blankIds.indexOf(activeBlank) + 1} of {blankIds.length} — <span className="text-primary/60">pick an answer</span></>
-            : 'Click a blank above to select an answer'}
-        </p>
-      </div>
+      {/* ── Answer tray — sticky to the bottom of the scroll container ──── */}
+      {/*    When content fits in the viewport it sits flush below the      */}
+      {/*    code block. When the page is taller than the viewport it pins  */}
+      {/*    at the bottom edge so blanks and choices stay visible together.*/}
+      <div className="sticky bottom-0 z-10 bg-[#060c18] border-t border-border/30 rounded-b-sm shadow-[0_-10px_28px_rgba(0,0,0,0.75)]">
 
-      {/* ── Word-bank chip tray ───────────────────────────────────────────── */}
-      {activeBlank && (
-        <ChipTray
-          options={activeOptions}
-          activeSelected={activeSelected}
-          usedValues={usedValues}
-          onPick={handleChipPick}
-        />
-      )}
+        {/* Tray prompt */}
+        <div className="px-4 pt-3 pb-2">
+          <p className="font-mono text-[10px] text-muted-foreground/50 uppercase tracking-widest">
+            {activeBlank
+              ? <><span className="text-primary/60">Blank {blankIds.indexOf(activeBlank) + 1} of {blankIds.length}</span> — pick an answer below</>
+              : 'Click a blank above to select an answer'}
+          </p>
+        </div>
 
-      {/* ── Legend ───────────────────────────────────────────────────────── */}
-      <div className="px-4 pb-3 pt-1 flex flex-wrap gap-x-4 gap-y-1">
-        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground/30 uppercase tracking-widest">
-          <CheckCircle2 className="h-2.5 w-2.5 text-emerald-500/50" aria-hidden />
-          Correct
-        </span>
-        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground/30 uppercase tracking-widest">
-          <XCircle className="h-2.5 w-2.5 text-rose-500/50" aria-hidden />
-          Try again
-        </span>
-        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground/30 uppercase tracking-widest">
-          <span className="inline-block h-2 w-2 rounded-sm border border-border/30 bg-border/5" aria-hidden />
-          Used elsewhere
-        </span>
+        {/* Word-bank chips */}
+        {activeBlank && (
+          <ChipTray
+            options={activeOptions}
+            activeSelected={activeSelected}
+            usedValues={usedValues}
+            onPick={handleChipPick}
+          />
+        )}
+
+        {/* Legend */}
+        <div className="px-4 pb-3 pt-1 flex flex-wrap gap-x-4 gap-y-1">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground/30 uppercase tracking-widest">
+            <CheckCircle2 className="h-2.5 w-2.5 text-emerald-500/50" aria-hidden />
+            Correct
+          </span>
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground/30 uppercase tracking-widest">
+            <XCircle className="h-2.5 w-2.5 text-rose-500/50" aria-hidden />
+            Try again
+          </span>
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground/30 uppercase tracking-widest">
+            <span className="inline-block h-2 w-2 rounded-sm border border-border/30 bg-border/5" aria-hidden />
+            Used elsewhere
+          </span>
+        </div>
+
       </div>
 
     </div>
