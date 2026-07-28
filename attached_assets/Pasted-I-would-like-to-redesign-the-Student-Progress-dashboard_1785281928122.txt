@@ -1,0 +1,99 @@
+I would like to redesign the Student Progress dashboard to look like a modern educational platform rather than a statistics page.
+
+IMPORTANT
+
+Do NOT start implementing immediately.
+
+First, act as a senior UX/UI designer.
+
+Analyze the current dashboard and propose 3 different dashboard layouts that better achieve the following goals.
+
+For each option, provide:
+
+• A simple wireframe (ASCII layout is fine)
+• Why you designed it that way
+• Advantages
+• Potential disadvantages
+• Which option you recommend and why
+
+Do not write code yet.
+
+====================================================
+DESIGN GOALS
+====================================================
+
+The dashboard should immediately answer three questions:
+
+1. How much have I completed?
+2. What should I learn next?
+3. What have I achieved?
+
+The dashboard should:
+
+• Reduce vertical stacking
+• Reduce visual clutter
+• Keep the most important information above the fold
+• Feel clean and modern
+• Feel like a professional learning platform
+• Preserve the existing cyber / terminal visual identity
+
+====================================================
+CONTENT TO KEEP
+====================================================
+
+Overall Progress
+
+- Progress bar
+- Missions completed
+- Continue Learning button
+
+Academy Progress
+
+- Progress for every academy
+- Compact and easy to scan
+- Entire academy row clickable
+
+Achievements
+
+Display only:
+
+Recent Badge
+
+Next Badge
+
+====================================================
+REMOVE FROM THE DASHBOARD
+====================================================
+
+Remove all visible dashboard UI related to:
+
+• Total XP
+• XP cards
+• XP progress
+• XP totals
+• XP percentages
+• Cadet rank
+• Level display
+
+If XP or levels are still needed internally, leave the logic untouched but remove them from the dashboard UI.
+
+====================================================
+RESPONSIVE DESIGN
+====================================================
+
+Desktop:
+Maximize useful information above the fold.
+
+Tablet:
+Use the best layout for medium screens.
+
+Mobile:
+Stack naturally while keeping spacing clean.
+
+====================================================
+IMPLEMENTATION
+====================================================
+
+After presenting the three layout options, wait for my approval.
+
+Do NOT implement anything until I choose one of the proposed layouts.
