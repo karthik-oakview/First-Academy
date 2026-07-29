@@ -350,9 +350,13 @@ export default function MissionControl() {
   const xpIntoLevel = xp % XP_PER_LEVEL;
   const xpPercent   = Math.round((xpIntoLevel / XP_PER_LEVEL) * 100);
 
-  // ── Overall progress ─────────────────────────────────────────────────────────
-  const overallTotal     = missions.length;
-  const overallCompleted = completedMissions.length;
+  // ── Overall progress — scoped to missions tracked in academy ID sets ─────────
+  // missions.ts may contain missions (e.g. standalone challenges) that aren't
+  // part of any academy track. Computing from the union of academy IDs keeps
+  // the overall % consistent with per-academy completion totals.
+  const ALL_TRACKED_IDS  = new Set([...ROOKIE_IDS, ...PROGRAMMING_IDS, ...MECHANICAL_IDS, ...ELECTRICAL_IDS, ...CAD_IDS]);
+  const overallTotal     = missions.filter(m => ALL_TRACKED_IDS.has(m.id)).length;
+  const overallCompleted = completedMissions.filter(id => ALL_TRACKED_IDS.has(id)).length;
   const overallPct       = overallTotal > 0 ? Math.round((overallCompleted / overallTotal) * 100) : 0;
 
   const continueHref =
@@ -853,13 +857,10 @@ export default function MissionControl() {
         </main>
 
         {/* ── Badge collection modal ──────────────────────────────────────────── */}
-        {showBadgeCollection && (
-          <BadgeCollectionModal
-            badges={badges}
-            catalog={BADGE_CATALOG}
-            onClose={() => setShowBadgeCollection(false)}
-          />
-        )}
+        <BadgeCollectionModal
+          open={showBadgeCollection}
+          onClose={() => setShowBadgeCollection(false)}
+        />
 
       </div>
     </PageTransition>
