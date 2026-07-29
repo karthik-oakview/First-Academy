@@ -178,9 +178,7 @@ export default function MechanicalAcademy() {
                           <p className="text-sm text-muted-foreground leading-relaxed">
                             {mission.description}
                           </p>
-                        </div>
-
-                        {/* Meta + action */}
+                        </div                        {/* Meta + action */}
                         <div className="flex items-center justify-between flex-wrap gap-3">
                           <div className="flex items-center gap-5">
                             <div className="flex items-center gap-1.5">

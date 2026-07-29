@@ -806,7 +806,7 @@ function MissionCheckQuiz({ questions, onFinish }: { questions: QuizQuestion[]; 
             <p className="font-mono text-[9px] text-primary/70 uppercase tracking-[0.28em] mb-2">
               Question {qIndex + 1} of {questions.length}
             </p>
-            <p className="font-mono text-base font-semibold text-foreground leading-snug">{q.question}</p>
+            <p className="font-mono text-xl font-semibold text-foreground leading-snug">{q.question}</p>
           </div>
 
           {/* Choices */}
@@ -827,7 +827,7 @@ function MissionCheckQuiz({ questions, onFinish }: { questions: QuizQuestion[]; 
                   key={i}
                   onClick={() => handleSelect(i)}
                   disabled={answered}
-                  className={`w-full text-left rounded-sm border px-4 py-3 flex items-center gap-3 transition-all duration-200 font-mono text-sm ${
+                  className={`w-full text-left rounded-sm border px-4 py-3 flex items-center gap-3 transition-all duration-200 font-mono text-lg ${
                     state === 'correct' ? 'border-emerald-400/60 bg-emerald-400/10 text-emerald-300'
                     : state === 'wrong'  ? 'border-red-400/60 bg-red-400/10 text-red-300'
                     : state === 'reveal' ? 'border-emerald-400/40 bg-emerald-400/5 text-emerald-400/80'
