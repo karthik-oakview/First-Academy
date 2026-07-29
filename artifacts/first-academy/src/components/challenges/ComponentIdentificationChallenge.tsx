@@ -1343,7 +1343,7 @@ export function ComponentIdentificationChallenge() {
                 {/* Confirmed bar */}
                 <div className="flex items-center gap-2 rounded-sm border border-primary/20 bg-primary/5 px-3 py-2 mb-3">
                   <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0" />
-                  <p className="font-mono text-xs text-primary font-semibold">
+                  <p className="font-mono text-base text-primary font-semibold">
                     ✓ {activeComp.label} identified
                   </p>
                 </div>
@@ -1360,15 +1360,15 @@ export function ComponentIdentificationChallenge() {
                         <activeComp.icon className="h-3.5 w-3.5" />
                       </div>
                       <div>
-                        <p className="font-mono text-[9px] uppercase tracking-[0.28em]" style={{ color: activeComp.glow }}>
+                        <p className="font-mono text-[11px] uppercase tracking-[0.28em]" style={{ color: activeComp.glow }}>
                           Component Briefing
                         </p>
-                        <p className="font-mono text-xs font-bold uppercase tracking-wider text-foreground">
+                        <p className="font-mono text-base font-bold uppercase tracking-wider text-foreground">
                           {activeComp.label}
                         </p>
                       </div>
                     </div>
-                    <p className="text-xs text-muted-foreground leading-relaxed border-t border-border/25 pt-3">
+                    <p className="text-base text-muted-foreground leading-relaxed border-t border-border/25 pt-3">
                       {activeComp.explanation}
                     </p>
                     {FTC_CHIP_ID[activeComp.id] && (
