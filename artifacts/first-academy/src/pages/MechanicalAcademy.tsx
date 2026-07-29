@@ -1,4 +1,4 @@
-foqurooimport { Link, useLocation } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import { motion, type Variants } from 'framer-motion';
 import { missions } from '@/data/missions';
 import { useProgress } from '@/context/ProgressContext';
