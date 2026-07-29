@@ -207,7 +207,8 @@ const MISSION_UNLOCKS: Record<string, string> = {
 
 // Missions that are always unlocked regardless of progression
 // (standalone academy starting points)
-const ALWAYS_UNLOCKED = ['MSN-001', 'MSN-024', 'MSN-034', 'MSN-046'] as const;
+// MSN-006 = Programming hub, MSN-007 = Programming P1 (first lesson)
+const ALWAYS_UNLOCKED = ['MSN-001', 'MSN-006', 'MSN-007', 'MSN-024', 'MSN-034', 'MSN-046'] as const;
 
 const DEFAULT_STATE: ProgressState = {
   xp: 0,
