@@ -165,12 +165,12 @@ export default function ElectricalAcademy() {
 
                         {/* Title + description */}
                         <div>
-                          <h2 className={`font-mono text-lg font-bold uppercase tracking-wider mb-2 transition-colors ${
+                          <h2 className={`font-mono text-xl font-bold uppercase tracking-wider mb-2 transition-colors ${
                             isCompleted ? 'text-muted-foreground/60' : ''
                           }`}>
                             {mission.title}
                           </h2>
-                          <p className="text-sm text-muted-foreground leading-relaxed">
+                          <p className="text-base text-foreground/75 leading-relaxed">
                             {mission.description}
                           </p>
                         </div>
@@ -180,7 +180,7 @@ export default function ElectricalAcademy() {
                           <div className="flex items-center gap-5">
                             <div className="flex items-center gap-1.5">
                               <Clock className="h-3.5 w-3.5 text-muted-foreground/60" aria-hidden />
-                              <span className="font-mono text-xs text-muted-foreground/60">{mission.estimatedTime}</span>
+                              <span className="font-mono text-sm text-muted-foreground/80">{mission.estimatedTime}</span>
                             </div>
                           </div>
 
