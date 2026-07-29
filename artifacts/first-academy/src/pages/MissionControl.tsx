@@ -354,7 +354,10 @@ export default function MissionControl() {
   // missions.ts may contain missions (e.g. standalone challenges) that aren't
   // part of any academy track. Computing from the union of academy IDs keeps
   // the overall % consistent with per-academy completion totals.
-  const ALL_TRACKED_IDS  = new Set([...ROOKIE_IDS, ...PROGRAMMING_IDS, ...MECHANICAL_IDS, ...ELECTRICAL_IDS, ...CAD_IDS]);
+  // MSN-006 is the Programming hub page, not a lesson — exclude it from the
+  // overall count to match how Programming Academy computes its own total.
+  const PROG_LESSON_IDS  = new Set([...PROGRAMMING_IDS].filter(id => id !== 'MSN-006'));
+  const ALL_TRACKED_IDS  = new Set([...ROOKIE_IDS, ...PROG_LESSON_IDS, ...MECHANICAL_IDS, ...ELECTRICAL_IDS, ...CAD_IDS]);
   const overallTotal     = missions.filter(m => ALL_TRACKED_IDS.has(m.id)).length;
   const overallCompleted = completedMissions.filter(id => ALL_TRACKED_IDS.has(id)).length;
   const overallPct       = overallTotal > 0 ? Math.round((overallCompleted / overallTotal) * 100) : 0;

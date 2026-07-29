@@ -6,7 +6,7 @@ import { CornerCard } from '@/components/CornerCard';
 import { SectionDivider } from '@/components/SectionDivider';
 import { PageTransition } from '@/components/PageTransition';
 import {
-  Wrench, Radio, ChevronLeft, ChevronRight, Zap, Clock,
+  Wrench, Radio, ChevronLeft, ChevronRight, Clock,
   Lock, PlayCircle, CheckCircle,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -36,10 +36,6 @@ export default function MechanicalAcademy() {
     completedMissions.includes(m.id)
   ).length;
 
-  const totalXP = mechanicalMissions.reduce((sum, m) => sum + m.xp, 0);
-  const earnedXP = mechanicalMissions
-    .filter(m => completedMissions.includes(m.id))
-    .reduce((sum, m) => sum + m.xp, 0);
 
   return (
     <PageTransition>
@@ -106,12 +102,6 @@ export default function MechanicalAcademy() {
                     {/* Stats */}
                     <div className="flex flex-col gap-3 shrink-0">
                       <div className="flex items-center gap-2">
-                        <Zap className="h-4 w-4 text-orange-400" aria-hidden />
-                        <span className="font-mono text-sm text-orange-400 font-medium">
-                          {earnedXP} / {totalXP} XP
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-2">
                         <Wrench className="h-4 w-4 text-muted-foreground/60" aria-hidden />
                         <span className="font-mono text-sm text-muted-foreground/60">
                           {completedCount} / {mechanicalMissions.length} complete
@@ -120,23 +110,6 @@ export default function MechanicalAcademy() {
                     </div>
                   </div>
 
-                  {/* XP progress bar */}
-                  {totalXP > 0 && (
-                    <div className="mt-6">
-                      <div className="flex justify-between font-mono text-[10px] text-muted-foreground uppercase tracking-wider mb-2">
-                        <span>Track Progress</span>
-                        <span className="text-orange-400">{Math.round((earnedXP / totalXP) * 100)}%</span>
-                      </div>
-                      <div className="h-1.5 w-full rounded-full bg-orange-400/10 border border-orange-400/20 overflow-hidden">
-                        <motion.div
-                          className="h-full bg-orange-400 rounded-full shadow-[0_0_8px_rgba(251,146,60,0.5)]"
-                          initial={{ width: 0 }}
-                          animate={{ width: `${(earnedXP / totalXP) * 100}%` }}
-                          transition={{ delay: 0.4, duration: 0.8, ease: 'easeOut' }}
-                        />
-                      </div>
-                    </div>
-                  )}
                 </div>
               </CornerCard>
             </motion.div>
@@ -210,12 +183,6 @@ export default function MechanicalAcademy() {
                         {/* Meta + action */}
                         <div className="flex items-center justify-between flex-wrap gap-3">
                           <div className="flex items-center gap-5">
-                            <div className="flex items-center gap-1.5">
-                              <Zap className={`h-3.5 w-3.5 ${isCompleted ? 'text-emerald-400' : 'text-orange-400'}`} aria-hidden />
-                              <span className={`font-mono text-xs font-medium ${isCompleted ? 'text-emerald-400' : 'text-orange-400'}`}>
-                                {mission.xp} XP {isCompleted && '✓'}
-                              </span>
-                            </div>
                             <div className="flex items-center gap-1.5">
                               <Clock className="h-3.5 w-3.5 text-muted-foreground/60" aria-hidden />
                               <span className="font-mono text-xs text-muted-foreground/60">{mission.estimatedTime}</span>
