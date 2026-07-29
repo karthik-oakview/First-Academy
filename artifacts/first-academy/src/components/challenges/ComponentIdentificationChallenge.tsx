@@ -722,7 +722,7 @@ function ObjectivesPanel({
             </span>
 
             {/* Label */}
-            <span className={`font-mono text-[11px] uppercase tracking-wider transition-colors ${
+            <span className={`font-mono text-sm uppercase tracking-wider transition-colors ${
               done ? 'text-muted-foreground/40 line-through' : active ? 'text-foreground' : 'text-muted-foreground/20'
             }`}>
               {comp.label}
@@ -1320,7 +1320,7 @@ export function ComponentIdentificationChallenge() {
                     <p className="font-mono text-[9px] text-muted-foreground/50 uppercase tracking-[0.25em] mb-1">
                       Find — {String(currentIndex + 1).padStart(2, '0')} of {COMPONENTS.length}
                     </p>
-                    <p className="text-xs text-muted-foreground/80 leading-relaxed">
+                    <p className="text-base text-muted-foreground/80 leading-relaxed">
                       {activeComp.hint}
                     </p>
                     <p className="font-mono text-[9px] text-muted-foreground/35 uppercase tracking-widest mt-1.5">
