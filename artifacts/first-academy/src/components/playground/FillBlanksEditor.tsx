@@ -177,6 +177,23 @@ function ChipTray({
   );
 }
 
+// ─── Shuffle helper ───────────────────────────────────────────────────────────
+
+function shuffleArray<T>(arr: T[]): T[] {
+  const out = [...arr];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+function buildShuffledOptions(blanks: Record<string, BlankDef>): Record<string, string[]> {
+  return Object.fromEntries(
+    Object.entries(blanks).map(([id, def]) => [id, shuffleArray(def.options ?? [])])
+  );
+}
+
 // ─── Main component ───────────────────────────────────────────────────────────
 
 interface FillBlanksEditorProps {
@@ -196,6 +213,11 @@ export function FillBlanksEditor({
   // ── Existing scoring/validation state — untouched ──────────────────────────
   const [selected, setSelected] = useState<Record<string, string>>({});
 
+  // ── Shuffled options — re-randomised on every reset ────────────────────────
+  const [shuffledOptions, setShuffledOptions] = useState<Record<string, string[]>>(
+    () => buildShuffledOptions(blanks),
+  );
+
   // ── Guided-focus state ─────────────────────────────────────────────────────
   const [activeBlank, setActiveBlank] = useState<string | null>(
     () => Object.keys(blanks)[0] ?? null,
@@ -212,6 +234,7 @@ export function FillBlanksEditor({
     if (advanceTimer.current) clearTimeout(advanceTimer.current);
     setSelected({});
     setActiveBlank(Object.keys(blanks)[0] ?? null);
+    setShuffledOptions(buildShuffledOptions(blanks));
   }, [resetKey, blanks]);
 
   // ── Validation — identical to original ────────────────────────────────────
@@ -281,7 +304,7 @@ export function FillBlanksEditor({
 
   // ── Derived data ───────────────────────────────────────────────────────────
   const blankIds       = Object.keys(blanks);
-  const activeOptions  = activeBlank ? (blanks[activeBlank]?.options ?? []) : [];
+  const activeOptions  = activeBlank ? (shuffledOptions[activeBlank] ?? blanks[activeBlank]?.options ?? []) : [];
   const activeSelected = activeBlank ? (selected[activeBlank] ?? null)       : null;
   const allDone        = blankIds.every((id) => selected[id] === blanks[id].correct);
 
