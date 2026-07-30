@@ -91,7 +91,6 @@ export function EditableCodePanel({
                 key={i}
                 className={cn(
                   'flex items-center leading-7',
-                  highlighted && 'bg-primary/8 rounded-sm',
                   editable    && 'bg-amber-400/4',
                 )}
               >

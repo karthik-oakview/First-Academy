@@ -13,7 +13,6 @@ export interface ResultsCardProps {
   total:         number;
   passThreshold: number;
   answers:       boolean[];
-  xp:            number;
   badgeEmoji?:   string;
   badgeLabel?:   string;
   onReview:      () => void;
@@ -26,7 +25,6 @@ export function ResultsCard({
   total,
   passThreshold,
   answers,
-  xp,
   badgeEmoji,
   badgeLabel,
   onReview,
@@ -114,10 +112,6 @@ export function ResultsCard({
                 <span className="font-mono text-xs text-primary/80 uppercase tracking-wider">{badgeLabel}</span>
               </div>
             )}
-            <div className="flex flex-col items-center gap-1.5 rounded-sm border border-border/30 bg-muted/5 px-5 py-3">
-              <span className="font-mono text-2xl font-bold text-primary">+{xp}</span>
-              <span className="font-mono text-xs text-muted-foreground/60 uppercase tracking-wider">XP Earned</span>
-            </div>
           </motion.div>
         )}
 

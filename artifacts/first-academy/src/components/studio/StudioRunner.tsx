@@ -294,7 +294,6 @@ export function StudioRunner({ lesson, exercisePanels }: StudioRunnerProps) {
                 total={lesson.quiz.length}
                 passThreshold={lesson.passThreshold}
                 answers={answers}
-                xp={lesson.xp}
                 badgeEmoji={lesson.badgeEmoji}
                 badgeLabel={lesson.badgeLabel}
                 onReview={() => setPhase('review')}
@@ -330,7 +329,6 @@ export function StudioRunner({ lesson, exercisePanels }: StudioRunnerProps) {
             >
               <CompletionScreen
                 title={lesson.title}
-                xp={lesson.xp}
                 badgeEmoji={lesson.badgeEmoji}
                 badgeLabel={lesson.badgeLabel}
                 completionMessage={lesson.completionMessage}

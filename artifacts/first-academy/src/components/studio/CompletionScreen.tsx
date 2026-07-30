@@ -22,7 +22,6 @@ export interface CompletionCelebration {
 
 export interface CompletionScreenProps {
   title:              string;
-  xp:                 number;
   badgeEmoji?:        string;
   badgeLabel?:        string;
   completionMessage?: string;
@@ -30,32 +29,8 @@ export interface CompletionScreenProps {
   celebration?:       CompletionCelebration;
 }
 
-// Animated XP counter that counts up from 0 to target
-function XPCounter({ target }: { target: number }) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    let frame: number;
-    const start     = performance.now();
-    const duration  = 1200; // ms
-
-    function tick(now: number) {
-      const elapsed = Math.min(now - start, duration);
-      const progress = 1 - Math.pow(1 - elapsed / duration, 3); // ease-out cubic
-      setCount(Math.round(progress * target));
-      if (elapsed < duration) frame = requestAnimationFrame(tick);
-    }
-
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [target]);
-
-  return <span>{count}</span>;
-}
-
 export function CompletionScreen({
   title,
-  xp,
   badgeEmoji,
   badgeLabel,
   completionMessage,
@@ -122,17 +97,6 @@ export function CompletionScreen({
             </div>
           )}
 
-          <div className="flex flex-col items-center gap-2 rounded-sm border border-border/30 bg-muted/5 px-7 py-4">
-            <span className="font-mono text-3xl font-bold text-primary">
-              +<XPCounter target={xp} />
-            </span>
-            <span className="font-mono text-xs text-muted-foreground/60 uppercase tracking-wider">
-              XP Earned
-            </span>
-            <span className="font-mono text-[10px] text-muted-foreground/40 uppercase tracking-widest">
-              Total Progress
-            </span>
-          </div>
         </motion.div>
 
         {/* Final Challenge celebration stats (MSN-023 only) */}
