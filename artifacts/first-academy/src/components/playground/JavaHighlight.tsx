@@ -105,7 +105,7 @@ function HighlightedLine({ lineNumber, text, highlighted, showNumbers }: LinePro
 
   return (
     <div
-      className={`flex group ${highlighted ? 'bg-primary/10 rounded-sm' : ''}`}
+      className="flex group"
     >
       {showNumbers && (
         <span
