@@ -226,6 +226,8 @@ export function FillBlanksEditor({
   // Ref map: blankId → the button DOM node (for scroll-into-view)
   const blankRefs     = useRef<Record<string, HTMLButtonElement | null>>({});
   const codeScrollRef = useRef<HTMLDivElement>(null);
+  // Ref to the answer tray — scrolled into view when active blank changes
+  const trayRef       = useRef<HTMLDivElement>(null);
   // Pending auto-advance timer — cleared on reset
   const advanceTimer  = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -244,6 +246,15 @@ export function FillBlanksEditor({
     const allCorrect = ids.every((id) => selected[id] === blanks[id].correct);
     onPass(allFilled && allCorrect);
   }, [selected, blanks, onPass]);
+
+  // ── Scroll chip tray into view when active blank changes ──────────────────
+  useEffect(() => {
+    if (!activeBlank || !trayRef.current) return;
+    const raf = requestAnimationFrame(() => {
+      trayRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [activeBlank]);
 
   // ── Scroll active blank to vertical centre of the code pane ───────────────
   useEffect(() => {
@@ -369,7 +380,7 @@ export function FillBlanksEditor({
       </div>
 
       {/* ── Answer tray — always visible immediately below code pane ─────── */}
-      <div className="shrink-0 border-t border-border/25 bg-[#060c18]">
+      <div ref={trayRef} className="shrink-0 border-t border-border/25 bg-[#060c18]">
 
         {/* Tray header */}
         <div className="flex items-center justify-between px-4 pt-3 pb-2">
