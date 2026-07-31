@@ -115,7 +115,7 @@ export function JavaAnatomyWidget({ fullStatement, parts, onPass, resetKey }: Pr
                 <p className={cn('font-mono text-[10px] uppercase tracking-widest mb-1', activePart.colorClass, 'opacity-60')}>
                   {activePart.label}
                 </p>
-                <p className="font-mono text-xs text-muted-foreground/80 leading-relaxed">
+                <p className="font-mono text-xs text-foreground/85 leading-relaxed">
                   {activePart.explanation}
                 </p>
               </div>

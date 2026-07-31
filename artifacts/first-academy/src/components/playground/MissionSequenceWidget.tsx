@@ -115,7 +115,7 @@ export function MissionSequenceWidget({
                 exit={{ opacity: 0, x: 8 }}
                 className="flex flex-col gap-3"
               >
-                <p className="font-mono text-xs text-muted-foreground/70 leading-relaxed">
+                <p className="font-mono text-xs text-foreground/80 leading-relaxed">
                   {step.question}
                 </p>
 

@@ -129,7 +129,7 @@ export function CodeFixWidget({ rounds, onPass, resetKey }: Props) {
             className="flex flex-col gap-4"
           >
             {/* Round title */}
-            <p className="font-mono text-xs text-muted-foreground/60 leading-relaxed">
+            <p className="font-mono text-xs text-foreground/75 leading-relaxed">
               {round.title}
             </p>
 

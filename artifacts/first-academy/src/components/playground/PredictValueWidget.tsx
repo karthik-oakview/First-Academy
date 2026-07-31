@@ -133,7 +133,7 @@ export function PredictValueWidget({ varName, steps, options, correct, onPass, r
             animate={{ opacity: 1, y: 0 }}
             className="flex items-center justify-center gap-4"
           >
-            <span className="font-mono text-sm text-muted-foreground/60">Current value:</span>
+            <span className="font-mono text-sm text-foreground/75">Current value:</span>
             <AnimatePresence mode="popLayout">
               <motion.span
                 key={String(currentTraceValue ?? steps[steps.length - 1].resultValue)}
@@ -154,7 +154,7 @@ export function PredictValueWidget({ varName, steps, options, correct, onPass, r
       {/* Multiple choice */}
       {!submitted ? (
         <div className="space-y-3">
-          <p className="font-mono text-xs text-muted-foreground/60 uppercase tracking-widest text-center">
+          <p className="font-mono text-xs text-foreground/75 uppercase tracking-widest text-center">
             What is the final value of <span className="text-primary">{varName}</span>?
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">

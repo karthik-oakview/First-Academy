@@ -87,7 +87,7 @@ export function IfBranchWidget({
       </div>
 
       {/* ── Question ────────────────────────────────────────────────────── */}
-      <p className="font-mono text-sm text-muted-foreground/80">{question}</p>
+      <p className="font-mono text-sm text-foreground/85">{question}</p>
 
       {/* ── MCQ buttons ─────────────────────────────────────────────────── */}
       <div className="flex flex-wrap gap-2">

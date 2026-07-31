@@ -213,7 +213,7 @@ export function ExerciseRunner({
             <h2 className="font-mono text-base font-bold uppercase tracking-wide">
               {exercise.title}
             </h2>
-            <p className="text-sm text-muted-foreground leading-relaxed mt-1">
+            <p className="text-sm text-foreground/80 leading-relaxed mt-1">
               {exercise.description}
             </p>
 
