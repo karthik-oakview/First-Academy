@@ -71,7 +71,7 @@ export function VariableMatchWidget({ pairs, values, onPass, resetKey }: Props) 
   return (
     <div className="flex flex-col gap-6">
       {/* Instruction */}
-      <p className="font-mono text-xs text-foreground/75 text-center uppercase tracking-widest">
+      <p className="font-mono text-xs text-white/80 text-center uppercase tracking-widest">
         {selectedVal
           ? 'Now click the variable that matches this value →'
           : 'Click a value below, then click the matching variable'}

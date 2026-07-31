@@ -239,7 +239,7 @@ export function PlaygroundRunner({ lesson, onComplete }: PlaygroundRunnerProps) 
             <h2 className="font-mono text-base font-bold uppercase tracking-wide text-foreground">
               {exercise.title}
             </h2>
-            <p className="text-sm text-foreground/80 leading-relaxed mt-1">
+            <p className="text-sm text-white/85 leading-relaxed mt-1">
               {exercise.description}
             </p>
 
