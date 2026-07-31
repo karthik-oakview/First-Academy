@@ -21,14 +21,14 @@ interface Token {
 // ─── Token colours (CSSProperties objects — no Tailwind purge risk) ──────────
 
 const TOKEN_STYLE: Record<TokenKind, React.CSSProperties> = {
-  comment:    { color: '#4a6070' },
+  comment:    { color: '#7fa8c0' },
   string:     { color: '#e5b96b' },
   annotation: { color: '#b48eff' },
   keyword:    { color: '#00dcff' },
   type:       { color: '#7dd3c8' },
   number:     { color: '#f4a26b' },
   method:     { color: '#a8d8a8' },
-  plain:      { color: '#cdd9e5' },
+  plain:      { color: '#e2eaf2' },
 };
 
 // ─── Tokeniser ────────────────────────────────────────────────────────────────
@@ -105,7 +105,7 @@ function HighlightedLine({ lineNumber, text, highlighted, showNumbers }: LinePro
 
   return (
     <div
-      className="flex group"
+      className={`flex group ${highlighted ? 'bg-primary/10 rounded-sm' : ''}`}
     >
       {showNumbers && (
         <span

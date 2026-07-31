@@ -41,7 +41,7 @@ function colourText(text: string): React.ReactNode {
   for (const m of text.matchAll(ALL)) {
     const i = m.index ?? 0;
     if (i > last) tokens.push({ style: 'color:#cdd9e5', text: text.slice(last, i) });
-    if      (m[1]) tokens.push({ style: 'color:#4a6070', text: m[1] });
+    if      (m[1]) tokens.push({ style: 'color:#7fa8c0', text: m[1] });
     else if (m[2]) tokens.push({ style: 'color:#e5b96b', text: m[2] });
     else if (m[3]) tokens.push({ style: 'color:#b48eff', text: m[3] });
     else if (m[4]) tokens.push({ style: 'color:#00dcff', text: m[4] });
