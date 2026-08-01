@@ -79,7 +79,7 @@ export default function About() {
             {/* Academy tracks */}
             <motion.section variants={fadeUp} className="flex flex-col gap-6">
               <div className="flex flex-col gap-1">
-                <p className="font-mono text-xs text-primary tracking-widest uppercase">What We Teach</p>
+                <p className="font-mono text-xs text-primary tracking-widest uppercase">What You'll Learn</p>
                 <h2 className="text-xl font-bold tracking-tight">Five Academy Tracks</h2>
                 <p className="text-sm text-foreground/60">Each track is a self-contained curriculum with progressive missions, exercises, and checkpoints.</p>
               </div>
