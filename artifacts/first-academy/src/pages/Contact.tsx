@@ -29,20 +29,23 @@ export default function Contact() {
     setSubmitting(true);
     setError(null);
     try {
-      const res = await fetch('https://formsubmit.co/ajax/karthik.oakview@gmail.com', {
+      const fd = new FormData(e.currentTarget);
+      const res = await fetch('/api/contact', {
         method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new FormData(e.currentTarget),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name:            fd.get('name'),
+          email:           fd.get('email'),
+          ftc_team_number: fd.get('ftc_team_number'),
+          subject:         fd.get('subject'),
+          message:         fd.get('message'),
+        }),
       });
-      // Parse JSON — if FormSubmit returns HTML (activation page) this will throw
-      let data: { success?: string | boolean } | null = null;
-      try { data = await res.json(); } catch { /* HTML response = activation pending */ }
-
-      if (data?.success === 'true' || data?.success === true) {
+      const data = await res.json() as { success: boolean; reason?: string };
+      if (data.success) {
         navigate('/thank-you');
       } else {
-        // FormSubmit returned something other than success — likely awaiting activation
-        setError('activation');
+        setError(data.reason === 'activation' ? 'activation' : 'network');
       }
     } catch {
       setError('network');

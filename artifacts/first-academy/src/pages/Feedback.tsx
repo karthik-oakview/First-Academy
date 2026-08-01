@@ -78,20 +78,23 @@ export default function Feedback() {
     setSubmitting(true);
     setError(null);
     try {
-      const res = await fetch('https://formsubmit.co/ajax/karthik.oakview@gmail.com', {
+      const fd = new FormData(e.currentTarget);
+      const res = await fetch('/api/feedback', {
         method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new FormData(e.currentTarget),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          academy:  fd.get('academy'),
+          mission:  fd.get('mission'),
+          category: fd.get('category'),
+          rating:   fd.get('rating'),
+          comments: fd.get('comments'),
+        }),
       });
-      // Parse JSON — if FormSubmit returns HTML (activation page) this will throw
-      let data: { success?: string | boolean } | null = null;
-      try { data = await res.json(); } catch { /* HTML response = activation pending */ }
-
-      if (data?.success === 'true' || data?.success === true) {
+      const data = await res.json() as { success: boolean; reason?: string };
+      if (data.success) {
         navigate('/thank-you');
       } else {
-        // FormSubmit returned something other than success — likely awaiting activation
-        setError('activation');
+        setError(data.reason === 'activation' ? 'activation' : 'network');
       }
     } catch {
       setError('network');
