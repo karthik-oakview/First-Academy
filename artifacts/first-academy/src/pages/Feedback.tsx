@@ -71,25 +71,30 @@ export default function Feedback() {
   const [, navigate] = useLocation();
   const [rating, setRating] = useState(0);
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<'activation' | 'network' | null>(null);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setSubmitting(true);
-    setError(false);
+    setError(null);
     try {
       const res = await fetch('https://formsubmit.co/ajax/karthik.oakview@gmail.com', {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: new FormData(e.currentTarget),
       });
-      if (res.ok) {
+      // Parse JSON — if FormSubmit returns HTML (activation page) this will throw
+      let data: { success?: string | boolean } | null = null;
+      try { data = await res.json(); } catch { /* HTML response = activation pending */ }
+
+      if (data?.success === 'true' || data?.success === true) {
         navigate('/thank-you');
       } else {
-        setError(true);
+        // FormSubmit returned something other than success — likely awaiting activation
+        setError('activation');
       }
     } catch {
-      setError(true);
+      setError('network');
     } finally {
       setSubmitting(false);
     }
@@ -239,10 +244,18 @@ export default function Feedback() {
                 </div>
 
                 {/* Error message */}
-                {error && (
+                {error === 'activation' && (
+                  <div className="flex items-start gap-2 rounded-sm border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-300">
+                    <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden />
+                    <span>
+                      <strong className="font-mono uppercase tracking-wide text-amber-300">Action needed:</strong> FormSubmit sent a one-time confirmation email to karthik.oakview@gmail.com. Click the activation link in that email, then submit this form again and it will go through.
+                    </span>
+                  </div>
+                )}
+                {error === 'network' && (
                   <div className="flex items-center gap-2 rounded-sm border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-sm text-rose-400">
                     <AlertCircle className="h-4 w-4 shrink-0" aria-hidden />
-                    Something went wrong. Please try again or email us directly at karthik.oakview@gmail.com.
+                    Unable to send your message. Please email us directly at karthik.oakview@gmail.com.
                   </div>
                 )}
 
