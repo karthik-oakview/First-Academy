@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { Link, useLocation } from 'wouter';
+import { useState, useEffect } from 'react';
+import { Link } from 'wouter';
 import { motion, type Variants } from 'framer-motion';
-import { Wrench, Radio, Star, Send, ChevronLeft, Loader2, AlertCircle } from 'lucide-react';
+import { Wrench, Radio, Star, Send, ChevronLeft } from 'lucide-react';
 import { PageTransition } from '@/components/PageTransition';
 
 const fadeUp: Variants = {
@@ -68,40 +68,13 @@ function StarRating({ value, onChange }: { value: number; onChange: (v: number) 
 }
 
 export default function Feedback() {
-  const [, navigate] = useLocation();
   const [rating, setRating] = useState(0);
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<'activation' | 'network' | null>(null);
+  const [nextUrl, setNextUrl] = useState('');
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setSubmitting(true);
-    setError(null);
-    try {
-      const fd = new FormData(e.currentTarget);
-      const res = await fetch('/api/feedback', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          academy:  fd.get('academy'),
-          mission:  fd.get('mission'),
-          category: fd.get('category'),
-          rating:   fd.get('rating'),
-          comments: fd.get('comments'),
-        }),
-      });
-      const data = await res.json() as { success: boolean; reason?: string };
-      if (data.success) {
-        navigate('/thank-you');
-      } else {
-        setError(data.reason === 'activation' ? 'activation' : 'network');
-      }
-    } catch {
-      setError('network');
-    } finally {
-      setSubmitting(false);
-    }
-  }
+  // Must be absolute for FormSubmit's redirect to work
+  useEffect(() => {
+    setNextUrl(`${window.location.origin}/thank-you`);
+  }, []);
 
   return (
     <PageTransition>
@@ -148,24 +121,23 @@ export default function Feedback() {
               </p>
             </motion.div>
 
-            {/* Form
-                ── FormSubmit setup ──────────────────────────────────────────────
-                1. Replace YOUR_FEEDBACK_EMAIL_HERE with your email address.
-                2. Replace the _next value with your deployed site URL + /thank-you
-                   e.g. https://firstacademy.example.com/thank-you
-                3. On first submission FormSubmit will send a confirmation email —
-                   click the link to activate the form endpoint.
-                ─────────────────────────────────────────────────────────────── */}
             <motion.div variants={fadeUp}>
+              {/*
+                Native HTML POST to FormSubmit — no AJAX, no CORS.
+                First submission triggers a one-time activation email to karthik.oakview@gmail.com.
+                After clicking the activation link, all future submissions go straight through.
+              */}
               <form
-                onSubmit={handleSubmit}
+                action="https://formsubmit.co/karthik.oakview@gmail.com"
+                method="POST"
                 className="flex flex-col gap-5"
               >
-                {/* FormSubmit configuration */}
+                {/* FormSubmit config */}
                 <input type="hidden" name="_subject"  value="First Academy — Feedback Submission" />
                 <input type="hidden" name="_captcha"  value="false" />
                 <input type="hidden" name="_template" value="table" />
-                {/* Rating is passed as text since it's controlled by React state */}
+                <input type="hidden" name="_next"     value={nextUrl} />
+                {/* Rating stored as hidden text input reflecting React state */}
                 <input type="hidden" name="rating"    value={rating > 0 ? `${rating}/5 — ${STAR_LABELS[rating]}` : 'Not rated'} />
 
                 {/* Academy + Mission */}
@@ -246,22 +218,6 @@ export default function Feedback() {
                   />
                 </div>
 
-                {/* Error message */}
-                {error === 'activation' && (
-                  <div className="flex items-start gap-2 rounded-sm border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-300">
-                    <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden />
-                    <span>
-                      <strong className="font-mono uppercase tracking-wide text-amber-300">Action needed:</strong> FormSubmit sent a one-time confirmation email to karthik.oakview@gmail.com. Click the activation link in that email, then submit this form again and it will go through.
-                    </span>
-                  </div>
-                )}
-                {error === 'network' && (
-                  <div className="flex items-center gap-2 rounded-sm border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-sm text-rose-400">
-                    <AlertCircle className="h-4 w-4 shrink-0" aria-hidden />
-                    Unable to send your message. Please email us directly at karthik.oakview@gmail.com.
-                  </div>
-                )}
-
                 {/* Submit row */}
                 <div className="flex items-center justify-between gap-4 pt-1">
                   <p className="text-xs text-muted-foreground/50 font-mono">
@@ -269,13 +225,10 @@ export default function Feedback() {
                   </p>
                   <button
                     type="submit"
-                    disabled={submitting}
-                    className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest px-5 py-2.5 rounded-sm bg-primary text-primary-foreground hover:bg-primary/90 active:scale-95 transition-all disabled:opacity-60 disabled:pointer-events-none"
+                    className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest px-5 py-2.5 rounded-sm bg-primary text-primary-foreground hover:bg-primary/90 active:scale-95 transition-all"
                   >
-                    {submitting
-                      ? <><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />Sending…</>
-                      : <><Send className="h-3.5 w-3.5" aria-hidden />Submit Feedback</>
-                    }
+                    <Send className="h-3.5 w-3.5" aria-hidden />
+                    Submit Feedback
                   </button>
                 </div>
               </form>
