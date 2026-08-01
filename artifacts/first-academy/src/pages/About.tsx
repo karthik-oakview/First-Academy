@@ -100,6 +100,19 @@ export default function About() {
 
             <motion.div variants={fadeUp} className="border-t border-border/30" />
 
+            {/* Why I Built First Academy */}
+            <motion.section variants={fadeUp} className="flex flex-col gap-4">
+              <p className="font-mono text-xs text-primary tracking-widest uppercase">Why I Built First Academy</p>
+              <p className="text-base text-foreground/75 leading-relaxed max-w-2xl">
+                As both an FTC mentor and an FRC student leader, I wanted to create a learning platform that makes robotics education more engaging and accessible. Instead of relying only on manuals or videos, students learn by completing interactive missions and applying concepts through hands-on exercises.
+              </p>
+              <p className="text-base text-foreground/75 leading-relaxed max-w-2xl">
+                My goal is to help FTC students gain the confidence and skills they need to contribute to their teams, compete successfully, and develop a strong foundation in engineering and robotics.
+              </p>
+            </motion.section>
+
+            <motion.div variants={fadeUp} className="border-t border-border/30" />
+
             {/* Roadmap */}
             <motion.section variants={fadeUp} className="flex flex-col gap-6">
               <div className="flex flex-col gap-1">
@@ -128,6 +141,24 @@ export default function About() {
                 ))}
               </div>
             </motion.section>
+
+            <motion.div variants={fadeUp} className="border-t border-border/30" />
+
+            {/* About the Creator */}
+            <motion.section variants={fadeUp} className="flex flex-col gap-4">
+              <p className="font-mono text-xs text-primary tracking-widest uppercase">About the Creator</p>
+              <p className="text-base text-foreground/75 leading-relaxed max-w-2xl">
+                Hi, I'm Karthik.
+              </p>
+              <p className="text-base text-foreground/75 leading-relaxed max-w-2xl">
+                I'm a high school student passionate about robotics, engineering, and STEM education. As an FRC student leader and FTC mentor, I've worked with students of different experience levels and saw how difficult it can be for new members to find structured, interactive learning resources.
+              </p>
+              <p className="text-base text-foreground/75 leading-relaxed max-w-2xl">
+                I created First Academy to make FTC learning more engaging through hands-on missions, interactive exercises, and real-world robotics concepts. My goal is to help students build confidence, develop practical engineering skills, and contribute to their teams from day one.
+              </p>
+            </motion.section>
+
+            <motion.div variants={fadeUp} className="border-t border-border/30" />
 
             {/* CTA */}
             <motion.section
