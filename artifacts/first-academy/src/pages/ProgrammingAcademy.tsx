@@ -228,7 +228,7 @@ export default function ProgrammingAcademy() {
 
         {/* Footer */}
         <footer className="border-t border-border/40 bg-[#070b14] py-8 mt-8">
-          <div className="container mx-auto px-6 flex items-center justify-between gap-4 flex-wrap">
+          <div className="container mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 flex-wrap">
             <div className="flex items-center gap-3">
               <div className="h-6 w-6 rounded bg-primary/20 flex items-center justify-center border border-primary/30" aria-hidden>
                 <Wrench className="h-3 w-3 text-primary" />
@@ -237,6 +237,11 @@ export default function ProgrammingAcademy() {
                 First Academy
               </span>
             </div>
+            <nav className="flex gap-4 font-mono text-xs text-muted-foreground tracking-widest" aria-label="Footer navigation">
+              <Link href="/about"    className="hover:text-primary transition-colors">ABOUT</Link>
+              <Link href="/contact"  className="hover:text-primary transition-colors">CONTACT</Link>
+              <Link href="/feedback" className="hover:text-primary transition-colors">FEEDBACK</Link>
+            </nav>
             <p className="text-xs text-muted-foreground/60 font-mono tracking-widest">
               &copy; {new Date().getFullYear()} ALL SYSTEMS NOMINAL.
             </p>

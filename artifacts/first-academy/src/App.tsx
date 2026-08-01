@@ -10,6 +10,10 @@ import MechanicalAcademy  from '@/pages/MechanicalAcademy';
 import ElectricalAcademy  from '@/pages/ElectricalAcademy';
 import RookieAcademy      from '@/pages/RookieAcademy';
 import CadAcademy         from '@/pages/CadAcademy';
+import About              from '@/pages/About';
+import Contact            from '@/pages/Contact';
+import Feedback           from '@/pages/Feedback';
+import ThankYou           from '@/pages/ThankYou';
 import { Route, Switch, Router as WouterRouter } from 'wouter';
 import { ProgressProvider } from '@/context/ProgressContext';
 
@@ -26,6 +30,10 @@ function Router() {
       <Route path="/electrical-academy"  component={ElectricalAcademy} />
       <Route path="/rookie-academy"      component={RookieAcademy} />
       <Route path="/cad-academy"         component={CadAcademy} />
+      <Route path="/about"               component={About} />
+      <Route path="/contact"             component={Contact} />
+      <Route path="/feedback"            component={Feedback} />
+      <Route path="/thank-you"           component={ThankYou} />
       <Route component={NotFound} />
     </Switch>
   );

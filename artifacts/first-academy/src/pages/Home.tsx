@@ -44,22 +44,29 @@ function Navbar() {
           </span>
         </Link>
 
-        {/* Desktop CTAs — disabled until auth is live */}
-        <div className="hidden md:flex items-center gap-4">
-          <Button
-            variant="outline" size="sm"
-            disabled
-            className="font-mono uppercase text-xs h-9 border-border/30 text-muted-foreground/30 bg-transparent pointer-events-none select-none"
-          >
-            Sign In
-          </Button>
-          <Button
-            size="sm"
-            disabled
-            className="font-mono uppercase text-xs h-9 bg-muted/20 text-muted-foreground/30 border border-border/20 pointer-events-none select-none shadow-none"
-          >
-            Join
-          </Button>
+        {/* Desktop nav */}
+        <div className="hidden md:flex items-center gap-6">
+          <nav className="flex items-center gap-5 font-mono text-xs uppercase tracking-widest text-muted-foreground" aria-label="Site navigation">
+            <Link href="/about"    className="hover:text-primary transition-colors">About</Link>
+            <Link href="/contact"  className="hover:text-primary transition-colors">Contact</Link>
+            <Link href="/feedback" className="hover:text-primary transition-colors">Feedback</Link>
+          </nav>
+          <div className="flex items-center gap-4">
+            <Button
+              variant="outline" size="sm"
+              disabled
+              className="font-mono uppercase text-xs h-9 border-border/30 text-muted-foreground/30 bg-transparent pointer-events-none select-none"
+            >
+              Sign In
+            </Button>
+            <Button
+              size="sm"
+              disabled
+              className="font-mono uppercase text-xs h-9 bg-muted/20 text-muted-foreground/30 border border-border/20 pointer-events-none select-none shadow-none"
+            >
+              Join
+            </Button>
+          </div>
         </div>
 
         {/* Mobile menu toggle */}
@@ -82,8 +89,13 @@ function Navbar() {
         <div
           id={menuId}
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-border/40 bg-background px-6 py-4 flex flex-col gap-2"
+          className="md:hidden border-t border-border/40 bg-background px-6 py-4 flex flex-col gap-3"
         >
+          <nav className="flex flex-col pb-2 border-b border-border/30" aria-label="Mobile site navigation">
+            <Link href="/about"    onClick={() => setMobileMenuOpen(false)} className="font-mono text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors py-2">About</Link>
+            <Link href="/contact"  onClick={() => setMobileMenuOpen(false)} className="font-mono text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors py-2">Contact</Link>
+            <Link href="/feedback" onClick={() => setMobileMenuOpen(false)} className="font-mono text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors py-2">Feedback</Link>
+          </nav>
           <Button
             variant="outline"
             disabled
@@ -229,9 +241,9 @@ function Footer() {
           <span className="font-mono font-bold text-lg tracking-widest uppercase text-foreground/90">First Academy</span>
         </div>
         <nav className="flex gap-4 font-mono text-xs text-muted-foreground tracking-widest" aria-label="Footer navigation">
-          <Link href="#" className="hover:text-primary transition-colors">TERMS</Link>
-          <Link href="#" className="hover:text-primary transition-colors">PRIVACY</Link>
-          <Link href="#" className="hover:text-primary transition-colors">STATUS</Link>
+          <Link href="/about"    className="hover:text-primary transition-colors">ABOUT</Link>
+          <Link href="/contact"  className="hover:text-primary transition-colors">CONTACT</Link>
+          <Link href="/feedback" className="hover:text-primary transition-colors">FEEDBACK</Link>
         </nav>
         <p className="text-xs text-muted-foreground/60 font-mono tracking-widest">
           &copy; {new Date().getFullYear()} ALL SYSTEMS NOMINAL.
