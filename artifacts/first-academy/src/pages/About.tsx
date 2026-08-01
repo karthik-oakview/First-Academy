@@ -63,15 +63,14 @@ export default function About() {
             {/* Mission statement */}
             <motion.section variants={fadeUp} className="flex flex-col gap-4">
               <p className="font-mono text-xs text-primary tracking-widest uppercase">Mission Statement</p>
-              <h1 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight">
-                Built for FTC Teams.<br />
-                <span className="text-primary">Learn by Doing.</span>
-              </h1>
               <p className="text-base text-foreground/75 leading-relaxed max-w-2xl">
-                First Academy is an interactive learning platform built specifically for FIRST Tech Challenge (FTC) students and teams. We believe the best way to learn robotics is through hands-on exercises, not passive reading. Every lesson is a mission — complete exercises, pass checkpoints, and build real skills you can apply on competition day.
+                First Academy is an interactive learning platform that I created specifically for FIRST® Tech Challenge (FTC) students and teams. I believe robotics is learned best by building, experimenting, and solving real problems—not by reading long manuals.
               </p>
               <p className="text-base text-foreground/75 leading-relaxed max-w-2xl">
-                Our curriculum spans the full spectrum of FTC engineering: from rookie fundamentals and Java programming to mechanical design, electrical systems, and CAD modeling. Whether you're a first-year student picking up a wrench for the first time or a veteran coder tuning autonomous routines, First Academy meets you where you are.
+                Every lesson is designed as a mission where students complete interactive exercises, master key concepts, earn certifications, and develop the confidence to apply those skills during competitions.
+              </p>
+              <p className="text-base text-foreground/75 leading-relaxed max-w-2xl">
+                Whether you're assembling your first robot, writing your first Java program, designing CAD models, or preparing for your next tournament, First Academy provides a structured learning path to help you build knowledge and practical experience.
               </p>
             </motion.section>
 
