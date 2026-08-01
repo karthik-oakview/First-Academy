@@ -1,8 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useRef } from 'react';
 import { Link } from 'wouter';
 import { motion, type Variants } from 'framer-motion';
-import { Wrench, Radio, Star, Send, ChevronLeft } from 'lucide-react';
+import { Wrench, Radio, Star, Send, ChevronLeft, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { PageTransition } from '@/components/PageTransition';
+
+// ── Replace this with your Formspree form ID once you create it at formspree.io ──
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/REPLACE_WITH_FORM_ID";
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -68,13 +71,42 @@ function StarRating({ value, onChange }: { value: number; onChange: (v: number) 
 }
 
 export default function Feedback() {
+  const formRef = useRef<HTMLFormElement>(null);
   const [rating, setRating] = useState(0);
-  const [nextUrl, setNextUrl] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  // Must be absolute for FormSubmit's redirect to work
-  useEffect(() => {
-    setNextUrl(`${window.location.origin}/thank-you`);
-  }, []);
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setSubmitting(true);
+    setError(null);
+    setSubmitted(false);
+
+    // Attach the star rating to the FormData before sending
+    const fd = new FormData(e.currentTarget);
+    fd.set('rating', rating > 0 ? `${rating}/5 — ${STAR_LABELS[rating]}` : 'Not rated');
+
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        body: fd,
+        headers: { Accept: 'application/json' },
+      });
+
+      if (res.ok) {
+        setSubmitted(true);
+        setRating(0);
+        formRef.current?.reset();
+      } else {
+        setError('Unable to send your feedback. Please try again later.');
+      }
+    } catch {
+      setError('Unable to send your feedback. Please try again later.');
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   return (
     <PageTransition>
@@ -122,24 +154,11 @@ export default function Feedback() {
             </motion.div>
 
             <motion.div variants={fadeUp}>
-              {/*
-                Native HTML POST to FormSubmit — no AJAX, no CORS.
-                First submission triggers a one-time activation email to karthik.oakview@gmail.com.
-                After clicking the activation link, all future submissions go straight through.
-              */}
               <form
-                action="https://formsubmit.co/karthik.oakview@gmail.com"
-                method="POST"
+                ref={formRef}
+                onSubmit={handleSubmit}
                 className="flex flex-col gap-5"
               >
-                {/* FormSubmit config */}
-                <input type="hidden" name="_subject"  value="First Academy — Feedback Submission" />
-                <input type="hidden" name="_captcha"  value="false" />
-                <input type="hidden" name="_template" value="table" />
-                <input type="hidden" name="_next"     value={nextUrl} />
-                {/* Rating stored as hidden text input reflecting React state */}
-                <input type="hidden" name="rating"    value={rating > 0 ? `${rating}/5 — ${STAR_LABELS[rating]}` : 'Not rated'} />
-
                 {/* Academy + Mission */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="flex flex-col gap-1.5">
@@ -218,6 +237,22 @@ export default function Feedback() {
                   />
                 </div>
 
+                {/* Success message */}
+                {submitted && (
+                  <div className="flex items-start gap-2 rounded-sm border border-emerald-400/30 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-400">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" aria-hidden />
+                    <span>✅ Thank you! Your message has been sent successfully.</span>
+                  </div>
+                )}
+
+                {/* Error message */}
+                {error && (
+                  <div className="flex items-center gap-2 rounded-sm border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-sm text-rose-400">
+                    <AlertCircle className="h-4 w-4 shrink-0" aria-hidden />
+                    {error}
+                  </div>
+                )}
+
                 {/* Submit row */}
                 <div className="flex items-center justify-between gap-4 pt-1">
                   <p className="text-xs text-muted-foreground/50 font-mono">
@@ -225,10 +260,13 @@ export default function Feedback() {
                   </p>
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest px-5 py-2.5 rounded-sm bg-primary text-primary-foreground hover:bg-primary/90 active:scale-95 transition-all"
+                    disabled={submitting}
+                    className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest px-5 py-2.5 rounded-sm bg-primary text-primary-foreground hover:bg-primary/90 active:scale-95 transition-all disabled:opacity-60 disabled:pointer-events-none"
                   >
-                    <Send className="h-3.5 w-3.5" aria-hidden />
-                    Submit Feedback
+                    {submitting
+                      ? <><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />Sending…</>
+                      : <><Send className="h-3.5 w-3.5" aria-hidden />Submit Feedback</>
+                    }
                   </button>
                 </div>
               </form>
