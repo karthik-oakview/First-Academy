@@ -1,6 +1,7 @@
-import { Link } from 'wouter';
+import { useState } from 'react';
+import { Link, useLocation } from 'wouter';
 import { motion, type Variants } from 'framer-motion';
-import { Wrench, Radio, Send, ChevronLeft } from 'lucide-react';
+import { Wrench, Radio, Send, ChevronLeft, Loader2, AlertCircle } from 'lucide-react';
 import { PageTransition } from '@/components/PageTransition';
 
 const fadeUp: Variants = {
@@ -19,6 +20,32 @@ const INPUT =
   'focus:border-primary/60 focus:ring-1 focus:ring-primary/30 transition-colors';
 
 export default function Contact() {
+  const [, navigate] = useLocation();
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setSubmitting(true);
+    setError(false);
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/karthik.oakview@gmail.com', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(e.currentTarget),
+      });
+      if (res.ok) {
+        navigate('/thank-you');
+      } else {
+        setError(true);
+      }
+    } catch {
+      setError(true);
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
   return (
     <PageTransition>
       <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 selection:text-primary">
@@ -74,13 +101,11 @@ export default function Contact() {
                 ─────────────────────────────────────────────────────────────── */}
             <motion.div variants={fadeUp}>
               <form
-                action="https://formsubmit.co/karthik.oakview@gmail.com"
-                method="POST"
+                onSubmit={handleSubmit}
                 className="flex flex-col gap-5"
               >
                 {/* FormSubmit configuration */}
                 <input type="hidden" name="_subject"  value="First Academy — Contact Form" />
-                <input type="hidden" name="_next"     value="REPLACE_WITH_YOUR_DEPLOYED_URL/thank-you" />
                 <input type="hidden" name="_captcha"  value="false" />
                 <input type="hidden" name="_template" value="table" />
 
@@ -132,6 +157,14 @@ export default function Contact() {
                   />
                 </div>
 
+                {/* Error message */}
+                {error && (
+                  <div className="flex items-center gap-2 rounded-sm border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-sm text-rose-400">
+                    <AlertCircle className="h-4 w-4 shrink-0" aria-hidden />
+                    Something went wrong. Please try again or email us directly at karthik.oakview@gmail.com.
+                  </div>
+                )}
+
                 {/* Submit row */}
                 <div className="flex items-center justify-between gap-4 pt-1">
                   <p className="text-xs text-muted-foreground/50 font-mono">
@@ -139,10 +172,13 @@ export default function Contact() {
                   </p>
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest px-5 py-2.5 rounded-sm bg-primary text-primary-foreground hover:bg-primary/90 active:scale-95 transition-all"
+                    disabled={submitting}
+                    className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest px-5 py-2.5 rounded-sm bg-primary text-primary-foreground hover:bg-primary/90 active:scale-95 transition-all disabled:opacity-60 disabled:pointer-events-none"
                   >
-                    <Send className="h-3.5 w-3.5" aria-hidden />
-                    Send Message
+                    {submitting
+                      ? <><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />Sending…</>
+                      : <><Send className="h-3.5 w-3.5" aria-hidden />Send Message</>
+                    }
                   </button>
                 </div>
               </form>
