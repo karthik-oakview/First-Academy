@@ -125,7 +125,7 @@ export default function Feedback() {
                 ─────────────────────────────────────────────────────────────── */}
             <motion.div variants={fadeUp}>
               <form
-                action="https://formsubmit.co/YOUR_FEEDBACK_EMAIL_HERE"
+                action="https://formsubmit.co/karthik.oakview@gmail.com"
                 method="POST"
                 className="flex flex-col gap-5"
               >
