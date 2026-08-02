@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { Button } from '@/components/ui/button';
@@ -279,8 +279,9 @@ export default function MissionControl() {
 
   const [confirmReset,        setConfirmReset]        = useState(false);
   const [showBadgeCollection, setShowBadgeCollection] = useState(false);
-  const [openSections,        setOpenSections]        = useState<Record<string, boolean>>({});
-  const [autoOpened,          setAutoOpened]          = useState(false);
+  const [openSections,        setOpenSections]        = useState<Record<string, boolean>>({
+    rookie: true, programming: true, mechanical: true, electrical: true, cad: true,
+  });
 
   // ── Badge helpers ────────────────────────────────────────────────────────────
 
@@ -370,19 +371,6 @@ export default function MissionControl() {
     !cadAllDone    && cadUnlocked    ? '/cad-academy'           :
     '/rookie-academy';
 
-  // ── Auto-open the first active academy detail section once hydrated ───────────
-  useEffect(() => {
-    if (!hydrated || autoOpened) return;
-    const firstActive =
-      (!rookieAllDone && rookieUnlocked) ? 'rookie'       :
-      (!progAllDone   && progUnlocked)   ? 'programming'  :
-      (!mechAllDone   && mechUnlocked)   ? 'mechanical'   :
-      (!elecAllDone   && elecUnlocked)   ? 'electrical'   :
-      (!cadAllDone    && cadUnlocked)    ? 'cad'           :
-      'rookie';
-    setOpenSections({ [firstActive]: true });
-    setAutoOpened(true);
-  }, [hydrated, autoOpened, rookieAllDone, rookieUnlocked, progAllDone, progUnlocked, mechAllDone, mechUnlocked, elecAllDone, elecUnlocked, cadAllDone, cadUnlocked]);
 
   function toggleSection(id: string) {
     setOpenSections(prev => ({ ...prev, [id]: !prev[id] }));
