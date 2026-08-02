@@ -22,6 +22,13 @@ const INPUT =
   'text-foreground placeholder:text-muted-foreground/50 focus:outline-none ' +
   'focus:border-primary/60 focus:ring-1 focus:ring-primary/30 transition-colors';
 
+// Selects need a solid background — bg-muted/10 is too transparent and lets
+// the browser's native white bleed through, making text invisible.
+const SELECT =
+  'w-full rounded-sm border border-border/40 bg-background px-3 py-2.5 text-sm font-mono ' +
+  'text-foreground focus:outline-none focus:border-primary/60 focus:ring-1 ' +
+  'focus:ring-primary/30 transition-colors appearance-none cursor-pointer';
+
 const ACADEMIES = [
   'Rookie Academy',
   'Programming Academy',
@@ -170,7 +177,7 @@ export default function Feedback() {
                       name="academy"
                       required
                       defaultValue=""
-                      className={INPUT + ' appearance-none cursor-pointer'}
+                      className={SELECT}
                     >
                       <option value="" disabled>Select academy…</option>
                       {ACADEMIES.map((a) => <option key={a} value={a}>{a}</option>)}
@@ -201,7 +208,7 @@ export default function Feedback() {
                     name="category"
                     required
                     defaultValue=""
-                    className={INPUT + ' appearance-none cursor-pointer'}
+                    className={SELECT}
                   >
                     <option value="" disabled>Select category…</option>
                     {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
