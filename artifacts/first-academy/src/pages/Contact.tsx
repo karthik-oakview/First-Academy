@@ -5,7 +5,7 @@ import { Wrench, Radio, Send, ChevronLeft, Loader2, AlertCircle, CheckCircle2 } 
 import { PageTransition } from '@/components/PageTransition';
 
 // ── Replace this with your Formspree form ID once you create it at formspree.io ──
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/REPLACE_WITH_FORM_ID";
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/mvzejdog";
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -40,13 +40,15 @@ export default function Contact() {
         body: new FormData(e.currentTarget),
         headers: { Accept: 'application/json' },
       });
-
-      if (res.ok) {
-        setSubmitted(true);
-        formRef.current?.reset();
-      } else {
-        setError('Unable to send your message. Please try again later.');
-      }
+      console.log(res.status);
+     if (res.ok) {
+  setSubmitted(true);
+  formRef.current?.reset();
+} else {
+  const errorText = await res.text();
+  console.log("Formspree Error:", res.status, errorText);
+  setError(`Error ${res.status}: ${errorText}`);
+}
     } catch {
       setError('Unable to send your message. Please try again later.');
     } finally {
