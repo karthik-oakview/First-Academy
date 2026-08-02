@@ -232,22 +232,16 @@ function Paths() {
 
 function Footer() {
   return (
-    <footer className="border-t border-border/40 bg-[#070b14] py-12 md:py-16">
-      <div className="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="flex items-center gap-3">
-          <div className="h-6 w-6 rounded bg-primary/20 flex items-center justify-center border border-primary/30" aria-hidden="true">
-            <Wrench className="h-3 w-3 text-primary" />
-          </div>
-          <span className="font-mono font-bold text-lg tracking-widest uppercase text-foreground/90">First Academy</span>
-        </div>
-        <nav className="flex gap-4 font-mono text-xs text-muted-foreground tracking-widest" aria-label="Footer navigation">
-          <Link href="/about"    className="hover:text-primary transition-colors">ABOUT</Link>
-          <Link href="/contact"  className="hover:text-primary transition-colors">CONTACT</Link>
-          <Link href="/feedback" className="hover:text-primary transition-colors">FEEDBACK</Link>
+    <footer className="border-t border-border/40 bg-[#070b14] py-10">
+      <div className="container mx-auto px-6 flex flex-col items-center gap-2 text-center">
+        <span className="font-mono font-bold text-sm tracking-widest uppercase text-foreground/90">First Academy</span>
+        <p className="font-mono text-xs text-muted-foreground/70 tracking-wide">Interactive FTC Learning Platform</p>
+        <p className="font-mono text-xs text-muted-foreground/50 tracking-wide">Created by Karthik Arumugam</p>
+        <nav className="flex items-center gap-3 font-mono text-xs text-muted-foreground tracking-widest pt-1" aria-label="Footer navigation">
+          <Link href="/contact"  className="hover:text-primary transition-colors">Contact</Link>
+          <span className="text-muted-foreground/30" aria-hidden>|</span>
+          <Link href="/feedback" className="hover:text-primary transition-colors">Feedback</Link>
         </nav>
-        <p className="text-xs text-muted-foreground/60 font-mono tracking-widest">
-          &copy; {new Date().getFullYear()} ALL SYSTEMS NOMINAL.
-        </p>
       </div>
     </footer>
   );
