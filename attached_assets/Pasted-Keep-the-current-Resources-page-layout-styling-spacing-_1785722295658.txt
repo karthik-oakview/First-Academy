@@ -1,0 +1,147 @@
+Keep the current Resources page layout, styling, spacing, responsiveness, icons, animations, and navigation exactly as they are. Do not redesign or restructure the page.
+
+Replace every placeholder resource with the curated FTC resources below.
+
+Requirements
+
+Use the exact titles and URLs provided.
+Every external link must open in a new tab (target="_blank" and rel="noopener noreferrer").
+Add a short one-sentence description beneath each resource.
+Display an external-link icon next to each resource.
+Highlight the three Featured Resources with a small "⭐ Recommended" badge.
+Keep the Downloads and FTC Toolkit sections as "Coming Soon" cards (do not add links there yet).
+⭐ Featured Resources
+FTC Documentation ⭐ Recommended
+
+https://ftc-docs.firstinspires.org/
+
+Official programming and technical documentation for FTC.
+
+FTC SDK GitHub ⭐ Recommended
+
+https://github.com/FIRST-Tech-Challenge/FtcRobotController
+
+Official FTC Robot Controller SDK.
+
+Onshape Education ⭐ Recommended
+
+https://www.onshape.com/en/education
+
+Free professional CAD for FTC students.
+
+🏆 Official FIRST Resources
+
+FIRST Tech Challenge
+https://www.firstinspires.org/robotics/ftc
+
+Official FTC program information.
+
+FTC Documentation
+https://ftc-docs.firstinspires.org/
+
+Programming and technical documentation.
+
+FTC Game Manuals
+https://ftc-docs.firstinspires.org/en/latest/game_specific_resources/game_manual/game-manual.html
+
+Competition rules and robot requirements.
+
+FTC Q&A Forum
+https://ftc-qa.firstinspires.org/
+
+Official rule clarification forum.
+
+FTC SDK GitHub
+https://github.com/FIRST-Tech-Challenge/FtcRobotController
+
+Official FTC SDK.
+
+💻 Programming
+
+Android Studio
+https://developer.android.com/studio
+
+Official IDE for FTC programming.
+
+Java Documentation
+https://docs.oracle.com/en/java/
+
+Official Java documentation.
+
+FTC SDK Samples
+https://github.com/FIRST-Tech-Challenge/FtcRobotController
+
+Programming examples.
+
+🔧 Mechanical
+
+REV Robotics
+https://www.revrobotics.com/
+
+Official FTC hardware.
+
+goBILDA
+https://www.gobilda.com/
+
+FTC mechanical components.
+
+AndyMark
+https://www.andymark.com/
+
+FTC robot hardware.
+
+ServoCity
+https://www.servocity.com/
+
+Motion systems and robotics components.
+
+⚡ Electrical
+
+REV Documentation
+https://docs.revrobotics.com/
+
+Control Hub and Expansion Hub documentation.
+
+REV Hardware Client
+https://www.revrobotics.com/rev-hardware-client/
+
+Firmware updates and hardware configuration.
+
+Control Hub Overview
+https://docs.revrobotics.com/duo-control/control-system-overview
+
+Control Hub setup guide.
+
+📐 CAD
+
+Onshape Education
+https://www.onshape.com/en/education
+
+Free CAD for students.
+
+Onshape Learning Center
+https://learn.onshape.com/
+
+Official Onshape tutorials.
+
+MKCad FTC Parts
+https://github.com/MKCad
+
+FTC CAD parts library.
+
+👨‍🏫 Coach Resources
+
+FIRST Resource Library
+https://www.firstinspires.org/resource-library
+
+Resources for coaches and mentors.
+
+Engineering Portfolio Guide
+https://ftc-docs.firstinspires.org/en/latest/engineering_portfolio/index.html
+
+Official engineering portfolio documentation.
+
+FTC Events
+https://ftc-events.firstinspires.org/
+
+Competition schedules and event information.

@@ -3,7 +3,7 @@ import { motion, type Variants } from 'framer-motion';
 import {
   Wrench, Radio, Trophy, Code2, Zap, Layers,
   Users, Download, Package, ExternalLink, BookOpen,
-  ChevronLeft, Lock,
+  ChevronLeft, Lock, Star,
 } from 'lucide-react';
 import { PageTransition } from '@/components/PageTransition';
 import { CornerCard } from '@/components/CornerCard';
@@ -18,22 +18,49 @@ const stagger: Variants = {
   show:   { opacity: 1, transition: { staggerChildren: 0.08 } },
 };
 
-// ── Resource data ────────────────────────────────────────────────────────────
-// All hrefs are placeholders — replace with real URLs before publishing.
+// ── Types ────────────────────────────────────────────────────────────────────
 
-interface ResourceLink { label: string; href: string; }
-interface ResourceSection {
-  id:       string;
-  emoji:    string;
-  label:    string;
-  Icon:     React.ElementType;
-  color:    string;
-  bg:       string;
-  border:   string;
-  accent:   string;
-  desc:     string;
-  links:    ResourceLink[];
+interface ResourceLink {
+  label:       string;
+  href:        string;
+  desc:        string;
+  recommended?: boolean;
 }
+
+interface ResourceSection {
+  id:     string;
+  emoji:  string;
+  label:  string;
+  Icon:   React.ElementType;
+  color:  string;
+  bg:     string;
+  border: string;
+  desc:   string;
+  links:  ResourceLink[];
+}
+
+// ── Data ─────────────────────────────────────────────────────────────────────
+
+const FEATURED: ResourceLink[] = [
+  {
+    label:       'FTC Documentation',
+    href:        'https://ftc-docs.firstinspires.org/',
+    desc:        'Official programming and technical documentation for FTC.',
+    recommended: true,
+  },
+  {
+    label:       'FTC SDK GitHub',
+    href:        'https://github.com/FIRST-Tech-Challenge/FtcRobotController',
+    desc:        'Official FTC Robot Controller SDK.',
+    recommended: true,
+  },
+  {
+    label:       'Onshape Education',
+    href:        'https://www.onshape.com/en/education',
+    desc:        'Free professional CAD for FTC students.',
+    recommended: true,
+  },
+];
 
 const SECTIONS: ResourceSection[] = [
   {
@@ -44,14 +71,13 @@ const SECTIONS: ResourceSection[] = [
     color:  'text-amber-400',
     bg:     'bg-amber-400/10',
     border: 'border-amber-400/20',
-    accent: 'hover:border-amber-400/40 hover:bg-amber-400/5',
     desc:   'Official documentation, game manuals, and season materials straight from FIRST Robotics.',
     links: [
-      { label: 'FTC Game Manual Part 1 — General Rules',        href: '#placeholder' },
-      { label: 'FTC Game Manual Part 2 — Season-Specific Rules',href: '#placeholder' },
-      { label: 'FTC Robot Inspection Checklist',                href: '#placeholder' },
-      { label: 'FIRST Awards & Recognition Guide',              href: '#placeholder' },
-      { label: 'FTC Season Kickoff Presentation',               href: '#placeholder' },
+      { label: 'FIRST Tech Challenge',  href: 'https://www.firstinspires.org/robotics/ftc',                                                                          desc: 'Official FTC program information.' },
+      { label: 'FTC Documentation',     href: 'https://ftc-docs.firstinspires.org/',                                                                                  desc: 'Programming and technical documentation.' },
+      { label: 'FTC Game Manuals',      href: 'https://ftc-docs.firstinspires.org/en/latest/game_specific_resources/game_manual/game-manual.html',                    desc: 'Competition rules and robot requirements.' },
+      { label: 'FTC Q&A Forum',         href: 'https://ftc-qa.firstinspires.org/',                                                                                    desc: 'Official rule clarification forum.' },
+      { label: 'FTC SDK GitHub',        href: 'https://github.com/FIRST-Tech-Challenge/FtcRobotController',                                                            desc: 'Official FTC SDK.' },
     ],
   },
   {
@@ -62,14 +88,11 @@ const SECTIONS: ResourceSection[] = [
     color:  'text-primary',
     bg:     'bg-primary/10',
     border: 'border-primary/20',
-    accent: 'hover:border-primary/40 hover:bg-primary/5',
-    desc:   'Java programming references, SDK documentation, and autonomous development tools for FTC robots.',
+    desc:   'Java programming references, SDK documentation, and development tools for FTC robots.',
     links: [
-      { label: 'FTC SDK GitHub Repository',                     href: '#placeholder' },
-      { label: 'REV Hardware Client Software',                  href: '#placeholder' },
-      { label: 'Road Runner Motion Planning Library',           href: '#placeholder' },
-      { label: 'EasyOpenCV Vision Library',                     href: '#placeholder' },
-      { label: 'FTC Java Programming Cookbook',                 href: '#placeholder' },
+      { label: 'Android Studio',   href: 'https://developer.android.com/studio',                                   desc: 'Official IDE for FTC programming.' },
+      { label: 'Java Documentation', href: 'https://docs.oracle.com/en/java/',                                     desc: 'Official Java documentation.' },
+      { label: 'FTC SDK Samples',  href: 'https://github.com/FIRST-Tech-Challenge/FtcRobotController',             desc: 'Programming examples.' },
     ],
   },
   {
@@ -80,13 +103,12 @@ const SECTIONS: ResourceSection[] = [
     color:  'text-orange-400',
     bg:     'bg-orange-400/10',
     border: 'border-orange-400/20',
-    accent: 'hover:border-orange-400/40 hover:bg-orange-400/5',
-    desc:   'Drivetrain guides, goBILDA/REV build system references, and mechanical design resources.',
+    desc:   'Hardware suppliers, build system references, and mechanical components for FTC robots.',
     links: [
-      { label: 'goBILDA Product Catalog & CAD Files',           href: '#placeholder' },
-      { label: 'REV Robotics Build System Guide',               href: '#placeholder' },
-      { label: 'FTC Drivetrain Comparison Chart',               href: '#placeholder' },
-      { label: 'Chain & Belt Drive Engineering Reference',      href: '#placeholder' },
+      { label: 'REV Robotics', href: 'https://www.revrobotics.com/',    desc: 'Official FTC hardware.' },
+      { label: 'goBILDA',      href: 'https://www.gobilda.com/',        desc: 'FTC mechanical components.' },
+      { label: 'AndyMark',     href: 'https://www.andymark.com/',       desc: 'FTC robot hardware.' },
+      { label: 'ServoCity',    href: 'https://www.servocity.com/',      desc: 'Motion systems and robotics components.' },
     ],
   },
   {
@@ -97,14 +119,11 @@ const SECTIONS: ResourceSection[] = [
     color:  'text-yellow-400',
     bg:     'bg-yellow-400/10',
     border: 'border-yellow-400/20',
-    accent: 'hover:border-yellow-400/40 hover:bg-yellow-400/5',
-    desc:   'Wiring diagrams, REV Control Hub documentation, and power system references.',
+    desc:   'REV Control Hub documentation, firmware tools, and electrical system references.',
     links: [
-      { label: 'REV Control Hub Getting Started Guide',         href: '#placeholder' },
-      { label: 'REV Expansion Hub Documentation',               href: '#placeholder' },
-      { label: 'FTC Wiring Diagram Template',                   href: '#placeholder' },
-      { label: 'FTC Legal Electrical Components List',          href: '#placeholder' },
-      { label: 'REV Power Distribution Guide',                  href: '#placeholder' },
+      { label: 'REV Documentation',   href: 'https://docs.revrobotics.com/',                                          desc: 'Control Hub and Expansion Hub documentation.' },
+      { label: 'REV Hardware Client', href: 'https://www.revrobotics.com/rev-hardware-client/',                       desc: 'Firmware updates and hardware configuration.' },
+      { label: 'Control Hub Overview',href: 'https://docs.revrobotics.com/duo-control/control-system-overview',       desc: 'Control Hub setup guide.' },
     ],
   },
   {
@@ -115,13 +134,11 @@ const SECTIONS: ResourceSection[] = [
     color:  'text-sky-400',
     bg:     'bg-sky-400/10',
     border: 'border-sky-400/20',
-    accent: 'hover:border-sky-400/40 hover:bg-sky-400/5',
-    desc:   'CAD model libraries, Onshape resources, and part design references for FTC robots.',
+    desc:   'CAD tools, tutorials, and part libraries for designing FTC robots.',
     links: [
-      { label: 'Onshape FTC Starter Document Template',         href: '#placeholder' },
-      { label: 'goBILDA Onshape Part Library',                  href: '#placeholder' },
-      { label: 'REV Robotics CAD Models Repository',            href: '#placeholder' },
-      { label: 'FTC Field Elements CAD Files',                  href: '#placeholder' },
+      { label: 'Onshape Education',     href: 'https://www.onshape.com/en/education', desc: 'Free CAD for students.' },
+      { label: 'Onshape Learning Center',href: 'https://learn.onshape.com/',          desc: 'Official Onshape tutorials.' },
+      { label: 'MKCad FTC Parts',       href: 'https://github.com/MKCad',             desc: 'FTC CAD parts library.' },
     ],
   },
   {
@@ -132,19 +149,15 @@ const SECTIONS: ResourceSection[] = [
     color:  'text-violet-400',
     bg:     'bg-violet-400/10',
     border: 'border-violet-400/20',
-    accent: 'hover:border-violet-400/40 hover:bg-violet-400/5',
-    desc:   'Mentoring guides, engineering notebook templates, and team management resources for coaches.',
+    desc:   'Mentoring guides, engineering portfolio resources, and event tools for coaches.',
     links: [
-      { label: 'FTC Engineering Notebook Rubric',               href: '#placeholder' },
-      { label: 'Team Meeting Agenda Template',                  href: '#placeholder' },
-      { label: 'Gracious Professionalism Guide for Mentors',    href: '#placeholder' },
-      { label: 'FTC Judging Interview Preparation Guide',       href: '#placeholder' },
-      { label: 'Outreach & Community Impact Documentation',     href: '#placeholder' },
+      { label: 'FIRST Resource Library',     href: 'https://www.firstinspires.org/resource-library',                                              desc: 'Resources for coaches and mentors.' },
+      { label: 'Engineering Portfolio Guide', href: 'https://ftc-docs.firstinspires.org/en/latest/engineering_portfolio/index.html',               desc: 'Official engineering portfolio documentation.' },
+      { label: 'FTC Events',                 href: 'https://ftc-events.firstinspires.org/',                                                        desc: 'Competition schedules and event information.' },
     ],
   },
 ];
 
-// ── Coming-soon sections ─────────────────────────────────────────────────────
 const COMING_SOON = [
   {
     emoji:  '📥',
@@ -167,25 +180,38 @@ const COMING_SOON = [
 ];
 
 // ── Resource link row ────────────────────────────────────────────────────────
-function ResourceLink({ label, href }: ResourceLink) {
+
+function ResourceLink({ label, href, desc, recommended }: ResourceLink) {
   return (
     <a
       href={href}
-      onClick={(e) => e.preventDefault()}
-      title="URL placeholder — will be updated soon"
-      className="group flex items-center justify-between gap-3 px-3 py-2.5 rounded-sm
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex items-start justify-between gap-3 px-3 py-2.5 rounded-sm
                  border border-transparent hover:border-border/30 hover:bg-muted/10
-                 transition-all duration-150 cursor-pointer"
+                 transition-all duration-150"
     >
-      <span className="text-sm text-foreground/70 group-hover:text-foreground transition-colors leading-snug">
-        {label}
-      </span>
-      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted-foreground/30 group-hover:text-primary/60 transition-colors" aria-hidden />
+      <div className="flex flex-col gap-0.5 min-w-0">
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="text-sm text-foreground/80 group-hover:text-foreground transition-colors font-medium leading-snug">
+            {label}
+          </span>
+          {recommended && (
+            <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest px-1.5 py-0.5 rounded-full border border-amber-400/30 bg-amber-400/10 text-amber-400 shrink-0">
+              <Star className="h-2.5 w-2.5 fill-amber-400" aria-hidden />
+              Recommended
+            </span>
+          )}
+        </div>
+        <span className="text-xs text-muted-foreground/55 leading-snug">{desc}</span>
+      </div>
+      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted-foreground/30 group-hover:text-primary/60 transition-colors mt-0.5" aria-hidden />
     </a>
   );
 }
 
 // ── Main component ───────────────────────────────────────────────────────────
+
 export default function Resources() {
   return (
     <PageTransition>
@@ -232,21 +258,39 @@ export default function Resources() {
                 programming references, mechanical build guides, electrical diagrams, CAD libraries, and
                 coach tools, all organized in one place.
               </p>
-              <div className="flex items-center gap-2 mt-1">
-                <div className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" aria-hidden />
-                <p className="font-mono text-xs text-muted-foreground/60 tracking-wide">
-                  Resource links are placeholders — real URLs will be added before publishing.
-                </p>
-              </div>
             </motion.section>
 
             <motion.div variants={fadeUp} className="border-t border-border/30" />
 
-            {/* Main resource sections */}
+            {/* ── Featured Resources ─────────────────────────────────────────── */}
+            <motion.section variants={fadeUp} className="flex flex-col gap-5">
+              <div className="flex flex-col gap-1">
+                <p className="font-mono text-xs text-primary tracking-widest uppercase">⭐ Featured Resources</p>
+                <p className="text-sm text-foreground/55 max-w-xl">The three most essential links for any FTC team — start here.</p>
+              </div>
+              <CornerCard className="overflow-hidden">
+                <div className="flex items-center gap-3 px-5 py-4 border-b border-border/20 bg-amber-400/5">
+                  <div className="h-8 w-8 rounded bg-amber-400/10 border border-amber-400/20 flex items-center justify-center shrink-0">
+                    <Star className="h-4 w-4 text-amber-400 fill-amber-400" aria-hidden />
+                  </div>
+                  <div>
+                    <p className="font-mono font-bold text-sm tracking-widest uppercase">Recommended</p>
+                    <p className="font-mono text-[10px] text-muted-foreground/50 tracking-wider uppercase mt-0.5">3 resources</p>
+                  </div>
+                </div>
+                <div className="flex flex-col divide-y divide-border/10 px-2 py-1">
+                  {FEATURED.map((link) => (
+                    <ResourceLink key={link.label} {...link} />
+                  ))}
+                </div>
+              </CornerCard>
+            </motion.section>
+
+            <motion.div variants={fadeUp} className="border-t border-border/30" />
+
+            {/* ── Main sections ──────────────────────────────────────────────── */}
             {SECTIONS.map((section) => (
               <motion.section key={section.id} variants={fadeUp} className="flex flex-col gap-5">
-
-                {/* Section header */}
                 <div className="flex flex-col gap-1">
                   <p className="font-mono text-xs text-primary tracking-widest uppercase">
                     {section.emoji} {section.label}
@@ -254,9 +298,7 @@ export default function Resources() {
                   <p className="text-sm text-foreground/55 max-w-xl">{section.desc}</p>
                 </div>
 
-                {/* Card */}
                 <CornerCard className="overflow-hidden">
-                  {/* Card header strip */}
                   <div className={`flex items-center gap-3 px-5 py-4 border-b border-border/20 ${section.bg}`}>
                     <div className={`h-8 w-8 rounded ${section.bg} border ${section.border} flex items-center justify-center shrink-0`}>
                       <section.Icon className={`h-4 w-4 ${section.color}`} aria-hidden />
@@ -268,21 +310,18 @@ export default function Resources() {
                       </p>
                     </div>
                   </div>
-
-                  {/* Links */}
                   <div className="flex flex-col divide-y divide-border/10 px-2 py-1">
                     {section.links.map((link) => (
                       <ResourceLink key={link.label} {...link} />
                     ))}
                   </div>
                 </CornerCard>
-
               </motion.section>
             ))}
 
             <motion.div variants={fadeUp} className="border-t border-border/30" />
 
-            {/* Coming Soon sections */}
+            {/* ── Coming Soon ────────────────────────────────────────────────── */}
             <motion.section variants={fadeUp} className="flex flex-col gap-5">
               <div className="flex flex-col gap-1">
                 <p className="font-mono text-xs text-primary tracking-widest uppercase">🔜 Coming Soon</p>
