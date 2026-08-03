@@ -75,7 +75,7 @@ const SECTIONS: ResourceSection[] = [
     links: [
       { label: 'FIRST Tech Challenge',  href: 'https://www.firstinspires.org/robotics/ftc',                                                                          desc: 'Official FTC program information.' },
       { label: 'FTC Documentation',     href: 'https://ftc-docs.firstinspires.org/',                                                                                  desc: 'Programming and technical documentation.' },
-      { label: 'FTC Game Manuals',      href: 'https://ftc-docs.firstinspires.org/en/latest/game_specific_resources/game_manual/game-manual.html',                    desc: 'Competition rules and robot requirements.' },
+      { label: 'FTC Game Manuals',      href: 'https://www.firstinspires.org/robotics/ftc/game-and-season',                    desc: 'Competition rules and robot requirements.' },
       { label: 'FTC Q&A Forum',         href: 'https://ftc-qa.firstinspires.org/',                                                                                    desc: 'Official rule clarification forum.' },
       { label: 'FTC SDK GitHub',        href: 'https://github.com/FIRST-Tech-Challenge/FtcRobotController',                                                            desc: 'Official FTC SDK.' },
     ],
@@ -122,7 +122,7 @@ const SECTIONS: ResourceSection[] = [
     desc:   'REV Control Hub documentation, firmware tools, and electrical system references.',
     links: [
       { label: 'REV Documentation',   href: 'https://docs.revrobotics.com/',                                          desc: 'Control Hub and Expansion Hub documentation.' },
-      { label: 'REV Hardware Client', href: 'https://www.revrobotics.com/rev-hardware-client/',                       desc: 'Firmware updates and hardware configuration.' },
+      { label: 'REV Hardware Client', href: 'https://docs.revrobotics.com/rev-hardware-client-2',                       desc: 'Firmware updates and hardware configuration.' },
       { label: 'Control Hub Overview',href: 'https://docs.revrobotics.com/duo-control/control-system-overview',       desc: 'Control Hub setup guide.' },
     ],
   },
@@ -152,7 +152,7 @@ const SECTIONS: ResourceSection[] = [
     desc:   'Mentoring guides, engineering portfolio resources, and event tools for coaches.',
     links: [
       { label: 'FIRST Resource Library',     href: 'https://www.firstinspires.org/resource-library',                                              desc: 'Resources for coaches and mentors.' },
-      { label: 'Engineering Portfolio Guide', href: 'https://ftc-docs.firstinspires.org/en/latest/engineering_portfolio/index.html',               desc: 'Official engineering portfolio documentation.' },
+      { label: 'Engineering Portfolio Guide', href: 'https://www.firstinspires.org/resource-library/ftc/team-management-resources',               desc: 'Official engineering portfolio documentation.' },
       { label: 'FTC Events',                 href: 'https://ftc-events.firstinspires.org/',                                                        desc: 'Competition schedules and event information.' },
     ],
   },
