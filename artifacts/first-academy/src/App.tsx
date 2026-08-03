@@ -14,6 +14,7 @@ import About              from '@/pages/About';
 import Contact            from '@/pages/Contact';
 import Feedback           from '@/pages/Feedback';
 import ThankYou           from '@/pages/ThankYou';
+import Resources          from '@/pages/Resources';
 import { Route, Switch, Router as WouterRouter } from 'wouter';
 import { ProgressProvider } from '@/context/ProgressContext';
 
@@ -34,6 +35,7 @@ function Router() {
       <Route path="/contact"             component={Contact} />
       <Route path="/feedback"            component={Feedback} />
       <Route path="/thank-you"           component={ThankYou} />
+      <Route path="/resources"           component={Resources} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -251,9 +251,11 @@ export default function ElectricalAcademy() {
             <p className="font-mono text-xs text-muted-foreground/70 tracking-wide">Interactive FTC Learning Platform</p>
             <p className="font-mono text-xs text-muted-foreground/50 tracking-wide">Created by Karthik Arumugam</p>
             <nav className="flex items-center gap-3 font-mono text-xs text-muted-foreground tracking-widest pt-1" aria-label="Footer navigation">
-              <Link href="/contact"  className="hover:text-primary transition-colors">Contact</Link>
+              <Link href="/contact"   className="hover:text-primary transition-colors">Contact</Link>
               <span className="text-muted-foreground/30" aria-hidden>|</span>
-              <Link href="/feedback" className="hover:text-primary transition-colors">Feedback</Link>
+              <Link href="/feedback"  className="hover:text-primary transition-colors">Feedback</Link>
+              <span className="text-muted-foreground/30" aria-hidden>|</span>
+              <Link href="/resources" className="hover:text-primary transition-colors">Resources</Link>
             </nav>
           </div>
         </footer>

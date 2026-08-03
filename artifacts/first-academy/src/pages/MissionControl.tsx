@@ -405,9 +405,10 @@ export default function MissionControl() {
             </Link>
             <div className="flex items-center gap-6">
               <nav className="hidden sm:flex items-center gap-5 font-mono text-xs uppercase tracking-widest text-muted-foreground" aria-label="Site navigation">
-                <Link href="/about"    className="hover:text-primary transition-colors">About</Link>
-                <Link href="/contact"  className="hover:text-primary transition-colors">Contact</Link>
-                <Link href="/feedback" className="hover:text-primary transition-colors">Feedback</Link>
+                <Link href="/about"     className="hover:text-primary transition-colors">About</Link>
+                <Link href="/resources" className="hover:text-primary transition-colors">Resources</Link>
+                <Link href="/contact"   className="hover:text-primary transition-colors">Contact</Link>
+                <Link href="/feedback"  className="hover:text-primary transition-colors">Feedback</Link>
               </nav>
               <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground uppercase tracking-wider" aria-hidden="true">
                 <Radio className="h-3 w-3 text-primary animate-pulse" />

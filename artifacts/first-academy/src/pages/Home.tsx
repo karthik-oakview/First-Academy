@@ -47,9 +47,10 @@ function Navbar() {
         {/* Desktop nav */}
         <div className="hidden md:flex items-center gap-6">
           <nav className="flex items-center gap-5 font-mono text-xs uppercase tracking-widest text-muted-foreground" aria-label="Site navigation">
-            <Link href="/about"    className="hover:text-primary transition-colors">About</Link>
-            <Link href="/contact"  className="hover:text-primary transition-colors">Contact</Link>
-            <Link href="/feedback" className="hover:text-primary transition-colors">Feedback</Link>
+            <Link href="/about"     className="hover:text-primary transition-colors">About</Link>
+            <Link href="/resources" className="hover:text-primary transition-colors">Resources</Link>
+            <Link href="/contact"   className="hover:text-primary transition-colors">Contact</Link>
+            <Link href="/feedback"  className="hover:text-primary transition-colors">Feedback</Link>
           </nav>
           <div className="flex items-center gap-4">
             <Button
@@ -92,9 +93,10 @@ function Navbar() {
           className="md:hidden border-t border-border/40 bg-background px-6 py-4 flex flex-col gap-3"
         >
           <nav className="flex flex-col pb-2 border-b border-border/30" aria-label="Mobile site navigation">
-            <Link href="/about"    onClick={() => setMobileMenuOpen(false)} className="font-mono text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors py-2">About</Link>
-            <Link href="/contact"  onClick={() => setMobileMenuOpen(false)} className="font-mono text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors py-2">Contact</Link>
-            <Link href="/feedback" onClick={() => setMobileMenuOpen(false)} className="font-mono text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors py-2">Feedback</Link>
+            <Link href="/about"     onClick={() => setMobileMenuOpen(false)} className="font-mono text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors py-2">About</Link>
+            <Link href="/resources" onClick={() => setMobileMenuOpen(false)} className="font-mono text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors py-2">Resources</Link>
+            <Link href="/contact"   onClick={() => setMobileMenuOpen(false)} className="font-mono text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors py-2">Contact</Link>
+            <Link href="/feedback"  onClick={() => setMobileMenuOpen(false)} className="font-mono text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors py-2">Feedback</Link>
           </nav>
           <Button
             variant="outline"
