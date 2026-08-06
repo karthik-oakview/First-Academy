@@ -75,7 +75,7 @@ function AcademyRow({
       ].filter(Boolean).join(' ')}
     >
       <span className="shrink-0 opacity-80">{icon}</span>
-      <span className={`font-mono text-sm font-bold uppercase tracking-wider flex-1 min-w-0 truncate ${
+      <span className={`font-mono text-base font-bold uppercase tracking-wider flex-1 min-w-0 truncate ${
         status === 'done'   ? 'text-emerald-300/80' :
         status === 'active' ? accentCls :
                               'text-muted-foreground/50'
@@ -99,10 +99,10 @@ function AcademyRow({
         />
       </div>
 
-      <span className="font-mono text-[11px] text-muted-foreground/50 tabular-nums shrink-0 w-12 text-right">
+      <span className="font-mono text-xs text-muted-foreground/50 tabular-nums shrink-0 w-12 text-right">
         {completed}<span className="text-muted-foreground/25">/{total}</span>
       </span>
-      <span className="hidden md:block font-mono text-[10px] text-muted-foreground/35 tabular-nums shrink-0 w-9 text-right">
+      <span className="hidden md:block font-mono text-[11px] text-muted-foreground/35 tabular-nums shrink-0 w-9 text-right">
         {pct}%
       </span>
 
@@ -161,18 +161,18 @@ function DetailSection({
         className="group relative z-10 w-full flex items-center gap-3 px-4 sm:px-6 py-4 text-left hover:bg-white/[0.02] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary/40"
       >
         {/* Academy badge */}
-        <span className={`inline-flex items-center rounded-sm border px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest shrink-0 ${badgeCls}`}>
+        <span className={`inline-flex items-center rounded-sm border px-2.5 py-1 font-mono text-[11px] uppercase tracking-widest shrink-0 ${badgeCls}`}>
           {badgeLabel}
         </span>
 
         {/* Title */}
         <span className="flex items-center gap-1.5 flex-1 min-w-0">
           <span className="shrink-0">{titleIcon}</span>
-          <span className="font-mono text-sm font-bold uppercase tracking-wider truncate">{title}</span>
+          <span className="font-mono text-base font-bold uppercase tracking-wider truncate">{title}</span>
         </span>
 
         {/* Completion status */}
-        <span className={`hidden sm:inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest shrink-0 ${
+        <span className={`hidden sm:inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-widest shrink-0 ${
           allDone   ? 'text-emerald-400' :
           !unlocked ? 'text-muted-foreground/30' :
                       'text-primary/70'
@@ -203,7 +203,7 @@ function DetailSection({
             <div className="relative z-10 px-4 sm:px-6 pb-5 pt-1 flex flex-col gap-4 border-t border-border/20">
 
               {/* Description */}
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className="text-base text-muted-foreground leading-relaxed">
                 {description}
               </p>
 
@@ -253,10 +253,10 @@ function LessonRow({
         isActive   ? `${accentColour.replace('text-', 'bg-')} animate-pulse` :
                      'bg-border/40'
       }`} aria-hidden />
-      <span className={`font-mono text-xs ${
+      <span className={`font-mono text-sm ${
         isComplete ? 'text-emerald-400/70' :
-        isActive   ? accentColour.replace('/70', '') + '/70' :
-                     'text-muted-foreground/35'
+        isActive   ? accentColour :
+                     'text-muted-foreground/60'
       }`}>
         {prefix} — {title}
       </span>
@@ -382,8 +382,8 @@ export default function MissionControl() {
   }
 
   // ── Shared button class builders ─────────────────────────────────────────────
-  function doneBtn()    { return 'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm border-emerald-400/30 text-emerald-400/80 hover:border-emerald-400/60 hover:bg-emerald-400/10 border bg-transparent'; }
-  function lockedBtn()  { return 'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm border border-border/30 text-muted-foreground/50 hover:border-primary/40 hover:text-primary/70 hover:bg-primary/5 bg-transparent'; }
+  function doneBtn()    { return 'h-9 px-5 font-mono uppercase tracking-widest text-sm rounded-sm border-emerald-400/30 text-emerald-400/80 hover:border-emerald-400/60 hover:bg-emerald-400/10 border bg-transparent'; }
+  function lockedBtn()  { return 'h-9 px-5 font-mono uppercase tracking-widest text-sm rounded-sm border border-border/30 text-muted-foreground/50 hover:border-primary/40 hover:text-primary/70 hover:bg-primary/5 bg-transparent'; }
 
   return (
     <PageTransition>
@@ -399,18 +399,18 @@ export default function MissionControl() {
               <div className="h-8 w-8 rounded bg-primary flex items-center justify-center shadow-[0_0_10px_rgba(0,255,255,0.3)]">
                 <Wrench className="h-4 w-4 text-primary-foreground" aria-hidden="true" />
               </div>
-              <span className="font-mono font-bold text-lg tracking-widest uppercase group-hover:text-primary transition-colors">
+              <span className="font-mono font-bold text-xl tracking-widest uppercase group-hover:text-primary transition-colors">
                 First Academy
               </span>
             </Link>
             <div className="flex items-center gap-6">
-              <nav className="hidden sm:flex items-center gap-5 font-mono text-xs uppercase tracking-widest text-muted-foreground" aria-label="Site navigation">
+              <nav className="hidden sm:flex items-center gap-5 font-mono text-sm uppercase tracking-widest text-muted-foreground" aria-label="Site navigation">
                 <Link href="/about"     className="hover:text-primary transition-colors">About</Link>
                 <Link href="/resources" className="hover:text-primary transition-colors">Resources</Link>
                 <Link href="/contact"   className="hover:text-primary transition-colors">Contact</Link>
                 <Link href="/feedback"  className="hover:text-primary transition-colors">Feedback</Link>
               </nav>
-              <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground uppercase tracking-wider" aria-hidden="true">
+              <div className="flex items-center gap-2 font-mono text-sm text-muted-foreground uppercase tracking-wider" aria-hidden="true">
                 <Radio className="h-3 w-3 text-primary animate-pulse" />
                 <span className="text-primary">Student Dashboard</span>
               </div>
@@ -423,7 +423,7 @@ export default function MissionControl() {
           <div role="alert" className="border-b border-amber-400/20 bg-amber-400/5 px-6 py-3 flex items-center justify-between gap-4">
             <div className="flex items-center gap-2 text-amber-400/80">
               <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <p className="font-mono text-xs uppercase tracking-wider">
+              <p className="font-mono text-sm uppercase tracking-wider">
                 Progress data was corrupted and has been reset. Your previous progress could not be recovered.
               </p>
             </div>
@@ -453,10 +453,10 @@ export default function MissionControl() {
                   <div className="flex items-center justify-between mb-5">
                     <div className="flex items-center gap-2">
                       <Terminal className="h-3.5 w-3.5 text-primary" aria-hidden />
-                      <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">Overall Progress</span>
+                      <span className="font-mono text-[11px] text-muted-foreground uppercase tracking-widest">Overall Progress</span>
                     </div>
                     {hydrated && (
-                      <span className="font-mono text-[10px] text-muted-foreground/40 tabular-nums">
+                      <span className="font-mono text-[11px] text-muted-foreground/40 tabular-nums">
                         {overallCompleted} of {overallTotal} missions
                       </span>
                     )}
@@ -488,11 +488,11 @@ export default function MissionControl() {
                         <div className="h-4 w-24 rounded bg-primary/10 animate-pulse" aria-hidden />
                       ) : (
                         <>
-                          <span className="font-mono text-sm font-bold text-primary tabular-nums">
+                          <span className="font-mono text-base font-bold text-primary tabular-nums">
                             {overallCompleted}
-                            <span className="font-normal text-muted-foreground/40 text-xs"> / {overallTotal}</span>
+                            <span className="font-normal text-muted-foreground/40 text-sm"> / {overallTotal}</span>
                           </span>
-                          <span className="font-mono text-[10px] text-muted-foreground/40 uppercase tracking-wider">
+                          <span className="font-mono text-[11px] text-muted-foreground/40 uppercase tracking-wider">
                             {overallPct}% complete
                           </span>
                         </>
@@ -500,7 +500,7 @@ export default function MissionControl() {
                     </div>
                     <Button
                       size="default"
-                      className="font-mono uppercase tracking-widest text-xs rounded-sm bg-primary text-primary-foreground font-bold shadow-[0_0_22px_rgba(0,255,255,0.28)] hover:brightness-110 hover:shadow-[0_0_30px_rgba(0,255,255,0.40)] transition-all"
+                      className="font-mono uppercase tracking-widest text-sm rounded-sm bg-primary text-primary-foreground font-bold shadow-[0_0_22px_rgba(0,255,255,0.28)] hover:brightness-110 hover:shadow-[0_0_30px_rgba(0,255,255,0.40)] transition-all"
                       onClick={() => navigate(continueHref)}
                     >
                       Continue Learning
@@ -517,9 +517,9 @@ export default function MissionControl() {
               {/* Academy list */}
               <CornerCard className="overflow-hidden">
                 <div className="flex items-center gap-3 px-4 py-3 border-b border-border/25 bg-muted/[0.04]">
-                  <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">Academies</span>
+                  <span className="font-mono text-[11px] text-muted-foreground uppercase tracking-widest">Academies</span>
                   <span className="h-px flex-1 bg-border/20" aria-hidden />
-                  <div className="hidden md:flex items-center gap-3 font-mono text-[9px] text-muted-foreground/25 uppercase tracking-widest">
+                  <div className="hidden md:flex items-center gap-3 font-mono text-[10px] text-muted-foreground/25 uppercase tracking-widest">
                     <span className="w-28 text-right">Progress</span>
                     <span className="w-12 text-right">Done</span>
                     <span className="w-9 text-right">%</span>
@@ -539,15 +539,15 @@ export default function MissionControl() {
               <CornerCard className="overflow-hidden">
                 <div className="flex items-center gap-2 px-4 py-3 border-b border-border/25 bg-muted/[0.04]">
                   <Award className="h-3.5 w-3.5 text-amber-400" aria-hidden />
-                  <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest flex-1">Achievements</span>
-                  <span className="font-mono text-[10px] text-muted-foreground/35 tabular-nums">
+                  <span className="font-mono text-[11px] text-muted-foreground uppercase tracking-widest flex-1">Achievements</span>
+                  <span className="font-mono text-[11px] text-muted-foreground/35 tabular-nums">
                     {badges.length}<span className="text-muted-foreground/20">/{Object.keys(BADGE_CATALOG).length}</span>
                   </span>
                 </div>
                 <div className="p-4 flex flex-col gap-5">
                   {/* Latest Badge */}
                   <div>
-                    <p className="font-mono text-[9px] text-muted-foreground/35 uppercase tracking-widest mb-2.5">Latest Badge</p>
+                    <p className="font-mono text-[10px] text-muted-foreground/35 uppercase tracking-widest mb-2.5">Latest Badge</p>
                     {!hydrated ? (
                       <div className="flex items-center gap-3">
                         <div className="h-9 w-9 rounded-sm bg-amber-400/10 animate-pulse" aria-hidden />
@@ -559,15 +559,15 @@ export default function MissionControl() {
                     ) : recentBadges[0] ? (
                       <div className="flex items-center gap-3">
                         <div className="h-9 w-9 rounded-sm border border-amber-400/25 bg-amber-400/[0.07] flex items-center justify-center shrink-0">
-                          <span className="text-lg leading-none" aria-hidden>{recentBadges[0].icon}</span>
+                          <span className="text-xl leading-none" aria-hidden>{recentBadges[0].icon}</span>
                         </div>
                         <div className="min-w-0">
-                          <p className="font-mono text-[11px] font-semibold text-amber-400/90 uppercase tracking-wider truncate">{recentBadges[0].label}</p>
-                          <p className="font-mono text-[9px] text-muted-foreground/40 uppercase tracking-widest mt-0.5">Latest Earned</p>
+                          <p className="font-mono text-xs font-semibold text-amber-400/90 uppercase tracking-wider truncate">{recentBadges[0].label}</p>
+                          <p className="font-mono text-[10px] text-muted-foreground/40 uppercase tracking-widest mt-0.5">Latest Earned</p>
                         </div>
                       </div>
                     ) : (
-                      <p className="font-mono text-[10px] text-muted-foreground/30 uppercase tracking-wider">No badges yet</p>
+                      <p className="font-mono text-[11px] text-muted-foreground/30 uppercase tracking-wider">No badges yet</p>
                     )}
                   </div>
 
@@ -575,7 +575,7 @@ export default function MissionControl() {
 
                   {/* Next Badge */}
                   <div>
-                    <p className="font-mono text-[9px] text-muted-foreground/35 uppercase tracking-widest mb-2.5">Next Badge</p>
+                    <p className="font-mono text-[10px] text-muted-foreground/35 uppercase tracking-widest mb-2.5">Next Badge</p>
                     {!hydrated ? (
                       <div className="flex items-center gap-3">
                         <div className="h-9 w-9 rounded-sm bg-primary/10 animate-pulse" aria-hidden />
@@ -587,12 +587,12 @@ export default function MissionControl() {
                     ) : nextBadgeCatalog && nextBadgeMission ? (
                       <div className="flex items-start gap-3">
                         <div className="relative h-9 w-9 rounded-sm border border-primary/20 bg-primary/[0.06] flex items-center justify-center shrink-0 mt-0.5">
-                          <span className={`text-lg leading-none ${nextBadgeStatus === 'locked' ? 'opacity-25' : ''}`} aria-hidden>{nextBadgeCatalog.icon}</span>
+                          <span className={`text-xl leading-none ${nextBadgeStatus === 'locked' ? 'opacity-25' : ''}`} aria-hidden>{nextBadgeCatalog.icon}</span>
                           {nextBadgeStatus === 'locked' && <Lock className="absolute h-3 w-3 text-muted-foreground/40" aria-hidden />}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="font-mono text-[11px] font-semibold text-foreground/70 uppercase tracking-wider truncate">{nextBadgeCatalog.label}</p>
-                          <p className="font-mono text-[9px] text-muted-foreground/35 truncate mt-0.5">{nextBadgeMission.title}</p>
+                          <p className="font-mono text-xs font-semibold text-foreground/70 uppercase tracking-wider truncate">{nextBadgeCatalog.label}</p>
+                          <p className="font-mono text-[10px] text-muted-foreground/35 truncate mt-0.5">{nextBadgeMission.title}</p>
                           <span className={`inline-flex items-center gap-1 font-mono text-[8px] uppercase tracking-widest rounded-sm border px-1.5 py-0.5 mt-1.5 ${
                             nextBadgeStatus === 'in-progress' ? 'text-primary/80 border-primary/30 bg-primary/10' :
                             nextBadgeStatus === 'available'   ? 'text-emerald-400/70 border-emerald-400/25 bg-emerald-400/5' :
@@ -608,7 +608,7 @@ export default function MissionControl() {
                     ) : (
                       <div className="flex items-center gap-2">
                         <Trophy className="h-4 w-4 text-amber-400/40 shrink-0" aria-hidden />
-                        <p className="font-mono text-[10px] text-amber-400/50 uppercase tracking-wider">All badges earned!</p>
+                        <p className="font-mono text-[11px] text-amber-400/50 uppercase tracking-wider">All badges earned!</p>
                       </div>
                     )}
                   </div>
@@ -617,7 +617,7 @@ export default function MissionControl() {
 
                   <button
                     onClick={() => setShowBadgeCollection(true)}
-                    className="w-full flex items-center justify-center gap-1.5 font-mono text-[10px] text-amber-400/45 uppercase tracking-widest hover:text-amber-400/80 transition-colors py-0.5"
+                    className="w-full flex items-center justify-center gap-1.5 font-mono text-[11px] text-amber-400/45 uppercase tracking-widest hover:text-amber-400/80 transition-colors py-0.5"
                     aria-label="View all badges"
                   >
                     View All Badges
@@ -634,9 +634,9 @@ export default function MissionControl() {
 
             <motion.div variants={fadeUp}>
               <div className="flex items-center gap-3 mb-4">
-                <span className="font-mono text-xs text-muted-foreground uppercase tracking-[0.2em]">Academy Details</span>
+                <span className="font-mono text-sm text-muted-foreground uppercase tracking-[0.2em]">Academy Details</span>
                 <span className="h-px flex-1 bg-border/40" />
-                <span className="font-mono text-[10px] text-muted-foreground/35 uppercase tracking-wider">
+                <span className="font-mono text-[11px] text-muted-foreground/35 uppercase tracking-wider">
                   {completedMissions.length}/{missions.length} missions complete
                 </span>
               </div>
@@ -661,7 +661,7 @@ export default function MissionControl() {
                   actionLabel={rookieAllDone ? 'Review' : rookieCompleted > 0 ? 'Continue' : 'Enter Academy'}
                   actionCls={rookieAllDone
                     ? doneBtn()
-                    : 'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm bg-amber-500 text-black font-bold hover:brightness-110 hover:shadow-[0_0_18px_rgba(251,191,36,0.35)]'}
+                    : 'h-9 px-5 font-mono uppercase tracking-widest text-sm rounded-sm bg-amber-500 text-black font-bold hover:brightness-110 hover:shadow-[0_0_18px_rgba(251,191,36,0.35)]'}
                 >
                   {rookieMissions.map((rm, i) => (
                     <LessonRow
@@ -693,7 +693,7 @@ export default function MissionControl() {
                   actionCls={
                     progAllDone   ? doneBtn() :
                     !progUnlocked ? lockedBtn() :
-                    'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm bg-primary text-primary-foreground hover:brightness-110 hover:shadow-[0_0_18px_rgba(0,255,255,0.35)]'
+                    'h-9 px-5 font-mono uppercase tracking-widest text-sm rounded-sm bg-primary text-primary-foreground hover:brightness-110 hover:shadow-[0_0_18px_rgba(0,255,255,0.35)]'
                   }
                 >
                   {progLessons.map((pm, i) => (
@@ -726,7 +726,7 @@ export default function MissionControl() {
                   actionCls={
                     mechAllDone   ? doneBtn() :
                     !mechUnlocked ? lockedBtn() :
-                    'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm bg-orange-500 text-white hover:brightness-110 hover:shadow-[0_0_18px_rgba(251,146,60,0.35)]'
+                    'h-9 px-5 font-mono uppercase tracking-widest text-sm rounded-sm bg-orange-500 text-white hover:brightness-110 hover:shadow-[0_0_18px_rgba(251,146,60,0.35)]'
                   }
                 >
                   {mechanicalMissions.map((mm, i) => (
@@ -759,7 +759,7 @@ export default function MissionControl() {
                   actionCls={
                     elecAllDone   ? doneBtn() :
                     !elecUnlocked ? lockedBtn() :
-                    'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm bg-yellow-500 text-black font-bold hover:brightness-110 hover:shadow-[0_0_18px_rgba(250,204,21,0.35)]'
+                    'h-9 px-5 font-mono uppercase tracking-widest text-sm rounded-sm bg-yellow-500 text-black font-bold hover:brightness-110 hover:shadow-[0_0_18px_rgba(250,204,21,0.35)]'
                   }
                 >
                   {electricalMissions.map((em, i) => (
@@ -792,7 +792,7 @@ export default function MissionControl() {
                   actionCls={
                     cadAllDone   ? doneBtn() :
                     !cadUnlocked ? lockedBtn() :
-                    'h-9 px-5 font-mono uppercase tracking-widest text-xs rounded-sm bg-sky-500 text-white hover:brightness-110 hover:shadow-[0_0_18px_rgba(56,189,248,0.35)]'
+                    'h-9 px-5 font-mono uppercase tracking-widest text-sm rounded-sm bg-sky-500 text-white hover:brightness-110 hover:shadow-[0_0_18px_rgba(56,189,248,0.35)]'
                   }
                 >
                   {cadMissions.map((cm, i) => (
@@ -811,7 +811,7 @@ export default function MissionControl() {
 
             {/* ── System status + Reset ──────────────────────────────────────── */}
             <motion.div variants={fadeUp} className="flex flex-col items-center gap-4 pt-2">
-              <div className="flex items-center justify-center gap-3 font-mono text-[10px] text-muted-foreground/40 uppercase tracking-widest" aria-hidden="true">
+              <div className="flex items-center justify-center gap-3 font-mono text-[11px] text-muted-foreground/40 uppercase tracking-widest" aria-hidden="true">
                 <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
                 <span>All Systems Nominal</span>
                 <span>—</span>
@@ -822,7 +822,7 @@ export default function MissionControl() {
                 <Button
                   variant="ghost" size="sm"
                   onClick={() => setConfirmReset(true)}
-                  className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground/25 hover:text-rose-400/60 hover:bg-rose-400/5 gap-1.5"
+                  className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground/25 hover:text-rose-400/60 hover:bg-rose-400/5 gap-1.5"
                   aria-label="Reset all progress"
                 >
                   <RotateCcw className="h-3 w-3" aria-hidden="true" />
@@ -830,21 +830,21 @@ export default function MissionControl() {
                 </Button>
               ) : (
                 <div className="flex items-center gap-3" role="group" aria-label="Confirm reset">
-                  <span className="font-mono text-[10px] text-rose-400/70 uppercase tracking-wider flex items-center gap-1.5">
+                  <span className="font-mono text-[11px] text-rose-400/70 uppercase tracking-wider flex items-center gap-1.5">
                     <AlertTriangle className="h-3 w-3" aria-hidden="true" />
                     This will erase all progress.
                   </span>
                   <Button
                     variant="ghost" size="sm"
                     onClick={handleReset}
-                    className="font-mono text-[10px] uppercase tracking-widest text-rose-400/70 hover:text-rose-400 hover:bg-rose-400/10 border border-rose-400/20 hover:border-rose-400/40"
+                    className="font-mono text-[11px] uppercase tracking-widest text-rose-400/70 hover:text-rose-400 hover:bg-rose-400/10 border border-rose-400/20 hover:border-rose-400/40"
                   >
                     Confirm Reset
                   </Button>
                   <Button
                     variant="ghost" size="sm"
                     onClick={() => setConfirmReset(false)}
-                    className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground/40 hover:text-muted-foreground"
+                    className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground/40 hover:text-muted-foreground"
                   >
                     Cancel
                   </Button>
