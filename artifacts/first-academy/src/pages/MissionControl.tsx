@@ -316,7 +316,7 @@ export default function MissionControl() {
   // ── Programming Academy ──────────────────────────────────────────────────────
   const programmingMissions = missions.filter(m => PROGRAMMING_IDS.has(m.id));
   const progLessons         = programmingMissions.filter(m => m.id !== 'MSN-006');
-  const advancedProgLessons = progLessons.filter(m => m.id === 'MSN-056');
+  const advancedProgLessons = progLessons.filter(m => m.id === 'MSN-056' || m.id === 'MSN-057');
   const progCompleted = progLessons.filter(m => completedMissions.includes(m.id)).length;
   const progTotal     = progLessons.length;
   const progUnlocked  = programmingMissions.some(m => getMissionStatus(m.id) !== 'locked');
@@ -703,7 +703,7 @@ export default function MissionControl() {
                     <span className="h-px flex-1 bg-border/30" aria-hidden />
                   </div>
                   {/* Core: P1–P16 */}
-                  {progLessons.filter(pm => pm.id !== 'MSN-023' && pm.id !== 'MSN-056').map((pm, i) => (
+                  {progLessons.filter(pm => pm.id !== 'MSN-023' && pm.id !== 'MSN-056' && pm.id !== 'MSN-057').map((pm, i) => (
                     <LessonRow
                       key={pm.id}
                       prefix={`P${i + 1}`}
