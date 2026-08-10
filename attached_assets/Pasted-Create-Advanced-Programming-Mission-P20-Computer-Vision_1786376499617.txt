@@ -1,0 +1,227 @@
+Create Advanced Programming Mission P20 — Computer Vision & AprilTags for First Academy.
+
+Placement: P20 must appear immediately after P19 in the existing Advanced Programming section. Do not modify or reorder P1–P19, the existing Programming Final Challenge, or Programming Certification.
+
+Follow the exact existing First Academy mission structure, visual design, interaction patterns, progress tracking, checkpoint behavior, badges, animations, and responsive layout. Reuse existing components wherever possible. Do not redesign the Programming Academy.
+
+Mission title
+
+P20 — Computer Vision & AprilTags
+
+Mission objective
+
+Teach FTC students how computer vision can allow a robot to identify visual targets and use that information in robot behavior, with a focus on AprilTags.
+
+Learning objectives
+
+Students should be able to:
+
+Explain what computer vision means in robotics.
+Explain what an AprilTag is.
+Understand detection vs. localization at a basic level.
+Identify important information returned by an AprilTag detection.
+Understand how a robot can use AprilTag information to make decisions.
+Explain why vision can be useful in autonomous programming.
+Understand basic limitations of camera-based detection.
+Section 1 — What Is Computer Vision?
+
+Explain that computer vision allows a robot to obtain useful information from camera images.
+
+Use an FTC-style example:
+
+Camera
+   ↓
+Image
+   ↓
+Vision processing
+   ↓
+Detected target
+   ↓
+Robot decision
+
+Create an interactive visual where students click each stage to reveal what happens.
+
+Section 2 — What Is an AprilTag?
+
+Explain that an AprilTag is a visual fiducial marker that a vision system can detect and identify.
+
+Show a simplified AprilTag-style visual with:
+
+Tag ID
+Detection boundary
+Center point
+
+Do not imply that the visual itself is an official FTC game element.
+
+Create an interaction where students select different detected tags and see the ID change.
+
+Section 3 — Detection Information
+
+Explain that a vision system can provide information such as:
+
+Tag ID
+Position relative to the camera
+Orientation
+Detection location
+
+Keep the mathematics minimal.
+
+Create a sample detection panel:
+
+AprilTag Detection
+
+ID: 3
+X: 12 cm
+Y: -4 cm
+Distance: 45 cm
+
+Let students click different detected tags and identify which tag the robot should respond to.
+
+Section 4 — Interactive Vision Simulator
+
+Make this the main interaction of the mission.
+
+Show a simple top-down robot/camera view with several AprilTags in the environment.
+
+Example:
+
+┌─────────────────────────┐
+│       [Tag 1]            │
+│                          │
+│   🤖 →       [Tag 3]     │
+│                          │
+│              [Tag 5]     │
+└─────────────────────────┘
+
+Let the student:
+
+Select a target tag ID.
+Move/rotate the robot using simple controls.
+Activate vision detection.
+See which tag is detected.
+See the detected tag's ID and approximate relative position.
+
+Keep this simulation simple and educational. It does not need to model real camera physics.
+
+Section 5 — Vision + Robot Decisions
+
+Explain how vision information can drive robot behavior.
+
+Example:
+
+Detect Tag 3
+      ↓
+Is ID == 3?
+      ↓
+     YES
+      ↓
+Approach target
+
+Show simplified Java:
+
+if (detection.id == 3) {
+    // approach target
+}
+
+Create a "What should the robot do?" interaction with different detected tag IDs.
+
+Section 6 — Vision and Autonomous
+
+Create a realistic FTC scenario:
+
+The robot starts an autonomous routine and needs to determine which visual target it sees before choosing its next action.
+
+Let students choose the correct sequence:
+
+Start
+↓
+Activate vision
+↓
+Detect AprilTag
+↓
+Read Tag ID
+↓
+Choose behavior
+↓
+Continue autonomous
+
+Make this interactive using existing First Academy components.
+
+Section 7 — Vision Limitations
+
+Teach basic real-world limitations:
+
+Poor lighting
+Camera angle
+Occlusion
+Motion blur
+Incorrect target assumptions
+No detection
+
+Give students short scenarios and ask them to identify the likely problem.
+
+Example:
+
+The robot moves quickly and the tag is detected intermittently.
+
+Possible answer: motion blur / unstable detection.
+
+Section 8 — FTC Code Connection
+
+Explain the programming concept without requiring students to memorize a large SDK implementation.
+
+Show simplified pseudocode:
+
+if (tagDetected) {
+    int id = getTagId();
+
+    if (id == TARGET_ID) {
+        approachTarget();
+    }
+}
+
+Explain that the exact implementation depends on the FTC SDK and vision API being used.
+
+Final Challenge
+
+Create an interactive scenario:
+
+The robot sees three AprilTags: IDs 1, 3, and 5. The autonomous routine requires Tag 3.
+
+Students must:
+
+Activate the vision system.
+Identify the detected tag.
+Select Tag 3.
+Choose the appropriate robot action.
+
+Provide immediate feedback.
+
+Final Checkpoint
+
+Create a 6-question checkpoint:
+
+What is computer vision?
+What is an AprilTag?
+What information identifies an AprilTag?
+How can AprilTag information influence autonomous behavior?
+Which situation can make vision detection unreliable?
+What should the robot do after detecting its target tag?
+
+Require 5/6 to pass.
+
+Use the existing retry and feedback behavior.
+
+Completion
+
+When passed:
+
+Mark P20 complete.
+Update existing local progress storage.
+Use the existing Advanced Programming progress/badge system.
+Show the existing mission completion screen.
+Allow the student to continue to P21.
+
+Do not add accounts, databases, or collect personal information.
+
+Important: Keep the lesson focused on FTC programming and robot behavior. Do not turn it into a general computer-vision course. Reuse existing First Academy interaction components wherever possible. Do not modify any existing mission

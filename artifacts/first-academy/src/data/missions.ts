@@ -566,6 +566,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-059',
+    title: 'Computer Vision & AprilTags',
+    description:
+      'Teach your robot to see. Learn how a camera and vision library detect AprilTag markers, ' +
+      'what detection data looks like (ID, position, distance), and how tag IDs drive autonomous decisions.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Explain the FTC vision pipeline (Camera → Decision)' },
+      { id: 2, label: 'Explain what an AprilTag is and what makes each one unique' },
+      { id: 3, label: 'Read and interpret AprilTag detection data (ID, X, distance)' },
+      { id: 4, label: 'Step through a full vision detection simulation' },
+      { id: 5, label: 'Match tag IDs to robot actions in an autonomous routine' },
+      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-024',
     title: 'Robot Structure & Chassis',
     description:
