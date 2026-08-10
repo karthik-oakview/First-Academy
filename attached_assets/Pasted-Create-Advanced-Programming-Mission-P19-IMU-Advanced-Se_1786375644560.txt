@@ -1,0 +1,219 @@
+Create Advanced Programming Mission P19 — IMU & Advanced Sensors for First Academy.
+
+Placement: P19 must appear immediately after P18 in the existing Advanced Programming section. Do not modify or reorder P1–P18, the existing Programming Final Challenge, or Programming Certification.
+
+Follow the existing First Academy mission structure, visual style, navigation, progress tracking, checkpoint behavior, badges, animations, and responsive design. Reuse existing interaction components wherever possible. Do not redesign the Programming Academy.
+
+Mission title
+
+P19 — IMU & Advanced Sensors
+
+Mission objective
+
+Teach FTC students how an IMU provides orientation information and how sensor feedback can be used to make robot behavior more accurate and reliable.
+
+Learning objectives
+
+Students should be able to:
+
+Explain what an IMU measures.
+Understand heading/yaw, pitch, and roll at a basic level.
+Understand the difference between a raw sensor reading and useful robot information.
+Explain why sensor feedback is important in autonomous programming.
+Understand how an IMU can help a robot turn to a specific heading.
+Recognize common sensor-related issues such as calibration, noise, and drift.
+Apply sensor feedback to an FTC robot scenario.
+Section 1 — What Is an IMU?
+
+Explain that an IMU is an Inertial Measurement Unit used to determine aspects of a robot's orientation and motion.
+
+Introduce:
+
+Heading / yaw
+Pitch
+Roll
+
+Create a simple interactive robot visualization. Let students select heading, pitch, or roll and highlight the corresponding rotation on the robot.
+
+Keep the explanation beginner-friendly.
+
+Section 2 — Heading
+
+Explain heading using a top-down robot view.
+
+Show:
+
+         0°
+          ↑
+     270° ← 🤖 → 90°
+          ↓
+         180°
+
+Let students rotate the robot using a slider or buttons and see the heading value update.
+
+Include a short question:
+
+If the robot is facing 90°, which direction is it facing relative to its starting orientation?
+
+Provide immediate feedback.
+
+Section 3 — Using the IMU to Turn
+
+Introduce the concept:
+
+Instead of telling a motor to run for a fixed amount of time, the robot can use sensor feedback to determine when it has reached the desired heading.
+
+Show a simple example:
+
+Target heading: 90°
+
+Current heading: 42°
+       ↓
+Robot continues turning
+       ↓
+Current heading: 88°
+       ↓
+Robot approaches target
+       ↓
+Current heading: 90°
+       ↓
+STOP
+
+Create an interactive simulation where the student changes the target heading and presses Turn. Show the robot rotating until it reaches the target.
+
+Section 4 — Sensor Feedback
+
+Explain the difference between:
+
+Open-loop
+
+Command → Robot
+
+and
+
+Closed-loop
+
+Command → Robot → Sensor → Feedback → Correction
+
+Create a simple interactive comparison.
+
+Ask students which approach is more reliable when the robot needs to reach an exact heading.
+
+Section 5 — Sensor Accuracy
+
+Explain:
+
+Calibration
+Noise
+Drift
+Sensor readings changing slightly
+
+Show a simulated sensor reading such as:
+
+Target: 90°
+
+89.7°
+90.2°
+89.9°
+90.4°
+89.8°
+
+Explain that real sensor measurements are not always perfectly constant.
+
+Include an interactive activity where students identify whether a problem is more likely caused by noise, drift, or calibration.
+
+Section 6 — Other FTC Sensors
+
+Briefly compare:
+
+IMU
+Encoder
+Distance sensor
+Color sensor
+Touch sensor
+
+Explain what each sensor is useful for.
+
+Create a matching activity where students match a robot task to the most appropriate sensor.
+
+Examples:
+
+Keep robot facing a heading → IMU
+
+Measure wheel rotation → Encoder
+
+Detect distance to an object → Distance sensor
+
+Detect color → Color sensor
+
+Section 7 — FTC Application
+
+Give students a realistic autonomous scenario:
+
+The robot must drive forward, turn exactly 90°, and then approach a game element.
+
+Ask students which information the robot needs from its sensors at each stage.
+
+Have them identify where the IMU should be used.
+
+Section 8 — Code Connection
+
+Show a simplified FTC-style example using an IMU heading concept.
+
+Do not overwhelm students with SDK initialization code. The goal is understanding the programming logic.
+
+Example:
+
+double heading = getHeading();
+
+if (heading < targetHeading) {
+    // continue turning
+} else {
+    // stop turning
+}
+
+Explain that the exact FTC SDK implementation depends on the hardware/API being used.
+
+Final Challenge
+
+Create a small interactive scenario:
+
+The robot must turn from 0° to 90°.
+
+Students must:
+
+Select the correct sensor.
+Set the target heading.
+Start the simulation.
+Stop when the robot reaches the target.
+
+Show the current heading dynamically.
+
+Final Checkpoint
+
+Create a 6-question checkpoint:
+
+What does an IMU help measure?
+What is heading/yaw?
+Why is sensor feedback useful?
+What is the difference between open-loop and closed-loop control?
+Which sensor measures wheel rotation?
+Which sensor would be most useful for turning to a precise heading?
+
+Require 5/6 to pass.
+
+Use the existing retry and feedback behavior.
+
+Completion
+
+When passed:
+
+Mark P19 complete.
+Update existing local progress storage.
+Use the existing Advanced Programming progress/badge system.
+Show the existing mission completion screen.
+Allow the student to continue to P20.
+
+Do not add accounts, databases, or collect personal information.
+
+Important: Do not make this mission a generic electronics lesson. Keep the focus on programming with sensor feedback in FTC robots. Do not modify existing mission

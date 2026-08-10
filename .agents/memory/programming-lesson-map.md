@@ -18,38 +18,41 @@ description: Mission IDs, XP totals, and unlock chain for the Programming Academ
 | P8     | MSN-014    | Methods: Reusable Robot Actions                           | 100 |
 | P9     | MSN-015    | Classes & Objects: Your Robot in Code                     | 100 |
 | P10    | MSN-016    | FTC SDK & OpModes                                         | 100 |
-| P11    | MSN-017    | Controlling Motors – Making the Robot Move                | 100 |
-| P12    | MSN-018    | Controlling Servos – Opening and Closing Robot Mechanisms | 100 |
-| P13    | MSN-019    | Gamepads & Driver Controls – Driving Your FTC Robot       | 100 |
-| P14    | MSN-020    | Sensors – Helping the Robot Make Decisions                | 100 |
+| P11    | MSN-017    | Controlling Motors                                        | 100 |
+| P12    | MSN-018    | Controlling Servos                                        | 100 |
+| P13    | MSN-019    | Gamepads & Driver Controls                                | 100 |
+| P14    | MSN-020    | Sensors                                                   | 100 |
 | P15    | MSN-021    | Build Your First TeleOp Robot                             | 150 |
 | P16    | MSN-022    | Build Your First Autonomous Program                       | 200 |
 | Final  | MSN-023    | Programming Academy Final Challenge                       | 500 |
 
 **Advanced Programming** (unlocks after Final Challenge, in order)
-| Lesson | Mission ID | Title               | XP  | Badge              |
-|--------|------------|---------------------|-----|--------------------|
-| A1/P17 | MSN-056    | Arrays & ArrayLists | 100 | arrays-expert 📦   |
-| A2/P18 | MSN-057    | State Machines      | 100 | state-machine-pro 🔄|
+| Lesson | Mission ID | Title               | XP  | Badge                  |
+|--------|------------|---------------------|-----|------------------------|
+| A1/P17 | MSN-056    | Arrays & ArrayLists | 100 | arrays-expert 📦       |
+| A2/P18 | MSN-057    | State Machines      | 100 | state-machine-pro 🔄   |
+| A3/P19 | MSN-058    | IMU & Advanced Sensors | 100 | imu-navigator 🧭    |
 
 ## Unlock chain
 
-MSN-007 → … → MSN-022 → MSN-023 (Final Challenge) → MSN-056 (P17) → MSN-057 (P18) → MSN-005
+MSN-007 → … → MSN-022 → MSN-023 (Final Challenge) → MSN-056 (P17) → MSN-057 (P18) → MSN-058 (P19) → MSN-005
 
 MSN-005 ("Engineering Notebook 101") is the terminal mission after the programming chain.
 
 ## Constants that must all stay in sync
 
 When adding a new programming mission, update ALL of these:
-1. `missions.ts` — insert mission entry in correct position (after MSN-057 for next Advanced lesson, before MSN-024)
+1. `missions.ts` — insert mission entry after last advanced lesson (before MSN-024)
 2. `ProgressContext.tsx` — MISSION_UNLOCKS chain, MISSION_BADGES, BADGE_CATALOG
 3. `MissionPlayer.tsx` — PROGRAMMING_IDS Set + isStudio check + challengeContent chain + import
-4. `ProgrammingAcademy.tsx` — CORE_PROG_IDS or ADVANCED_PROG_IDS array
-5. `MissionControl.tsx` — PROGRAMMING_IDS Set + BADGE_MISSION_ORDER
+4. `ProgrammingAcademy.tsx` — ADVANCED_PROG_IDS array
+5. `MissionControl.tsx` — PROGRAMMING_IDS Set + advancedProgLessons filter + core row filter (exclude it) + BADGE_MISSION_ORDER
+
+**MissionControl.tsx has 4 places to update** — the advancedProgLessons filter and the core row filter are separate lines that must both be touched.
 
 ## Next available Mission ID
 
-**MSN-058** (MSN-057 = P18 State Machines just used)
+**MSN-059** (MSN-058 = P19 IMU & Advanced Sensors just used)
 
 ## Watch out: apostrophes in subtitle strings
 

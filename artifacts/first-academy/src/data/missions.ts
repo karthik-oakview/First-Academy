@@ -545,6 +545,27 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-058',
+    title: 'IMU & Advanced Sensors',
+    description:
+      'Learn how an IMU gives your robot a sense of orientation. ' +
+      'Understand heading, pitch, and roll, compare open-loop vs closed-loop sensor control, ' +
+      'and use IMU feedback to stop a turn at exactly the right heading.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Explain what an IMU measures (heading, pitch, roll)' },
+      { id: 2, label: 'Read and interpret robot heading on a compass' },
+      { id: 3, label: 'Step through an IMU-controlled turn simulation' },
+      { id: 4, label: 'Explain open-loop vs closed-loop sensor control' },
+      { id: 5, label: 'Identify noise, drift, and calibration error' },
+      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-024',
     title: 'Robot Structure & Chassis',
     description:
