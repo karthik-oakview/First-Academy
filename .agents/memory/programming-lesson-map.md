@@ -26,25 +26,30 @@ description: Mission IDs, XP totals, and unlock chain for the Programming Academ
 | P16    | MSN-022    | Build Your First Autonomous Program                       | 200 |
 | Final  | MSN-023    | Programming Academy Final Challenge                       | 500 |
 
-**Advanced Programming** (unlocks after Final Challenge)
-| Lesson | Mission ID | Title               | XP  | Badge           |
-|--------|------------|---------------------|-----|-----------------|
-| A1/P17 | MSN-056    | Arrays & ArrayLists | 100 | arrays-expert 📦|
+**Advanced Programming** (unlocks after Final Challenge, in order)
+| Lesson | Mission ID | Title               | XP  | Badge              |
+|--------|------------|---------------------|-----|--------------------|
+| A1/P17 | MSN-056    | Arrays & ArrayLists | 100 | arrays-expert 📦   |
+| A2/P18 | MSN-057    | State Machines      | 100 | state-machine-pro 🔄|
 
 ## Unlock chain
 
-MSN-007 → … → MSN-022 → MSN-023 (Final Challenge) → MSN-056 (Advanced P17) → MSN-005
+MSN-007 → … → MSN-022 → MSN-023 (Final Challenge) → MSN-056 (P17) → MSN-057 (P18) → MSN-005
 
 MSN-005 ("Engineering Notebook 101") is the terminal mission after the programming chain.
 
 ## Constants that must all stay in sync
 
 When adding a new programming mission, update ALL of these:
-1. `missions.ts` — insert mission entry in correct position (core before MSN-056, advanced after MSN-056)
+1. `missions.ts` — insert mission entry in correct position (after MSN-057 for next Advanced lesson, before MSN-024)
 2. `ProgressContext.tsx` — MISSION_UNLOCKS chain, MISSION_BADGES, BADGE_CATALOG
-3. `MissionPlayer.tsx` — PROGRAMMING_IDS Set + isStudio check + challengeContent chain
+3. `MissionPlayer.tsx` — PROGRAMMING_IDS Set + isStudio check + challengeContent chain + import
 4. `ProgrammingAcademy.tsx` — CORE_PROG_IDS or ADVANCED_PROG_IDS array
 5. `MissionControl.tsx` — PROGRAMMING_IDS Set + BADGE_MISSION_ORDER
+
+## Next available Mission ID
+
+**MSN-058** (MSN-057 = P18 State Machines just used)
 
 ## Watch out: apostrophes in subtitle strings
 

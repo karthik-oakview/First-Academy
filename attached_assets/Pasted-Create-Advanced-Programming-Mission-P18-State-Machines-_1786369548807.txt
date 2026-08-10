@@ -1,0 +1,162 @@
+Create Advanced Programming Mission P18 — State Machines for First Academy.
+
+Important placement: P18 must appear immediately after P17 in the Advanced Programming section. Do not modify or reorder P1–P16, the existing Programming Final Challenge, Programming Certification, or P17.
+
+Follow the exact existing First Academy mission structure and visual design. Reuse existing interaction components wherever possible. Do not redesign the Programming Academy.
+
+Mission title
+
+P18 — State Machines
+
+Mission objective
+
+Teach FTC students how to structure complex robot behavior using states and transitions, with a focus on autonomous programming.
+
+Learning objectives
+
+Students should be able to:
+
+Explain what a state is.
+Explain what a transition is.
+Identify states and transitions in an FTC robot task.
+Explain why state machines are useful.
+Understand Java enum for representing robot states.
+Build a simple FTC state machine.
+Section 1 — What Is a State?
+
+Introduce a realistic FTC example:
+
+DRIVE → INTAKE → SCORE → PARK
+
+Explain that a state represents what the robot is currently doing.
+
+Create a simple interactive state diagram. When the student selects a state, highlight it and show what the robot is doing.
+
+Section 2 — States and Transitions
+
+Explain:
+
+State: the robot's current behavior.
+
+Transition: the condition that causes the robot to move to another state.
+
+Example:
+
+DRIVE → distance <= target → INTAKE
+
+Create a short interactive exercise where students identify the correct transition condition.
+
+Section 3 — Why Use State Machines?
+
+Show a simple example of a complicated autonomous routine using nested conditions, then contrast it with a state-machine structure.
+
+Introduce:
+
+switch (state) {
+    case DRIVE:
+        // drive
+        break;
+    case INTAKE:
+        // intake
+        break;
+    case SCORE:
+        // score
+        break;
+}
+
+Keep the example short and beginner-friendly.
+
+Section 4 — Java Enums
+
+Teach:
+
+enum RobotState {
+    DRIVE,
+    INTAKE,
+    SCORE,
+    PARK
+}
+
+Explain that the enum defines the possible states of the robot.
+
+Include a multiple-choice interaction where students identify valid states.
+
+Section 5 — Interactive State Machine Simulator
+
+Make this the main interaction of P18.
+
+Display:
+
+START → DRIVE → INTAKE → SCORE → PARK → COMPLETE
+
+Add a Step button.
+
+Each click should:
+
+highlight the current state,
+show what the robot is doing,
+show the transition condition,
+advance to the next state.
+
+Add Restart functionality.
+
+Keep the simulator visually simple and consistent with the existing First Academy design.
+
+Section 6 — Build the Robot Sequence
+
+Give the student this scenario:
+
+The robot must drive to a game element, collect it, score it, and then park.
+
+Have students select the correct sequence from the available states.
+
+Then ask them to identify the transition between two states.
+
+Reuse existing interaction components rather than creating an entirely new drag-and-drop system.
+
+Section 7 — FTC Code Challenge
+
+Show:
+
+enum RobotState {
+    DRIVE,
+    INTAKE,
+    SCORE,
+    PARK
+}
+
+RobotState state = RobotState.DRIVE;
+
+Ask:
+
+What state is the robot initially in?
+
+Then provide a small code-completion exercise where students choose the correct state transition.
+
+Final Checkpoint
+
+Create a 5-question checkpoint:
+
+What is a state?
+What is a transition?
+Why are state machines useful in FTC?
+What does the RobotState enum represent?
+Identify the correct state sequence for an autonomous task.
+
+Require 4/5 to pass.
+
+Use the existing retry and feedback behavior.
+
+Completion
+
+When the student passes:
+
+Mark P18 complete.
+Update the existing local progress storage.
+Use the existing Advanced Programming progress/badge system.
+Show the existing mission completion screen.
+Allow the student to continue to P19.
+
+Do not add accounts, databases, or collect personal information.
+
+Do not modify any existing missions or certification requirements.

@@ -524,6 +524,27 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-057',
+    title: 'State Machines',
+    description:
+      'Structure complex FTC autonomous behavior using states and transitions. ' +
+      'Learn how Java enums define robot states, how a switch(state) block maps each state to a behavior, ' +
+      'and step through a full DRIVE → INTAKE → SCORE → PARK routine in an interactive simulator.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Explain what a state and a transition are' },
+      { id: 2, label: 'Identify states and transitions in an FTC autonomous task' },
+      { id: 3, label: 'Explain why state machines are better than nested if-else code' },
+      { id: 4, label: 'Use a Java enum to define robot states' },
+      { id: 5, label: 'Step through a full state machine simulator' },
+      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-024',
     title: 'Robot Structure & Chassis',
     description:
