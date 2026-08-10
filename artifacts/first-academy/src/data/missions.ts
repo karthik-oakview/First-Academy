@@ -1041,6 +1041,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-065',
+    title: 'Multimeter & Electrical Testing',
+    description:
+      'Learn to use a multimeter to find faults in your FTC robot. ' +
+      'Measure voltage, test continuity, and measure resistance to diagnose dead motors, ' +
+      'intermittent sensors, and high-resistance connections.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'Electrical',
+    objectives: [
+      { id: 1, label: 'Identify the three multimeter modes and when to use each' },
+      { id: 2, label: 'Use the simulated multimeter to find two faults in a circuit' },
+      { id: 3, label: 'Interpret five different multimeter readings correctly' },
+      { id: 4, label: 'Choose the best first test for three FTC fault scenarios' },
+      { id: 5, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-043',
     title: 'Electrical Academy Final Challenge',
     description:
