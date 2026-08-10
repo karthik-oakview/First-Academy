@@ -24,7 +24,7 @@ const stagger: Variants = {
 // Core Programming track (P1–P16 + Final Challenge), in display order
 const CORE_PROG_IDS = ['MSN-007', 'MSN-008', 'MSN-009', 'MSN-010', 'MSN-011', 'MSN-012', 'MSN-013', 'MSN-014', 'MSN-015', 'MSN-016', 'MSN-017', 'MSN-018', 'MSN-019', 'MSN-020', 'MSN-021', 'MSN-022', 'MSN-023'];
 // Advanced Programming track (unlocked after the Final Challenge)
-const ADVANCED_PROG_IDS = ['MSN-056', 'MSN-057', 'MSN-058', 'MSN-059', 'MSN-060'];
+const ADVANCED_PROG_IDS = ['MSN-056', 'MSN-057', 'MSN-058', 'MSN-059', 'MSN-060', 'MSN-061'];
 // All programming missions combined (used for overall completedCount)
 const PROGRAMMING_IDS = [...CORE_PROG_IDS, ...ADVANCED_PROG_IDS];
 

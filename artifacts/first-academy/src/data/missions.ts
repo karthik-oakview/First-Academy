@@ -607,6 +607,27 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-061',
+    title: 'Advanced Autonomous Integration',
+    description:
+      'Combine state machines, IMU/sensors, AprilTag vision, and PID/feedback control ' +
+      'into one complete FTC autonomous routine. Learn how each technology contributes, ' +
+      'how to handle sensor failures with recovery states, and how to sequence a full match.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Describe the role of each technology in an autonomous system' },
+      { id: 2, label: 'Step through a complete state machine: DRIVE → ALIGN → DETECT → SCORE → PARK' },
+      { id: 3, label: 'Match each sensing need to the correct technology' },
+      { id: 4, label: 'Run the full Autonomous Simulator end-to-end' },
+      { id: 5, label: 'Identify and apply recovery states for sensor failures' },
+      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-024',
     title: 'Robot Structure & Chassis',
     description:

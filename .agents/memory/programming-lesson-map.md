@@ -27,20 +27,21 @@ description: Mission IDs, XP totals, and unlock chain for the Programming Academ
 | Final  | MSN-023    | Programming Academy Final Challenge                       | 500 |
 
 **Advanced Programming** (unlocks after Final Challenge, in order)
-| Lesson | Mission ID | Title                       | XP  | Badge                    |
-|--------|------------|-----------------------------|-----|--------------------------|
-| A1/P17 | MSN-056    | Arrays & ArrayLists         | 100 | arrays-expert 📦         |
-| A2/P18 | MSN-057    | State Machines              | 100 | state-machine-pro 🔄     |
-| A3/P19 | MSN-058    | IMU & Advanced Sensors      | 100 | imu-navigator 🧭         |
-| A4/P20 | MSN-059    | Computer Vision & AprilTags | 100 | vision-pilot 👁️          |
-| A5/P21 | MSN-060    | PID/PIDF & Feedback Control | 100 | pid-control-expert 🎛️   |
+| Lesson | Mission ID | Title                          | XP  | Badge                      |
+|--------|------------|--------------------------------|-----|----------------------------|
+| A1/P17 | MSN-056    | Arrays & ArrayLists            | 100 | arrays-expert 📦           |
+| A2/P18 | MSN-057    | State Machines                 | 100 | state-machine-pro 🔄       |
+| A3/P19 | MSN-058    | IMU & Advanced Sensors         | 100 | imu-navigator 🧭           |
+| A4/P20 | MSN-059    | Computer Vision & AprilTags    | 100 | vision-pilot 👁️            |
+| A5/P21 | MSN-060    | PID/PIDF & Feedback Control    | 100 | pid-control-expert 🎛️     |
+| A6/P22 | MSN-061    | Advanced Autonomous Integration| 100 | autonomous-integrator 🤖   |
 
 ## Unlock chain
 
-MSN-007 → … → MSN-022 → MSN-023 (Final Challenge) → MSN-056 → MSN-057 → MSN-058 → MSN-059 → MSN-060 → MSN-005
+MSN-007 → … → MSN-022 → MSN-023 (Final Challenge) → MSN-056 → MSN-057 → MSN-058 → MSN-059 → MSN-060 → MSN-061 → MSN-005
 
 MSN-005 ("Engineering Notebook 101") is the terminal mission after the programming chain.
-MSN-060 is currently the last Advanced Programming lesson.
+MSN-061 is currently the last Advanced Programming lesson.
 
 ## Constants that must all stay in sync
 
@@ -55,7 +56,7 @@ When adding a new programming mission, update ALL of these:
 
 ## Next available Mission ID
 
-**MSN-061** (MSN-060 = P21 PID/PIDF & Feedback Control just used)
+**MSN-062** (MSN-061 = P22 Advanced Autonomous Integration just used)
 
 ## Watch out: apostrophes in subtitle strings
 

@@ -1,0 +1,72 @@
+MAKE THE SMALLEST POSSIBLE CHANGE. REUSE EXISTING COMPONENTS. DO NOT REFACTOR OR REDESIGN ANYTHING. ONLY IMPLEMENT THE REQUESTED FEATURE.
+
+Create Programming Mission P22 — Advanced Autonomous Integration.
+
+IMPORTANT: Make the SMALLEST possible change to the existing project.
+
+1. Add P22 immediately after P21 in the existing Advanced Programming section.
+2. Reuse the EXACT existing mission component, layout, styling, progress tracking, checkpoint, and completion components used by P21.
+3. DO NOT redesign anything.
+4. DO NOT modify P1–P21, the existing Programming Final Challenge, or Programming Certification.
+5. DO NOT create a new mission architecture.
+6. DO NOT add npm packages, APIs, databases, accounts, or new dependencies.
+7. Reuse existing interactive components. Do not create a new UI framework.
+8. Only create the new P22 mission content and the minimum data/code needed to register it.
+
+P22 TITLE:
+Advanced Autonomous Integration
+
+CONTENT:
+Teach students how State Machines + IMU/Sensors + AprilTags + PID/feedback work together in an FTC autonomous routine.
+
+Use these sections:
+
+1. Autonomous as a System
+2. State Machine Integration
+3. Choosing the Correct Sensor
+4. Feedback Control
+5. Autonomous Simulator
+6. Handling a Vision Failure
+7. Build the Autonomous Sequence
+8. Code Architecture
+9. Final Capstone
+10. 7-question checkpoint
+
+MAIN INTERACTION:
+Reuse an existing interactive lesson component to create a simple autonomous sequence:
+
+START
+→ DRIVE
+→ ALIGN
+→ DETECT TAG
+→ SCORE
+→ PARK
+→ COMPLETE
+
+Show the current state and simple robot status information.
+
+The simulator does NOT need realistic physics.
+
+Teach these concepts:
+- State machine controls the sequence
+- IMU provides heading information
+- AprilTag provides visual identification
+- Feedback/PID helps accurate movement
+- Recovery states handle failures
+
+FINAL CHECKPOINT:
+7 questions, require 6/7 to pass.
+Use the EXISTING checkpoint/retry system.
+
+COMPLETION:
+Use the EXISTING progress and completion system.
+Mark P22 complete after passing.
+
+IMPORTANT:
+Do not inspect or refactor unrelated files.
+Do not change existing missions.
+Do not improve or redesign existing components.
+Do not add dependencies.
+Do not create unnecessary files.
+
+Before editing, locate the existing P21 mission and copy its structure/component pattern for P22.
