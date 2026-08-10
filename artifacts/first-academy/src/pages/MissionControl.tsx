@@ -256,7 +256,7 @@ function LessonRow({
       <span className={`font-mono text-sm ${
         isComplete ? 'text-emerald-400/70' :
         isActive   ? accentColour :
-                     'text-muted-foreground/60'
+                     'text-muted-foreground'
       }`}>
         {prefix} — {title}
       </span>
