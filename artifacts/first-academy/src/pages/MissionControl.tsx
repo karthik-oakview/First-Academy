@@ -697,6 +697,11 @@ export default function MissionControl() {
                     'h-9 px-5 font-mono uppercase tracking-widest text-sm rounded-sm bg-primary text-primary-foreground hover:brightness-110 hover:shadow-[0_0_18px_rgba(0,255,255,0.35)]'
                   }
                 >
+                  {/* Core Programming label */}
+                  <div className="flex items-center gap-2 pb-0.5">
+                    <span className="font-mono text-sm font-bold text-foreground uppercase tracking-wider whitespace-nowrap">Core Programming</span>
+                    <span className="h-px flex-1 bg-border/30" aria-hidden />
+                  </div>
                   {/* Core: P1–P16 */}
                   {progLessons.filter(pm => pm.id !== 'MSN-023' && pm.id !== 'MSN-056').map((pm, i) => (
                     <LessonRow
@@ -717,11 +722,11 @@ export default function MissionControl() {
                       accentColour="text-primary"
                     />
                   ))}
-                  {/* Advanced Programming separator */}
+                  {/* Advanced Programming label */}
                   {advancedProgLessons.length > 0 && (
-                    <div className="flex items-center gap-2 pt-2 pb-0.5" aria-hidden>
-                      <span className="font-mono text-[9px] text-muted-foreground/35 uppercase tracking-widest whitespace-nowrap">Advanced</span>
-                      <span className="h-px flex-1 bg-border/20" />
+                    <div className="flex items-center gap-2 pt-2 pb-0.5">
+                      <span className="font-mono text-sm font-bold text-foreground uppercase tracking-wider whitespace-nowrap">Advanced Programming</span>
+                      <span className="h-px flex-1 bg-border/30" aria-hidden />
                     </div>
                   )}
                   {/* Advanced: P17+ */}
