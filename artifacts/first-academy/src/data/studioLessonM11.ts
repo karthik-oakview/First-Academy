@@ -387,15 +387,16 @@ export const STUDIO_LESSON_M11: StudioLesson = {
 //     Arm motor, lift motor, intake roller, drive motor`,
       variableMatch: {
         pairs: [
-          { varId: 'mech-arm',      varName: 'Arm motor — lifts 400 g game piece to 24-inch post',              valueId: 'gear-high'   },
-          { varId: 'mech-lift',     varName: 'Lift motor — raises 800 g carriage up linear slides',             valueId: 'gear-high'   },
-          { varId: 'mech-drive',    varName: 'Drive motor — mecanum wheel, needs speed and moderate push',      valueId: 'gear-medium' },
-          { varId: 'mech-intake',   varName: 'Intake motor — rubber rollers capturing light game pieces',       valueId: 'gear-low'    },
+          { varId: 'mech-arm',    varName: 'Arm motor — lifts 400 g game piece to 24-inch post',         valueId: 'gear-high-arm'   },
+          { varId: 'mech-lift',   varName: 'Lift motor — raises 800 g carriage up linear slides',        valueId: 'gear-high-lift'  },
+          { varId: 'mech-drive',  varName: 'Drive motor — mecanum wheel, needs speed and moderate push', valueId: 'gear-medium'     },
+          { varId: 'mech-intake', varName: 'Intake motor — rubber rollers capturing light game pieces',  valueId: 'gear-low'        },
         ],
         values: [
-          { id: 'gear-high',   display: '⬆️ High reduction (15:1–40:1) — maximum torque, slow shaft'     },
-          { id: 'gear-medium', display: '↔️ Medium reduction (6:1–12:1) — balanced torque and speed'     },
-          { id: 'gear-low',    display: '⬇️ Low reduction (2:1–5:1) — maximum speed, lower torque'       },
+          { id: 'gear-high-arm',  display: '⬆️ High reduction (15:1–40:1) — maximum torque, slow shaft' },
+          { id: 'gear-high-lift', display: '⬆️ High reduction (15:1–40:1) — maximum torque, slow shaft' },
+          { id: 'gear-medium',    display: '↔️ Medium reduction (6:1–12:1) — balanced torque and speed' },
+          { id: 'gear-low',       display: '⬇️ Low reduction (2:1–5:1) — maximum speed, lower torque'   },
         ],
       },
       robotBehavior: [
