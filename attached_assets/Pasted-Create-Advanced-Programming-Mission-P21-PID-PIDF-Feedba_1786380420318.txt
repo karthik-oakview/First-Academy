@@ -1,0 +1,230 @@
+Create Advanced Programming Mission P21 — PID/PIDF & Feedback Control for First Academy.
+
+Placement: P21 must appear immediately after P20 in the existing Advanced Programming section. Do not modify or reorder P1–P20, the existing Programming Final Challenge, or Programming Certification.
+
+Follow the exact existing First Academy mission structure, visual design, interaction patterns, progress tracking, checkpoint behavior, badges, animations, and responsive layout. Reuse existing components wherever possible. Do not redesign the Programming Academy.
+
+Mission title
+
+P21 — PID/PIDF & Feedback Control
+
+Mission objective
+
+Teach FTC students how feedback control allows a robot to correct its behavior and achieve a target more accurately, introducing PID/PIDF concepts through intuitive robot examples.
+
+Learning objectives
+
+Students should be able to:
+
+Explain open-loop vs. closed-loop control.
+Explain setpoint, measurement, error, and correction.
+Understand the purpose of the proportional (P) term.
+Understand the basic purpose of the integral (I) and derivative (D) terms.
+Explain why PID/PIDF can improve motor and robot movement.
+Understand that PID tuning involves balancing responsiveness and stability.
+Recognize common symptoms of poor tuning.
+Section 1 — Why Feedback?
+
+Start with an FTC example:
+
+The robot needs to move an arm to exactly 90°.
+
+Compare:
+
+Open-loop
+
+Command motor for 1 second
+→ hope arm reaches 90°
+
+Closed-loop
+
+Target = 90°
+      ↓
+Read encoder
+      ↓
+Calculate error
+      ↓
+Correct motor power
+      ↓
+Read encoder again
+
+Create an interactive comparison where students can see the difference.
+
+Section 2 — Setpoint, Measurement & Error
+
+Introduce:
+
+Setpoint = desired value
+
+Measurement = current value
+
+Error = difference between desired and current value
+
+Example:
+
+Target: 90°
+Current: 70°
+
+Error: 20°
+
+Create an interactive slider where students change the current position and see the error update.
+
+Section 3 — Proportional Control
+
+Introduce the idea that the larger the error, the stronger the correction.
+
+Use a simplified relationship:
+
+correction = Kp × error
+
+Do not require students to memorize mathematical notation yet.
+
+Create an interactive visualization:
+
+Target position
+Current position
+Error
+Motor correction
+
+Let students change Kp and observe the response.
+
+Section 4 — PID Components
+
+Introduce the three main terms:
+
+P — Proportional
+Responds to the current error.
+
+I — Integral
+Accounts for accumulated error over time.
+
+D — Derivative
+Responds to how quickly the error is changing.
+
+Explain each using simple FTC examples.
+
+Create an interactive "match the behavior" activity where students identify whether P, I, or D is most closely associated with a described behavior.
+
+Section 5 — PID Simulator
+
+Make this the main interaction of the mission.
+
+Create a simple robot arm or motor-position simulation.
+
+The student should be able to adjust:
+
+Target position
+Kp
+Ki
+Kd
+
+Provide a Run button.
+
+Show the simulated robot moving toward the target.
+
+Display:
+
+Target: 90°
+Current: 87°
+Error: 3°
+
+Keep the simulation visually simple and educational.
+
+Do not attempt to perfectly reproduce a real motor-control system.
+
+Section 6 — Tuning
+
+Explain the basic symptoms:
+
+Kp too low
+→ slow response
+
+Kp too high
+→ overshoot / oscillation
+
+Too much I
+→ accumulated error can cause overshoot
+
+Too much D
+→ can make the response sensitive to noisy measurements
+
+Create short scenarios where students choose which tuning adjustment is appropriate.
+
+Section 7 — PIDF in FTC
+
+Explain that FTC motor control can also involve Feedforward, producing PIDF.
+
+Introduce the concept:
+
+Feedback reacts to error; feedforward anticipates the control effort needed.
+
+Keep this conceptual rather than requiring students to derive the full motor equation.
+
+Show a simplified FTC-style configuration example:
+
+PIDFCoefficients coefficients =
+    new PIDFCoefficients(P, I, D, F);
+
+Explain what the four values represent at a high level.
+
+Do not require students to memorize the API.
+
+Section 8 — FTC Application
+
+Give students three scenarios:
+
+Move an arm to a precise position.
+Drive straight despite small differences between motors.
+Turn to a precise heading.
+
+Ask students where feedback control could help.
+
+Final Challenge
+
+Create an interactive robot-arm scenario.
+
+Target:
+
+90°
+
+Students must adjust Kp to produce a stable response.
+
+Show three possible behaviors:
+
+Too slow
+Overshoots/oscillates
+Stable approach
+
+Students must identify the stable behavior and explain why.
+
+Then allow them to run the simulation again with a different target.
+
+Final Checkpoint
+
+Create a 7-question checkpoint:
+
+What is a setpoint?
+What is error?
+What does proportional control respond to?
+What is the purpose of the integral term?
+What is the purpose of the derivative term?
+What can happen when Kp is too high?
+What does the F in PIDF represent?
+
+Require 6/7 to pass.
+
+Use the existing retry and feedback behavior.
+
+Completion
+
+When passed:
+
+Mark P21 complete.
+Update existing local progress storage.
+Use the existing Advanced Programming progress/badge system.
+Show the existing mission completion screen.
+Allow the student to continue to P22.
+
+Do not add accounts, databases, or collect personal information.
+
+Important: This is an introductory FTC PID/PIDF lesson, not an advanced control-theory course. Prioritize intuitive understanding and interactive experimentation over complicated mathematics. Reuse existing First Academy components wherever possible. Do not modify existing missions.

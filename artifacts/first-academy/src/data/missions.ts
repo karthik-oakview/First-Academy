@@ -586,6 +586,27 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-060',
+    title: 'PID/PIDF & Feedback Control',
+    description:
+      'Learn how feedback control allows a robot to correct its behavior and reach a target accurately. ' +
+      'Explore setpoint, error, and correction; understand the P, I, and D terms; run a PID simulator; ' +
+      'and see how PIDF appears in FTC motor control.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Compare open-loop and closed-loop control' },
+      { id: 2, label: 'Define setpoint, measurement, and error' },
+      { id: 3, label: 'Explain proportional control (correction = Kp × error)' },
+      { id: 4, label: 'Describe the role of P, I, and D terms' },
+      { id: 5, label: 'Tune Kp by reading overshoot and slow-response symptoms' },
+      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-024',
     title: 'Robot Structure & Chassis',
     description:
