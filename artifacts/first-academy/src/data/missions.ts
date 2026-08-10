@@ -828,6 +828,25 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-063',
+    title: 'Torque & Mechanical Advantage',
+    description:
+      'Learn what torque is (force × lever arm), how mechanical advantage lets you trade speed for torque, ' +
+      'why arms and lifts need high gear reduction, and how to choose gearing based on your mechanism\'s load.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'Mechanical',
+    objectives: [
+      { id: 1, label: 'Define torque and explain how load and lever-arm length affect it' },
+      { id: 2, label: 'Predict required torque for four arm scenarios' },
+      { id: 3, label: 'Decide whether a mechanism needs more torque, speed, or a balance' },
+      { id: 4, label: 'Calculate gear reduction output torque and speed' },
+      { id: 5, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-033',
     title: 'Mechanical Academy Final Challenge',
     description:

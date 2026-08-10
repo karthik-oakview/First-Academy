@@ -22,7 +22,7 @@ const stagger: Variants = {
 };
 
 // All missions that belong to the Mechanical track, in display order
-const MECHANICAL_IDS = ['MSN-024', 'MSN-025', 'MSN-026', 'MSN-027', 'MSN-028', 'MSN-029', 'MSN-030', 'MSN-031', 'MSN-032', 'MSN-062', 'MSN-033'];
+const MECHANICAL_IDS = ['MSN-024', 'MSN-025', 'MSN-026', 'MSN-027', 'MSN-028', 'MSN-029', 'MSN-030', 'MSN-031', 'MSN-032', 'MSN-062', 'MSN-063', 'MSN-033'];
 
 export default function MechanicalAcademy() {
   const [, navigate] = useLocation();
