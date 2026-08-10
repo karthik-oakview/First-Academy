@@ -1021,6 +1021,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-064',
+    title: 'Electrical Fundamentals',
+    description:
+      'Learn voltage, current, resistance, and Ohm\'s Law through FTC robot examples. ' +
+      'Understand why motors draw more current under load, how loose connections cause voltage drop, ' +
+      'and how series and parallel circuits behave differently.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'Electrical',
+    objectives: [
+      { id: 1, label: 'Define voltage, current, and resistance in FTC robot terms' },
+      { id: 2, label: 'Apply Ohm\'s Law (V = I × R) across four circuit scenarios' },
+      { id: 3, label: 'Calculate electrical power using P = V × I' },
+      { id: 4, label: 'Diagnose four FTC electrical symptoms to their root cause' },
+      { id: 5, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-043',
     title: 'Electrical Academy Final Challenge',
     description:

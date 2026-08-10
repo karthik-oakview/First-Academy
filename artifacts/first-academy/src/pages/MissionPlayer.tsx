@@ -55,6 +55,7 @@ import { PowerSystemsChallenge }              from '@/components/challenges/Powe
 import { ElectricalTroubleshooterChallenge } from '@/components/challenges/ElectricalTroubleshooterChallenge';
 import { ElectricalInspectorChallenge }     from '@/components/challenges/ElectricalInspectorChallenge';
 import { ElectricalDesignerChallenge }      from '@/components/challenges/ElectricalDesignerChallenge';
+import { ElectricalFundamentalsChallenge }   from '@/components/challenges/ElectricalFundamentalsChallenge';
 import { ElectricalFinalChallengeChallenge } from '@/components/challenges/ElectricalFinalChallengeChallenge';
 import { TeamRolesChallenge }                from '@/components/challenges/TeamRolesChallenge';
 import { RookieFinalChallengeChallenge }    from '@/components/challenges/RookieFinalChallengeChallenge';
@@ -87,7 +88,7 @@ const staggerContainer: Variants = {
 const ROOKIE_IDS       = new Set(['MSN-001','MSN-002','MSN-003','MSN-004','MSN-044','MSN-045']);
 const PROGRAMMING_IDS  = new Set(['MSN-006','MSN-007','MSN-008','MSN-009','MSN-010','MSN-011','MSN-012','MSN-013','MSN-014','MSN-015','MSN-016','MSN-017','MSN-018','MSN-019','MSN-020','MSN-021','MSN-022','MSN-056','MSN-057','MSN-058','MSN-059','MSN-060','MSN-061','MSN-023']);
 const MECHANICAL_IDS   = new Set(['MSN-024','MSN-025','MSN-026','MSN-027','MSN-028','MSN-029','MSN-030','MSN-031','MSN-032','MSN-062','MSN-063','MSN-033']);
-const ELECTRICAL_IDS   = new Set(['MSN-034','MSN-035','MSN-036','MSN-037','MSN-038','MSN-039','MSN-040','MSN-041','MSN-042','MSN-043']);
+const ELECTRICAL_IDS   = new Set(['MSN-034','MSN-035','MSN-036','MSN-037','MSN-038','MSN-039','MSN-040','MSN-041','MSN-042','MSN-064','MSN-043']);
 const CAD_IDS          = new Set(['MSN-046','MSN-047','MSN-048','MSN-049','MSN-050','MSN-051','MSN-052','MSN-053','MSN-054','MSN-055']);
 
 function getAcademyBack(missionId: string): { path: string; label: string } {
@@ -142,7 +143,7 @@ function ChallengeScreen({ missionId }: { missionId: string }) {
 
   // Studio missions use a fixed viewport layout (no page scroll; exercises scroll internally).
   // Other challenges use a normal scrollable page.
-  const isStudio = missionId === 'MSN-006' || missionId === 'MSN-007' || missionId === 'MSN-008' || missionId === 'MSN-009' || missionId === 'MSN-010' || missionId === 'MSN-011' || missionId === 'MSN-012' || missionId === 'MSN-013' || missionId === 'MSN-014' || missionId === 'MSN-015' || missionId === 'MSN-016' || missionId === 'MSN-017' || missionId === 'MSN-018' || missionId === 'MSN-019' || missionId === 'MSN-020' || missionId === 'MSN-021' || missionId === 'MSN-022' || missionId === 'MSN-056' || missionId === 'MSN-057' || missionId === 'MSN-058' || missionId === 'MSN-059' || missionId === 'MSN-060' || missionId === 'MSN-061' || missionId === 'MSN-023' || missionId === 'MSN-024' || missionId === 'MSN-025' || missionId === 'MSN-026' || missionId === 'MSN-027' || missionId === 'MSN-028' || missionId === 'MSN-029' || missionId === 'MSN-030' || missionId === 'MSN-031' || missionId === 'MSN-032' || missionId === 'MSN-062' || missionId === 'MSN-063' || missionId === 'MSN-033' || missionId === 'MSN-034' || missionId === 'MSN-035' || missionId === 'MSN-036' || missionId === 'MSN-037' || missionId === 'MSN-038' || missionId === 'MSN-039' || missionId === 'MSN-040' || missionId === 'MSN-041' || missionId === 'MSN-042' || missionId === 'MSN-043' || missionId === 'MSN-044' || missionId === 'MSN-045' || missionId === 'MSN-046' || missionId === 'MSN-047' || missionId === 'MSN-048' || missionId === 'MSN-049' || missionId === 'MSN-050' || missionId === 'MSN-051' || missionId === 'MSN-052' || missionId === 'MSN-053' || missionId === 'MSN-054' || missionId === 'MSN-055';
+  const isStudio = missionId === 'MSN-006' || missionId === 'MSN-007' || missionId === 'MSN-008' || missionId === 'MSN-009' || missionId === 'MSN-010' || missionId === 'MSN-011' || missionId === 'MSN-012' || missionId === 'MSN-013' || missionId === 'MSN-014' || missionId === 'MSN-015' || missionId === 'MSN-016' || missionId === 'MSN-017' || missionId === 'MSN-018' || missionId === 'MSN-019' || missionId === 'MSN-020' || missionId === 'MSN-021' || missionId === 'MSN-022' || missionId === 'MSN-056' || missionId === 'MSN-057' || missionId === 'MSN-058' || missionId === 'MSN-059' || missionId === 'MSN-060' || missionId === 'MSN-061' || missionId === 'MSN-023' || missionId === 'MSN-024' || missionId === 'MSN-025' || missionId === 'MSN-026' || missionId === 'MSN-027' || missionId === 'MSN-028' || missionId === 'MSN-029' || missionId === 'MSN-030' || missionId === 'MSN-031' || missionId === 'MSN-032' || missionId === 'MSN-062' || missionId === 'MSN-063' || missionId === 'MSN-033' || missionId === 'MSN-034' || missionId === 'MSN-035' || missionId === 'MSN-036' || missionId === 'MSN-037' || missionId === 'MSN-038' || missionId === 'MSN-039' || missionId === 'MSN-040' || missionId === 'MSN-041' || missionId === 'MSN-042' || missionId === 'MSN-064' || missionId === 'MSN-043' || missionId === 'MSN-044' || missionId === 'MSN-045' || missionId === 'MSN-046' || missionId === 'MSN-047' || missionId === 'MSN-048' || missionId === 'MSN-049' || missionId === 'MSN-050' || missionId === 'MSN-051' || missionId === 'MSN-052' || missionId === 'MSN-053' || missionId === 'MSN-054' || missionId === 'MSN-055';
 
   const challengeContent =
     missionId === 'MSN-002' ? <PowerYourRobotChallenge />
@@ -193,6 +194,7 @@ function ChallengeScreen({ missionId }: { missionId: string }) {
     : missionId === 'MSN-040' ? <ElectricalTroubleshooterChallenge />
   : missionId === 'MSN-041' ? <ElectricalInspectorChallenge />
   : missionId === 'MSN-042' ? <ElectricalDesignerChallenge />
+  : missionId === 'MSN-064' ? <ElectricalFundamentalsChallenge />
   : missionId === 'MSN-043' ? <ElectricalFinalChallengeChallenge />
   : missionId === 'MSN-044' ? <TeamRolesChallenge />
   : missionId === 'MSN-045' ? <RookieFinalChallengeChallenge />
