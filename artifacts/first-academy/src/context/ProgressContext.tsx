@@ -170,9 +170,9 @@ const MISSION_UNLOCKS: Record<string, string> = {
   'MSN-019': 'MSN-020',
   'MSN-020': 'MSN-021',
   'MSN-021': 'MSN-022',
-  'MSN-022': 'MSN-056',
-  'MSN-056': 'MSN-023',
-  'MSN-023': 'MSN-005',
+  'MSN-022': 'MSN-023',
+  'MSN-023': 'MSN-056',
+  'MSN-056': 'MSN-005',
   // Electrical track — standalone academy; each lesson unlocks the next
   'MSN-034': 'MSN-035',
   'MSN-035': 'MSN-036',

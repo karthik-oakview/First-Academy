@@ -18,7 +18,7 @@ import { useProgress, BADGE_CATALOG, MISSION_BADGES } from '@/context/ProgressCo
 // ── Mission ID sets ────────────────────────────────────────────────────────────
 
 const ROOKIE_IDS = new Set(['MSN-001', 'MSN-002', 'MSN-003', 'MSN-004', 'MSN-044', 'MSN-045']);
-const PROGRAMMING_IDS = new Set(['MSN-006', 'MSN-007', 'MSN-008', 'MSN-009', 'MSN-010', 'MSN-011', 'MSN-012', 'MSN-013', 'MSN-014', 'MSN-015', 'MSN-016', 'MSN-017', 'MSN-018', 'MSN-019', 'MSN-020', 'MSN-021', 'MSN-022', 'MSN-056', 'MSN-023']);
+const PROGRAMMING_IDS = new Set(['MSN-006', 'MSN-007', 'MSN-008', 'MSN-009', 'MSN-010', 'MSN-011', 'MSN-012', 'MSN-013', 'MSN-014', 'MSN-015', 'MSN-016', 'MSN-017', 'MSN-018', 'MSN-019', 'MSN-020', 'MSN-021', 'MSN-022', 'MSN-023', 'MSN-056']);
 const MECHANICAL_IDS = new Set(['MSN-024', 'MSN-025', 'MSN-026', 'MSN-027', 'MSN-028', 'MSN-029', 'MSN-030', 'MSN-031', 'MSN-032', 'MSN-033']);
 const ELECTRICAL_IDS_ORDERED = ['MSN-034', 'MSN-035', 'MSN-036', 'MSN-037', 'MSN-038', 'MSN-039', 'MSN-040', 'MSN-041', 'MSN-042', 'MSN-043'];
 const ELECTRICAL_IDS = new Set(ELECTRICAL_IDS_ORDERED);
@@ -291,7 +291,7 @@ export default function MissionControl() {
 
   const BADGE_MISSION_ORDER = [
     'MSN-001', 'MSN-002', 'MSN-003', 'MSN-004', 'MSN-044', 'MSN-045', 'MSN-006',
-    'MSN-007', 'MSN-008', 'MSN-009', 'MSN-010', 'MSN-011', 'MSN-012', 'MSN-013', 'MSN-014', 'MSN-015', 'MSN-016', 'MSN-017', 'MSN-018', 'MSN-019', 'MSN-020', 'MSN-021', 'MSN-022', 'MSN-056', 'MSN-023',
+    'MSN-007', 'MSN-008', 'MSN-009', 'MSN-010', 'MSN-011', 'MSN-012', 'MSN-013', 'MSN-014', 'MSN-015', 'MSN-016', 'MSN-017', 'MSN-018', 'MSN-019', 'MSN-020', 'MSN-021', 'MSN-022', 'MSN-023', 'MSN-056',
     'MSN-024', 'MSN-025', 'MSN-026', 'MSN-027', 'MSN-028', 'MSN-029', 'MSN-030', 'MSN-031', 'MSN-032', 'MSN-033',
     'MSN-034', 'MSN-035', 'MSN-036', 'MSN-037', 'MSN-038', 'MSN-039', 'MSN-040', 'MSN-041', 'MSN-042', 'MSN-043',
     'MSN-046', 'MSN-047', 'MSN-048', 'MSN-049', 'MSN-050', 'MSN-051', 'MSN-052', 'MSN-053', 'MSN-054', 'MSN-055',
@@ -315,7 +315,8 @@ export default function MissionControl() {
 
   // ── Programming Academy ──────────────────────────────────────────────────────
   const programmingMissions = missions.filter(m => PROGRAMMING_IDS.has(m.id));
-  const progLessons   = programmingMissions.filter(m => m.id !== 'MSN-006');
+  const progLessons         = programmingMissions.filter(m => m.id !== 'MSN-006');
+  const advancedProgLessons = progLessons.filter(m => m.id === 'MSN-056');
   const progCompleted = progLessons.filter(m => completedMissions.includes(m.id)).length;
   const progTotal     = progLessons.length;
   const progUnlocked  = programmingMissions.some(m => getMissionStatus(m.id) !== 'locked');
@@ -696,10 +697,38 @@ export default function MissionControl() {
                     'h-9 px-5 font-mono uppercase tracking-widest text-sm rounded-sm bg-primary text-primary-foreground hover:brightness-110 hover:shadow-[0_0_18px_rgba(0,255,255,0.35)]'
                   }
                 >
-                  {progLessons.map((pm, i) => (
+                  {/* Core: P1–P16 */}
+                  {progLessons.filter(pm => pm.id !== 'MSN-023' && pm.id !== 'MSN-056').map((pm, i) => (
                     <LessonRow
                       key={pm.id}
                       prefix={`P${i + 1}`}
+                      title={pm.title}
+                      status={getMissionStatus(pm.id) as any}
+                      accentColour="text-primary"
+                    />
+                  ))}
+                  {/* Final Challenge */}
+                  {progLessons.filter(pm => pm.id === 'MSN-023').map(pm => (
+                    <LessonRow
+                      key={pm.id}
+                      prefix="Final"
+                      title={pm.title}
+                      status={getMissionStatus(pm.id) as any}
+                      accentColour="text-primary"
+                    />
+                  ))}
+                  {/* Advanced Programming separator */}
+                  {advancedProgLessons.length > 0 && (
+                    <div className="flex items-center gap-2 pt-2 pb-0.5" aria-hidden>
+                      <span className="font-mono text-[9px] text-muted-foreground/35 uppercase tracking-widest whitespace-nowrap">Advanced</span>
+                      <span className="h-px flex-1 bg-border/20" />
+                    </div>
+                  )}
+                  {/* Advanced: P17+ */}
+                  {advancedProgLessons.map((pm, i) => (
+                    <LessonRow
+                      key={pm.id}
+                      prefix={`A${i + 1}`}
                       title={pm.title}
                       status={getMissionStatus(pm.id) as any}
                       accentColour="text-primary"

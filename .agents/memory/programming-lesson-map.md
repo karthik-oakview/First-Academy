@@ -3,8 +3,9 @@ name: Programming series lesson map
 description: Mission IDs, XP totals, and unlock chain for the Programming Academy track.
 ---
 
-## Lesson → Mission ID mapping
+## Section structure
 
+**Core Programming** (P1–P16 + Final Challenge)
 | Lesson | Mission ID | Title                                                     | XP  |
 |--------|------------|-----------------------------------------------------------|-----|
 | P1     | MSN-007    | Think Like a Programmer                                   | 100 |
@@ -23,23 +24,27 @@ description: Mission IDs, XP totals, and unlock chain for the Programming Academ
 | P14    | MSN-020    | Sensors – Helping the Robot Make Decisions                | 100 |
 | P15    | MSN-021    | Build Your First TeleOp Robot                             | 150 |
 | P16    | MSN-022    | Build Your First Autonomous Program                       | 200 |
-| P17    | MSN-056    | Arrays & ArrayLists                                       | 100 |
 | Final  | MSN-023    | Programming Academy Final Challenge                       | 500 |
 
-**Total: 17 lessons + Final, 1950 XP**
+**Advanced Programming** (unlocks after Final Challenge)
+| Lesson | Mission ID | Title               | XP  | Badge           |
+|--------|------------|---------------------|-----|-----------------|
+| A1/P17 | MSN-056    | Arrays & ArrayLists | 100 | arrays-expert 📦|
 
 ## Unlock chain
 
-MSN-007 → … → MSN-022 → **MSN-056** → MSN-023 → MSN-005
+MSN-007 → … → MSN-022 → MSN-023 (Final Challenge) → MSN-056 (Advanced P17) → MSN-005
 
-MSN-056 was inserted between P16 (MSN-022) and the Final Challenge (MSN-023).
 MSN-005 ("Engineering Notebook 101") is the terminal mission after the programming chain.
 
-## Badge for MSN-056
+## Constants that must all stay in sync
 
-- Badge key: `arrays-expert`
-- Icon: 📦
-- Label: Arrays Expert
+When adding a new programming mission, update ALL of these:
+1. `missions.ts` — insert mission entry in correct position (core before MSN-056, advanced after MSN-056)
+2. `ProgressContext.tsx` — MISSION_UNLOCKS chain, MISSION_BADGES, BADGE_CATALOG
+3. `MissionPlayer.tsx` — PROGRAMMING_IDS Set + isStudio check + challengeContent chain
+4. `ProgrammingAcademy.tsx` — CORE_PROG_IDS or ADVANCED_PROG_IDS array
+5. `MissionControl.tsx` — PROGRAMMING_IDS Set + BADGE_MISSION_ORDER
 
 ## Watch out: apostrophes in subtitle strings
 

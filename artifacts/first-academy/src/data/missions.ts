@@ -481,27 +481,6 @@ export const missions: Mission[] = [
     ],
   },
   {
-    id: 'MSN-056',
-    title: 'Arrays & ArrayLists',
-    description:
-      'Learn how to store and work with multiple related values using Java arrays and ArrayLists. ' +
-      'Master zero-based indexing, loop through motor powers, build a four-wheel drive array, ' +
-      'and understand when to use an array versus an ArrayList in FTC code.',
-    xp: 100,
-    difficulty: 'Beginner',
-    estimatedTime: '20-25 min',
-    status: 'locked',
-    category: 'Programming',
-    objectives: [
-      { id: 1, label: 'Explain what a Java array is and why it beats separate variables' },
-      { id: 2, label: 'Access array elements using zero-based indexes' },
-      { id: 3, label: 'Use a for loop with .length to process every array element' },
-      { id: 4, label: 'Apply arrays to a real FTC four-wheel drive scenario' },
-      { id: 5, label: 'Create and modify an ArrayList using .add(), .get(), .set(), .remove(), .size()' },
-      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
-    ],
-  },
-  {
     id: 'MSN-023',
     title: 'Programming Academy Final Challenge',
     description:
@@ -521,6 +500,27 @@ export const missions: Mission[] = [
       { id: 4, label: 'Sequence a full Autonomous routine step-by-step' },
       { id: 5, label: 'Debug 5 additional FTC code snippets' },
       { id: 6, label: 'Score 8/10 or higher on the Final Certification Exam' },
+    ],
+  },
+  {
+    id: 'MSN-056',
+    title: 'Arrays & ArrayLists',
+    description:
+      'Learn how to store and work with multiple related values using Java arrays and ArrayLists. ' +
+      'Master zero-based indexing, loop through motor powers, build a four-wheel drive array, ' +
+      'and understand when to use an array versus an ArrayList in FTC code.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'Programming',
+    objectives: [
+      { id: 1, label: 'Explain what a Java array is and why it beats separate variables' },
+      { id: 2, label: 'Access array elements using zero-based indexes' },
+      { id: 3, label: 'Use a for loop with .length to process every array element' },
+      { id: 4, label: 'Apply arrays to a real FTC four-wheel drive scenario' },
+      { id: 5, label: 'Create and modify an ArrayList using .add(), .get(), .set(), .remove(), .size()' },
+      { id: 6, label: 'Pass the Knowledge Check and Mission Quiz' },
     ],
   },
   {
