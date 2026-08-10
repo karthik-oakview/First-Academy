@@ -808,6 +808,26 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'MSN-062',
+    title: 'Bearings, Shafts & Mechanical Alignment',
+    description:
+      'Learn how bearings support rotating shafts, how spacers, collars, and hubs work together, ' +
+      'why misalignment causes friction, wobble, and binding, and how to diagnose and correct ' +
+      'alignment problems using the hand-spin test.',
+    xp: 100,
+    difficulty: 'Beginner',
+    estimatedTime: '20-25 min',
+    status: 'locked',
+    category: 'Mechanical',
+    objectives: [
+      { id: 1, label: 'Explain what a bearing does and when to use one' },
+      { id: 2, label: 'Identify the role of shafts, spacers, collars, and hubs in an assembly' },
+      { id: 3, label: 'Compare aligned vs misaligned shaft behavior' },
+      { id: 4, label: 'Diagnose three mechanical symptoms to their root cause' },
+      { id: 5, label: 'Pass the Knowledge Check and Mission Quiz' },
+    ],
+  },
+  {
     id: 'MSN-033',
     title: 'Mechanical Academy Final Challenge',
     description:

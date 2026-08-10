@@ -70,6 +70,7 @@ export const BADGE_CATALOG: Record<string, Badge> = {
   'game-piece-handler':     { id: 'game-piece-handler',     label: 'Game Piece Handler',     icon: '🤝' },
   'pit-crew-expert':        { id: 'pit-crew-expert',        label: 'Pit Crew Expert',        icon: '🔧' },
   'robot-designer':              { id: 'robot-designer',              label: 'Robot Designer',              icon: '🏗️' },
+  'alignment-expert':            { id: 'alignment-expert',            label: 'Alignment Expert',            icon: '🔩' },
   'master-mechanical-engineer':  { id: 'master-mechanical-engineer',  label: 'Master Mechanical Engineer',  icon: '🏆' },
   'power-safety-specialist':     { id: 'power-safety-specialist',     label: 'Power Safety Specialist',     icon: '⚡' },
   'control-system-specialist':   { id: 'control-system-specialist',   label: 'Control System Specialist',   icon: '🧠' },
@@ -134,6 +135,7 @@ export const MISSION_BADGES: Record<string, string[]> = {
   'MSN-030': ['game-piece-handler'],
   'MSN-031': ['pit-crew-expert'],
   'MSN-032': ['robot-designer'],
+  'MSN-062': ['alignment-expert'],
   'MSN-033': ['master-mechanical-engineer'],
   'MSN-034': ['power-safety-specialist'],
   'MSN-035': ['control-system-specialist'],
@@ -218,7 +220,8 @@ const MISSION_UNLOCKS: Record<string, string> = {
   'MSN-029': 'MSN-030',
   'MSN-030': 'MSN-031',
   'MSN-031': 'MSN-032',
-  'MSN-032': 'MSN-033',
+  'MSN-032': 'MSN-062',
+  'MSN-062': 'MSN-033',
 };
 
 // ─── Default / persistence helpers ───────────────────────────────────────────
