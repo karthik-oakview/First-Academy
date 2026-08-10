@@ -126,7 +126,7 @@ export default function ProgrammingAcademy() {
             {/* ── Core Programming ─────────────────────────────────────── */}
             <motion.div variants={fadeUp} className="flex flex-col gap-4">
               <div className="flex items-center gap-3">
-                <span className="font-mono text-xs text-muted-foreground uppercase tracking-[0.2em]">Core Programming</span>
+                <span className="font-mono text-base font-bold uppercase tracking-wider text-foreground">Core Programming</span>
                 <span className="h-px flex-1 bg-border/40" />
               </div>
 
@@ -205,7 +205,7 @@ export default function ProgrammingAcademy() {
             {/* ── Advanced Programming ─────────────────────────────────── */}
             <motion.div variants={fadeUp} className="flex flex-col gap-4">
               <div className="flex items-center gap-3">
-                <span className="font-mono text-xs text-muted-foreground uppercase tracking-[0.2em]">Advanced Programming</span>
+                <span className="font-mono text-base font-bold uppercase tracking-wider text-foreground">Advanced Programming</span>
                 <span className="h-px flex-1 bg-border/40" />
               </div>
               <p className="font-mono text-[11px] text-muted-foreground/45 uppercase tracking-wider -mt-1">
