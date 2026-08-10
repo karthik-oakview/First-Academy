@@ -385,7 +385,7 @@ export const STUDIO_LESSON_M10: StudioLesson = {
               'A programming error causes the motor to command less power at that position',
               'The gearbox ratio is incorrect for the arm length',
             ],
-            correct:     'The arm pivot shaft is misaligned — two support points are not on the same angle, causing a periodic tight spot',
+            correct:     'The arm pivot shaft is misaligned — two support points are not on the same axis, causing a periodic tight spot',
             explanation:
               'Periodic binding — tighter at one specific angle, free everywhere else — is the classic sign of misalignment. ' +
               'When two bearing seats are not perfectly co-axial, the shaft is forced to bend slightly every time it rotates through the tight spot. ' +
