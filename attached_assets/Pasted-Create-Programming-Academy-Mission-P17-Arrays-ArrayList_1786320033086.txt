@@ -1,0 +1,163 @@
+Create Programming Academy Mission P17 — Arrays & ArrayLists for First Academy.
+
+Important: Follow the exact existing Programming Academy mission structure, visual design, navigation, progress tracking, checkpoint behavior, badges/certification system, typography, colors, animations, and responsive layout already used by the other Programming missions. Do not redesign the academy or create a new mission format.
+
+Mission title
+
+P17 — Arrays & ArrayLists
+
+Mission objective
+
+Teach FTC students how to store and work with multiple related values using Java arrays and ArrayLists, and explain when each is useful in robot programming.
+
+Learning objectives
+
+By the end of the mission, students should be able to:
+
+Explain what an array is.
+Create an array in Java.
+Access elements using indexes.
+Understand that Java array indexes start at 0.
+Use loops to process array elements.
+Explain the difference between an array and an ArrayList.
+Create and modify an ArrayList.
+Apply arrays/ArrayLists to an FTC-related example.
+Mission structure
+
+Section 1 — Why Arrays?
+
+Start with a practical FTC example:
+
+double motorSpeeds[] = {0.5, 0.6, 0.7, 0.8};
+
+Explain why storing four motor speeds in separate variables is less scalable than using an array.
+
+Include an interactive visual showing the array as four indexed boxes:
+
+0 → 0.5
+1 → 0.6
+2 → 0.7
+3 → 0.8
+
+Let the student click an index and see the corresponding value highlighted.
+
+Section 2 — Array Indexing
+
+Teach zero-based indexing.
+
+Use an interactive question:
+
+int[] motorPower = {10, 20, 30, 40};
+
+Ask:
+
+What is motorPower[2]?
+
+Let students select an answer and provide immediate feedback.
+
+Include a visual explanation showing why the answer is 30.
+
+Section 3 — Arrays + Loops
+
+Introduce:
+
+for (int i = 0; i < motorPower.length; i++) {
+    System.out.println(motorPower[i]);
+}
+
+Explain .length.
+
+Create an interactive "predict the output" exercise.
+
+Students should select the correct output before seeing the explanation.
+
+Section 4 — FTC Application
+
+Create a realistic FTC scenario involving multiple motors or sensor readings.
+
+Example:
+
+double[] wheelPower = {0.6, 0.6, -0.6, -0.6};
+
+Ask students to identify which array element controls each wheel.
+
+Include a simple robot visual showing the four wheels and the corresponding array indexes.
+
+Section 5 — ArrayList
+
+Introduce:
+
+ArrayList<String> sensors = new ArrayList<>();
+sensors.add("IMU");
+sensors.add("Color Sensor");
+sensors.add("Distance Sensor");
+
+Explain that ArrayLists can dynamically grow and shrink.
+
+Teach:
+
+.add()
+.get()
+.set()
+.remove()
+.size()
+
+Keep the examples beginner-friendly.
+
+Section 6 — Array vs ArrayList
+
+Create an interactive comparison:
+
+Array	ArrayList
+Fixed size	Dynamic size
+array.length	arrayList.size()
+array[index]	arrayList.get(index)
+Can store primitives	Uses objects/wrapper types
+
+Make students match characteristics to the correct structure.
+
+Section 7 — Challenge
+
+Create a short FTC programming challenge.
+
+Example:
+
+int[] encoderTicks = {1200, 1180, 1210, 1195};
+
+Ask students to determine:
+
+Which wheel has the highest encoder value?
+Which index contains 1195?
+How many values are stored?
+
+Include an interactive answer/checkpoint rather than simply displaying the answers.
+
+Final checkpoint
+
+Create a 5-question checkpoint covering:
+
+Zero-based indexing
+Accessing an array element
+.length
+ArrayList .add() / .get()
+Choosing between an array and ArrayList
+
+Require at least 4/5 to pass.
+
+If the student fails, show which concepts need review and allow them to retry.
+
+Mission completion
+
+When the checkpoint is passed:
+
+Mark P17 complete.
+Update the student's existing local progress storage.
+Award the appropriate Programming Academy progress/badge using the existing badge system.
+Show the existing completion screen style.
+Allow the student to continue to P18.
+
+Do not add user accounts, databases, analytics, or collect personal information.
+
+Do not modify existing P1–P16 content.
+
+Make the lesson interactive and visually understandable rather than a long block of text. Use FTC-specific examples wherever appropriate.
