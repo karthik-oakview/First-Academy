@@ -47,6 +47,7 @@ function Navbar() {
         {/* Desktop nav */}
         <div className="hidden md:flex items-center gap-6">
           <nav className="flex items-center gap-5 font-mono text-xs uppercase tracking-widest text-muted-foreground" aria-label="Site navigation">
+            <a href="https://www.youtube.com/watch?v=rKCTFYyErGM&feature=youtu.be" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Watch Demo</a>
             <Link href="/about"     className="hover:text-primary transition-colors">About</Link>
             <Link href="/resources" className="hover:text-primary transition-colors">Resources</Link>
             <Link href="/contact"   className="hover:text-primary transition-colors">Contact</Link>
@@ -93,6 +94,7 @@ function Navbar() {
           className="md:hidden border-t border-border/40 bg-background px-6 py-4 flex flex-col gap-3"
         >
           <nav className="flex flex-col pb-2 border-b border-border/30" aria-label="Mobile site navigation">
+            <a href="https://www.youtube.com/watch?v=rKCTFYyErGM&feature=youtu.be" target="_blank" rel="noopener noreferrer" onClick={() => setMobileMenuOpen(false)} className="font-mono text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors py-2">Watch Demo</a>
             <Link href="/about"     onClick={() => setMobileMenuOpen(false)} className="font-mono text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors py-2">About</Link>
             <Link href="/resources" onClick={() => setMobileMenuOpen(false)} className="font-mono text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors py-2">Resources</Link>
             <Link href="/contact"   onClick={() => setMobileMenuOpen(false)} className="font-mono text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors py-2">Contact</Link>

@@ -406,6 +406,7 @@ export default function MissionControl() {
             </Link>
             <div className="flex items-center gap-6">
               <nav className="hidden sm:flex items-center gap-5 font-mono text-sm uppercase tracking-widest text-muted-foreground" aria-label="Site navigation">
+                <a href="https://www.youtube.com/watch?v=rKCTFYyErGM&feature=youtu.be" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Watch Demo</a>
                 <Link href="/about"     className="hover:text-primary transition-colors">About</Link>
                 <Link href="/resources" className="hover:text-primary transition-colors">Resources</Link>
                 <Link href="/contact"   className="hover:text-primary transition-colors">Contact</Link>
