@@ -9,6 +9,7 @@ import ProgrammingAcademy from '@/pages/ProgrammingAcademy';
 import MechanicalAcademy  from '@/pages/MechanicalAcademy';
 import ElectricalAcademy  from '@/pages/ElectricalAcademy';
 import RookieAcademy      from '@/pages/RookieAcademy';
+import KnowYourFTCRobot   from '@/pages/KnowYourFTCRobot';
 import CadAcademy         from '@/pages/CadAcademy';
 import About              from '@/pages/About';
 import Contact            from '@/pages/Contact';
@@ -30,6 +31,7 @@ function Router() {
       <Route path="/mechanical-academy"  component={MechanicalAcademy} />
       <Route path="/electrical-academy"  component={ElectricalAcademy} />
       <Route path="/rookie-academy"      component={RookieAcademy} />
+      <Route path="/know-your-ftc-robot" component={KnowYourFTCRobot} />
       <Route path="/cad-academy"         component={CadAcademy} />
       <Route path="/about"               component={About} />
       <Route path="/contact"             component={Contact} />

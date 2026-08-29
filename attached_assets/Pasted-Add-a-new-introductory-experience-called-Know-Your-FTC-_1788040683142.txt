@@ -1,0 +1,209 @@
+Add a new introductory experience called:
+
+"Know Your FTC Robot"
+
+Place it as the FIRST item inside the existing Rookie Academy, before R1.
+
+IMPORTANT:
+- Do not renumber R1, R2, R3, etc.
+- Do not modify the content of existing Rookie missions.
+- Do not modify Mechanical, Electrical, Programming, or CAD missions.
+- Do not change the existing progress or badge system.
+- Do not redesign the existing First Academy UI.
+- Reuse the existing cards, navigation, typography, spacing, colors, buttons, and responsive components.
+- Make the smallest possible code change.
+- Do not add packages or dependencies.
+
+STRUCTURE:
+
+Rookie Academy
+
+1. Know Your FTC Robot
+2. R1
+3. R2
+4. R3
+...
+
+"Know Your FTC Robot" is a NON-NUMBERED introductory/reference experience.
+
+TITLE:
+Know Your FTC Robot
+
+SUBTITLE:
+"Meet the parts that make an FTC robot work."
+
+PURPOSE:
+Help students who are new to FTC recognize the major components of a competition robot before they begin the numbered Rookie Academy missions.
+
+The experience should be visual and beginner-friendly, not a long technical lesson.
+
+ORGANIZE THE PARTS INTO THESE CATEGORIES:
+
+1. MECHANICAL
+Examples:
+- Wheels
+- Mecanum wheels
+- Gears
+- Sprockets
+- Chain
+- Timing belts
+- Shafts
+- Bearings
+- Spacers
+- Standoffs
+- Structural channels/beams
+- Brackets
+- Plates
+
+2. ELECTRICAL
+Examples:
+- Motors
+- Servos
+- Batteries
+- Power cables
+- Motor/servo connections
+- Switches/connectors where appropriate
+
+3. CONTROL & ELECTRONICS
+Examples:
+- Control Hub
+- Driver Hub
+- USB cables
+- Expansion/control components where applicable
+
+4. SENSORS
+Examples:
+- Color sensor
+- Distance sensor
+- Touch sensor
+- IMU
+- Other common FTC sensors
+
+5. HARDWARE & FASTENERS
+Examples:
+- Bolts
+- Nuts
+- Locknuts
+- Washers
+- Set screws
+- Threaded hardware
+
+IMAGE REQUIREMENT:
+
+For goBILDA mechanical parts:
+- Use ONLY official goBILDA product pages/images.
+- Primary source: https://www.gobilda.com/
+- Prefer current official goBILDA FTC product pages.
+- Do not use Google Images.
+- Do not use random image-hosting websites.
+- Do not use AI-generated images.
+- Do not invent image URLs.
+
+For FTC electronics, control components, sensors, and other non-goBILDA components:
+- Prefer official FIRST Tech Challenge documentation/product documentation.
+- Use official manufacturer sources where appropriate.
+
+For every part, include:
+- Part name
+- Real product image when a reliable official image is available
+- One-sentence beginner-friendly description
+- "Common FTC use"
+- Official source/product link
+
+If a reliable image cannot be used:
+- Do NOT invent a URL.
+- Show a clean "Image unavailable" placeholder.
+- Keep the official product/source link.
+
+PART CARD EXAMPLE:
+
+[REAL PRODUCT IMAGE]
+
+Mecanum Wheel
+
+"What it is:"
+A wheel with angled rollers that allows an FTC robot to move sideways as well as forward and backward.
+
+"Common FTC use:"
+Holonomic and mecanum drivetrains.
+
+"Official source →"
+goBILDA
+
+Keep descriptions short and understandable to a new FTC student.
+
+INTERACTIVE ACTIVITY:
+
+Add a section at the bottom called:
+
+"Can You Identify It?"
+
+Show a real part image and ask:
+
+"What is this?"
+
+Give four possible answers.
+
+After the student chooses:
+- Clearly indicate correct or incorrect
+- Give a one-sentence explanation
+- Provide a "Next Part" button
+- Track the quiz score only within this experience
+- Do not add it to the existing mission-progress system
+
+Create approximately 10 identification questions covering different categories.
+
+DESIGN:
+
+Make the page visually engaging for middle/high-school FTC students.
+
+Use:
+- Large real product images
+- Clear category labels
+- Simple cards
+- Search/filter functionality if it fits naturally with the existing UI
+- Responsive layout for desktop, tablet, and mobile
+
+Do not make this look like an online store.
+
+This is an EDUCATIONAL reference and identification activity.
+
+NAVIGATION:
+
+Add "Know Your FTC Robot" as the first item displayed when a student opens Rookie Academy.
+
+Do not add it to the main top-level navigation unless the existing application structure makes that necessary.
+
+PROGRESS:
+
+This experience must NOT:
+- Become R1
+- Change R1's number
+- Change existing Rookie Academy completion percentages
+- Change existing badges
+- Change existing mission requirements
+
+It is an introductory resource available before R1.
+
+FOOTER/DISCLAIMER:
+
+Add a small note:
+
+"Part images and product information are provided for educational reference. Product names and designs are trademarks of their respective owners. Visit the official manufacturer or FIRST Tech Challenge documentation for current product information."
+
+Do NOT imply that First Academy is affiliated with, sponsored by, or endorsed by goBILDA, FIRST Tech Challenge, REV Robotics, or any other manufacturer.
+
+QUALITY CHECK:
+
+Before finishing:
+1. Verify the page opens from Rookie Academy.
+2. Verify it appears before R1.
+3. Verify R1 is still R1.
+4. Verify existing Rookie progress is unchanged.
+5. Verify existing badges are unchanged.
+6. Verify all official source links.
+7. Verify image URLs.
+8. Ensure broken images have a graceful fallback.
+9. Test the identification activity.
+10. Test desktop and mobile layouts.
+11. Do not modify unrelated pages or missions.

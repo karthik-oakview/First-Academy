@@ -7,7 +7,7 @@ import { SectionDivider } from '@/components/SectionDivider';
 import { PageTransition } from '@/components/PageTransition';
 import {
   Star, Wrench, ChevronLeft, ChevronRight, Clock,
-  Lock, PlayCircle, CheckCircle,
+  Lock, PlayCircle, CheckCircle, BookOpen,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -119,6 +119,41 @@ export default function RookieAcademy() {
                 <span className="font-mono text-xs text-muted-foreground uppercase tracking-[0.2em]">Lessons</span>
                 <span className="h-px flex-1 bg-border/40" />
               </div>
+
+              {/* Introductory reference — intentionally outside mission progress */}
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.12, type: 'spring', stiffness: 100 }}
+              >
+                <CornerCard className="hover:!border-amber-400/50">
+                  <Link href="/know-your-ftc-robot" className="block p-5 md:p-6 group">
+                    <div className="flex items-start gap-4">
+                      <div className="shrink-0 rounded border border-amber-400/30 bg-amber-400/10 p-3">
+                        <BookOpen className="h-6 w-6 text-amber-400" aria-hidden />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap mb-2">
+                          <span className="inline-flex items-center rounded-sm border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 font-mono text-[10px] text-amber-400 uppercase tracking-widest">
+                            Starter Reference
+                          </span>
+                          <span className="font-mono text-[10px] text-muted-foreground/60 uppercase tracking-widest">
+                            Before R1 · No progress required
+                          </span>
+                        </div>
+                        <h2 className="font-mono text-2xl font-bold uppercase tracking-wider mb-2 group-hover:text-amber-300 transition-colors">
+                          Know Your FTC Robot
+                        </h2>
+                        <p className="text-lg text-foreground/85 leading-relaxed">
+                          Meet the parts that make an FTC robot work. Explore real-world robot components
+                          and test yourself with a quick identification activity.
+                        </p>
+                      </div>
+                      <ChevronRight className="h-5 w-5 shrink-0 mt-2 text-muted-foreground/50 group-hover:text-amber-400 group-hover:translate-x-0.5 transition-all" aria-hidden />
+                    </div>
+                  </Link>
+                </CornerCard>
+              </motion.div>
 
               {rookieMissions.map((mission, idx) => {
                 const status = getMissionStatus(mission.id);

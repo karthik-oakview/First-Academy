@@ -30,6 +30,10 @@ interface FTCPartCardProps {
   iconSize?: number;
   /** Additional classes on the outer CornerCard. */
   className?: string;
+  /** Optional official manufacturer or FIRST source link. */
+  sourceUrl?: string;
+  /** Label displayed for the optional source link. */
+  sourceLabel?: string;
 }
 
 export function FTCPartCard({
@@ -39,6 +43,8 @@ export function FTCPartCard({
   uses,
   iconSize = 56,
   className,
+  sourceUrl,
+  sourceLabel = 'Official source',
 }: FTCPartCardProps) {
   return (
     <CornerCard size="sm" className={cn('flex flex-col gap-3 p-4', className)}>
@@ -73,6 +79,18 @@ export function FTCPartCard({
             ))}
           </ul>
         </div>
+      )}
+
+      {sourceUrl && (
+        <a
+          href={sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 pt-1 font-mono text-[10px] uppercase tracking-wider text-primary/80 hover:text-primary transition-colors"
+        >
+          {sourceLabel}
+          <span aria-hidden>→</span>
+        </a>
       )}
 
     </CornerCard>
