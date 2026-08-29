@@ -17,6 +17,7 @@ import { PageTransition } from '@/components/PageTransition';
 
 type Part = {
   icon: FTCIconName;
+  imageUrl?: string;
   title: string;
   description: string;
   uses: string[];
@@ -62,80 +63,102 @@ const CATEGORIES: Category[] = [
     parts: [
       {
         icon: 'wheel',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/2314w/products/2392/16644/3626-0014-0096-Ang1__29335.1776779177.jpg?c=1',
         title: 'Wheel',
         description: 'A round part that rolls on the field and turns motor rotation into robot movement.',
         uses: ['Drive trains', 'Odometry wheels'],
-        ...SOURCE.gobilda,
+        source: 'https://www.gobilda.com/hogback-traction-wheel-96mm-diameter-50a-durometer/',
+        sourceLabel: SOURCE.gobilda.sourceLabel,
       },
       {
         icon: 'mecanum-wheel',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/2314w/products/2005/10986/Main__27402__15208.1701994274.jpg?c=1',
         title: 'Mecanum Wheel',
         description: 'A wheel with angled rollers that lets an FTC robot move sideways as well as forward and backward.',
         uses: ['Holonomic drive', 'Sideways movement'],
-        ...SOURCE.gobilda,
+        source: 'https://www.gobilda.com/140mm-mecanum-wheel-set-70a-durometer-bearing-supported-rollers/',
+        sourceLabel: SOURCE.gobilda.sourceLabel,
       },
       {
         icon: 'gear',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/2314w/products/2256/15079/3201-0009-0001-Spur-Gear-Starter-Pack__01424.1752517049.jpg?c=1',
         title: 'Gear',
         description: 'A toothed wheel that transfers rotation and can trade motor speed for torque.',
         uses: ['Gear reductions', 'Arm and lift mechanisms'],
-        ...SOURCE.gobilda,
+        source: 'https://www.gobilda.com/spur-gear-starter-pack-mod-0-8-8mm-rex-bore/',
+        sourceLabel: SOURCE.gobilda.sourceLabel,
       },
       {
         icon: 'sprocket',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/2314w/products/546/3441/3310-0014-0014_REV3__76025__13761.1701991900.jpg?c=1',
         title: 'Sprocket',
         description: 'A toothed wheel that drives a chain to transfer motion between separated shafts.',
         uses: ['Chain drive', 'Long-distance power transfer'],
-        ...SOURCE.gobilda,
+        source: 'https://www.gobilda.com/8mm-pitch-steel-hub-mount-sprocket-14mm-bore-14-tooth/',
+        sourceLabel: SOURCE.gobilda.sourceLabel,
       },
       {
         icon: 'timing-belt',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/2314w/products/1289/6371/3412-0009-0410__14813__56903.1701992830.jpg?c=1',
         title: 'Timing Belt',
         description: 'A toothed belt that transfers motion without slipping between pulleys.',
         uses: ['Quiet mechanism drives', 'Synchronized shafts'],
-        ...SOURCE.gobilda,
+        source: 'https://www.gobilda.com/5mm-pitch-htd-timing-belt-9mm-width-410mm-pitch-length-82-tooth/',
+        sourceLabel: SOURCE.gobilda.sourceLabel,
       },
       {
         icon: 'shaft',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/2314w/products/1444/7184/2106-4008-0720__14851__18749.1701993087.jpg?c=1',
         title: 'Shaft',
         description: 'A rod that carries rotation from a motor, gear, sprocket, or hub to another part.',
         uses: ['Wheel axles', 'Arm pivots'],
-        ...SOURCE.gobilda,
+        source: 'https://www.gobilda.com/8mm-rex-shaft-with-e-clip-stainless-steel-72mm-length/',
+        sourceLabel: SOURCE.gobilda.sourceLabel,
       },
       {
         icon: 'bearing',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/2314w/products/1378/6752/1611-0514-4008__21146__60987.1701992952.jpg?c=1',
         title: 'Bearing',
         description: 'A support that lets a shaft rotate smoothly while keeping it centered.',
         uses: ['Wheel assemblies', 'Robot arms'],
-        ...SOURCE.gobilda,
+        source: 'https://www.gobilda.com/1611-series-flanged-ball-bearing-8mm-rex-id-x-14mm-od-5mm-thickness-2-pack/',
+        sourceLabel: SOURCE.gobilda.sourceLabel,
       },
       {
         icon: 'spacer',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/320w/products/2090/11432/1530-0008-0430__13819__74872__94162.1710450896.jpg?c=1',
         title: 'Spacer',
         description: 'A small tube that sets the distance between parts and prevents unwanted side-to-side movement.',
         uses: ['Shaft alignment', 'Gear spacing'],
-        ...SOURCE.gobilda,
+        source: 'https://www.gobilda.com/4mm-id-x-8mm-od-spacers-1/',
+        sourceLabel: SOURCE.gobilda.sourceLabel,
       },
       {
         icon: 'channel',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/320w/products/251/1906/1120-0001-0048__85877__57534.1701991429.jpg?c=1',
         title: 'Structural Channel',
         description: 'A strong beam used to build the frame and support mechanisms.',
         uses: ['Robot chassis', 'Arm structures'],
-        ...SOURCE.gobilda,
+        source: 'https://www.gobilda.com/1120-series-u-channel',
+        sourceLabel: SOURCE.gobilda.sourceLabel,
       },
       {
         icon: 'bracket',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/2314w/products/1077/5294/1108-0001-0002__67792__76888.1701992489.jpg?c=1',
         title: 'Bracket',
         description: 'A connector that joins structural parts and helps create rigid assemblies.',
         uses: ['Frame corners', 'Motor and sensor mounts'],
-        ...SOURCE.gobilda,
+        source: 'https://www.gobilda.com/1108-series-flat-pattern-bracket-1-2/',
+        sourceLabel: SOURCE.gobilda.sourceLabel,
       },
       {
         icon: 'plate',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/2314w/products/510/3329/2803-0039-0022__29294__32490.1701991863.jpg?c=1',
         title: 'Plate',
         description: 'A flat structural panel used as a frame side, deck, or mechanism support.',
         uses: ['Chassis sides', 'Electronics mounting'],
-        ...SOURCE.gobilda,
+        source: 'https://www.gobilda.com/steel-channel-connector-plate-2-pack/',
+        sourceLabel: SOURCE.gobilda.sourceLabel,
       },
     ],
   },
@@ -487,6 +510,8 @@ export default function KnowYourFTCRobot() {
                       description={part.description}
                       uses={part.uses}
                       iconSize={64}
+                      imageUrl={part.imageUrl}
+                      imageAlt={`${part.title} product photo from goBILDA`}
                       sourceUrl={part.source}
                       sourceLabel={part.sourceLabel}
                     />

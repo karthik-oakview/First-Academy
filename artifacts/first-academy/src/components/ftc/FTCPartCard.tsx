@@ -13,6 +13,7 @@
  * />
  */
 
+import { useState } from 'react';
 import { CornerCard } from '@/components/CornerCard';
 import { FTCIcon, type FTCIconName } from './FTCIcon';
 import { cn } from '@/lib/utils';
@@ -34,6 +35,10 @@ interface FTCPartCardProps {
   sourceUrl?: string;
   /** Label displayed for the optional source link. */
   sourceLabel?: string;
+  /** Optional official product photo. Falls back to the FTC illustration if it fails. */
+  imageUrl?: string;
+  /** Accessible description for the optional product photo. */
+  imageAlt?: string;
 }
 
 export function FTCPartCard({
@@ -45,19 +50,35 @@ export function FTCPartCard({
   className,
   sourceUrl,
   sourceLabel = 'Official source',
+  imageUrl,
+  imageAlt,
 }: FTCPartCardProps) {
+  const [imageFailed, setImageFailed] = useState(false);
+
   return (
     <CornerCard size="sm" className={cn('flex flex-col gap-3 p-4', className)}>
 
-      {/* Icon + title row */}
-      <div className="flex items-center gap-3">
-        <div className="shrink-0 rounded border border-border/40 bg-muted/30 p-2 flex items-center justify-center">
-          <FTCIcon name={icon} size={iconSize} />
+      {imageUrl && !imageFailed ? (
+        <div className="overflow-hidden rounded border border-border/40 bg-white">
+          <img
+            src={imageUrl}
+            alt={imageAlt ?? title}
+            className="h-40 w-full object-contain"
+            loading="lazy"
+            onError={() => setImageFailed(true)}
+          />
         </div>
-        <h3 className="font-mono text-sm font-semibold leading-tight text-foreground">
-          {title}
-        </h3>
-      </div>
+      ) : (
+        <div className="flex items-center gap-3">
+          <div className="shrink-0 rounded border border-border/40 bg-muted/30 p-2 flex items-center justify-center">
+            <FTCIcon name={icon} size={iconSize} />
+          </div>
+        </div>
+      )}
+
+      <h3 className="font-mono text-sm font-semibold leading-tight text-foreground">
+        {title}
+      </h3>
 
       {/* Description */}
       <p className="text-xs text-muted-foreground leading-relaxed">

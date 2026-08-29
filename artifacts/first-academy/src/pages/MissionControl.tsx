@@ -6,7 +6,7 @@ import {
   Terminal, Wrench, Zap, Star, Radio,
   Award, RotateCcw, AlertTriangle, X,
   Code2, ChevronRight, CheckCircle, Lock, PlayCircle,
-  Trophy, ChevronDown,
+  Trophy, ChevronDown, BookOpen,
 } from 'lucide-react';
 import { CornerCard } from '@/components/CornerCard';
 import { SectionDivider } from '@/components/SectionDivider';
@@ -665,6 +665,20 @@ export default function MissionControl() {
                     ? doneBtn()
                     : 'h-9 px-5 font-mono uppercase tracking-widest text-sm rounded-sm bg-amber-500 text-black font-bold hover:brightness-110 hover:shadow-[0_0_18px_rgba(251,191,36,0.35)]'}
                 >
+                  <button
+                    type="button"
+                    onClick={() => navigate('/know-your-ftc-robot')}
+                    className="group flex w-full items-center gap-2 rounded-sm border border-amber-400/20 bg-amber-400/5 px-3 py-2 text-left hover:border-amber-400/40 hover:bg-amber-400/10 transition-colors"
+                  >
+                    <BookOpen className="h-3.5 w-3.5 shrink-0 text-amber-400" aria-hidden />
+                    <span className="font-mono text-sm text-amber-300">
+                      Intro — Know Your FTC Robot
+                    </span>
+                    <span className="ml-auto font-mono text-[9px] text-muted-foreground/50 uppercase tracking-wider">
+                      Reference
+                    </span>
+                    <ChevronRight className="h-3 w-3 text-amber-400/50 group-hover:translate-x-0.5 transition-transform" aria-hidden />
+                  </button>
                   {rookieMissions.map((rm, i) => (
                     <LessonRow
                       key={rm.id}
