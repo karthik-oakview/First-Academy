@@ -39,6 +39,8 @@ interface FTCPartCardProps {
   imageUrl?: string;
   /** Accessible description for the optional product photo. */
   imageAlt?: string;
+  /** Never substitute the local illustration when an official image is unavailable. */
+  officialImageOnly?: boolean;
 }
 
 export function FTCPartCard({
@@ -52,6 +54,7 @@ export function FTCPartCard({
   sourceLabel = 'Official source',
   imageUrl,
   imageAlt,
+  officialImageOnly = false,
 }: FTCPartCardProps) {
   const [imageFailed, setImageFailed] = useState(false);
 
@@ -67,6 +70,10 @@ export function FTCPartCard({
             loading="lazy"
             onError={() => setImageFailed(true)}
           />
+        </div>
+      ) : officialImageOnly ? (
+        <div className="flex h-40 items-center justify-center rounded border border-dashed border-border/50 bg-muted/20 px-4 text-center font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+          Image unavailable
         </div>
       ) : (
         <div className="flex items-center gap-3">

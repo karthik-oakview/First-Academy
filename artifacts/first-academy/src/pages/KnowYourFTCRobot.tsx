@@ -34,6 +34,7 @@ type Category = {
 type IdentificationQuestion = {
   id: string;
   icon: FTCIconName;
+  imageUrl: string;
   title: string;
   question: string;
   options: string[];
@@ -168,31 +169,39 @@ const CATEGORIES: Category[] = [
     parts: [
       {
         icon: 'dc-motor',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-t3eo8vwp22/images/stencil/2560w/products/597/3613/HD_Hex_HERO_FINAL__95404.1761255494.png?c=2',
         title: 'DC Motor',
         description: 'An actuator that spins continuously to drive wheels and mechanisms.',
         uses: ['Drive trains', 'Arms, lifts, and intakes'],
-        ...SOURCE.rev,
+        source: 'https://www.revrobotics.com/REV-41-1291/',
+        sourceLabel: SOURCE.rev.sourceLabel,
       },
       {
         icon: 'servo',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-t3eo8vwp22/images/stencil/2560w/products/115/2761/Smart_Robot_Servo_Photo_From_Bundle_Shot-noflag__84262.1650574026.png?c=2',
         title: 'Servo',
         description: 'A position-controlled actuator that moves to a commanded angle.',
         uses: ['Claws', 'Wrist and small mechanisms'],
-        ...SOURCE.rev,
+        source: 'https://www.revrobotics.com/rev-41-1097/',
+        sourceLabel: SOURCE.rev.sourceLabel,
       },
       {
         icon: 'battery',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-t3eo8vwp22/images/stencil/2560w/products/193/2367/REV-31-1302-12VSlimBattery-New-FINAL__87390.1636579008.png?c=2',
         title: 'Robot Battery',
         description: 'The rechargeable power source that supplies the robot’s motors and electronics.',
         uses: ['Powering the Control Hub', 'Powering motors'],
-        ...SOURCE.rev,
+        source: 'https://www.revrobotics.com/rev-31-1302/',
+        sourceLabel: SOURCE.rev.sourceLabel,
       },
       {
         icon: 'wire',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-t3eo8vwp22/images/stencil/2560w/products/265/2345/REV-31-1413-JSTVH-Hero-FINAL__66749.1636397287.png?c=2',
         title: 'Power Cable',
         description: 'A cable that carries electrical power between the battery, hubs, motors, and servos.',
         uses: ['Battery connections', 'Motor and servo wiring'],
-        ...SOURCE.rev,
+        source: 'https://www.revrobotics.com/JST-VH-2-pin-Motor-Cables/',
+        sourceLabel: SOURCE.rev.sourceLabel,
       },
     ],
   },
@@ -202,24 +211,30 @@ const CATEGORIES: Category[] = [
     parts: [
       {
         icon: 'controller',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-t3eo8vwp22/images/stencil/2560w/products/391/2736/IMG_20170502_154043_not_lm__25913.1650563042.png?c=2',
         title: 'Control Hub',
         description: 'The robot’s main computer: it runs OpModes and controls motors, servos, and sensors.',
         uses: ['Running autonomous code', 'Managing hardware'],
-        ...SOURCE.rev,
+        source: 'https://www.revrobotics.com/rev-31-1595/',
+        sourceLabel: SOURCE.rev.sourceLabel,
       },
       {
         icon: 'controller',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-t3eo8vwp22/images/stencil/2560w/products/598/2741/REV-31-1596-Driver_Hub-Iso_View-FINAL__03867.1650564025.png?c=2',
         title: 'Driver Hub',
         description: 'The driver-side device used to select an OpMode, view telemetry, and control the robot.',
         uses: ['Driver Station operation', 'Match telemetry'],
-        ...SOURCE.first,
+        source: 'https://www.revrobotics.com/rev-31-1596/',
+        sourceLabel: SOURCE.rev.sourceLabel,
       },
       {
         icon: 'wire',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-t3eo8vwp22/images/stencil/2560w/products/969/3854/REV-11-1232_USB-C-Cables_FAMILY_FINAL_1__52275.1785187365.png?c=2',
         title: 'USB Cable',
         description: 'A data cable used to configure, update, or connect FTC control components.',
         uses: ['Control Hub setup', 'Programming and diagnostics'],
-        ...SOURCE.rev,
+        source: 'https://www.revrobotics.com/ftc/electronics/cables/',
+        sourceLabel: SOURCE.rev.sourceLabel,
       },
     ],
   },
@@ -229,38 +244,48 @@ const CATEGORIES: Category[] = [
     parts: [
       {
         icon: 'color-sensor',
-        title: 'Color Sensor',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-t3eo8vwp22/images/stencil/2560w/products/507/2717/Color_Sensor_V2__58545.1650559332.png?c=2',
+        title: 'Color / Distance Sensor',
         description: 'Detects color and reflected light from nearby objects or field markings.',
         uses: ['Line detection', 'Game-piece identification'],
-        ...SOURCE.rev,
+        source: 'https://www.revrobotics.com/rev-31-1557/',
+        sourceLabel: SOURCE.rev.sourceLabel,
       },
       {
         icon: 'distance-sensor',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-t3eo8vwp22/images/stencil/2560w/products/507/2717/Color_Sensor_V2__58545.1650559332.png?c=2',
         title: 'Distance Sensor',
         description: 'Measures how far away an object is using reflected light or sound.',
         uses: ['Finding game pieces', 'Navigation and alignment'],
-        ...SOURCE.rev,
+        source: 'https://www.revrobotics.com/rev-31-1557/',
+        sourceLabel: SOURCE.rev.sourceLabel,
       },
       {
         icon: 'touch-sensor',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-t3eo8vwp22/images/stencil/2560w/products/242/2785/Button_Sensor_REV-31-1425_2_not_lm__15755.1650572167.png?c=2',
         title: 'Touch Sensor',
         description: 'A simple switch that tells the program when a mechanism has pressed it.',
         uses: ['Lift limits', 'Mechanism homing'],
-        ...SOURCE.rev,
+        source: 'https://www.revrobotics.com/rev-31-1425/',
+        sourceLabel: SOURCE.rev.sourceLabel,
       },
       {
         icon: 'imu',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-t3eo8vwp22/images/stencil/2560w/products/848/3367/REV-31-3332-9AxisIMU-HERO-FINAL__79949.1731351709.png?c=2',
         title: 'IMU',
         description: 'Measures orientation and acceleration so the robot can understand its heading and movement.',
         uses: ['Field-centric driving', 'Heading correction'],
-        ...SOURCE.rev,
+        source: 'https://www.revrobotics.com/rev-31-3332/',
+        sourceLabel: SOURCE.rev.sourceLabel,
       },
       {
         icon: 'encoder',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-t3eo8vwp22/images/stencil/2560w/products/910/3574/REV-11-3174-ThroughBoreEncoderV2_HERO_FINAL__64112.1763159842.png?c=2',
         title: 'Encoder',
         description: 'Reports shaft rotation so code can estimate position, speed, and distance traveled.',
         uses: ['Motor position control', 'Odometry'],
-        ...SOURCE.rev,
+        source: 'https://www.revrobotics.com/rev-11-3174/',
+        sourceLabel: SOURCE.rev.sourceLabel,
       },
     ],
   },
@@ -270,38 +295,48 @@ const CATEGORIES: Category[] = [
     parts: [
       {
         icon: 'bolt',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/2314w/products/2214/12629/2800-0004-0008__03133__51418__32897.1720539016.jpg?c=1',
         title: 'Bolt',
         description: 'A threaded fastener that passes through parts and tightens with a nut.',
         uses: ['Frame assembly', 'Mounting components'],
-        ...SOURCE.gobilda,
+        source: 'https://www.gobilda.com/m4-x-0-7mm-zinc-plated-socket-head-screw-8mm-length/',
+        sourceLabel: SOURCE.gobilda.sourceLabel,
       },
       {
         icon: 'nut',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/2314w/products/2201/12605/2812-0004-0007__44973__94711__84828.1710941328.1280.1280__64956__25865.1720212902.jpg?c=1',
         title: 'Nut / Locknut',
         description: 'A threaded fastener that holds a bolt; a locknut resists loosening from vibration.',
         uses: ['Securing frame joints', 'Competition inspection'],
-        ...SOURCE.gobilda,
+        source: 'https://www.gobilda.com/m4-x-0-7mm-nylock-nut/',
+        sourceLabel: SOURCE.gobilda.sourceLabel,
       },
       {
         icon: 'washer',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/2314w/products/1612/8438/2801-0004-0011__43282__95287.1701993466.jpg?c=1',
         title: 'Washer',
         description: 'A thin disk that spreads clamping force and protects the surface under a fastener.',
         uses: ['Load distribution', 'Preventing fastener pull-through'],
-        ...SOURCE.gobilda,
+        source: 'https://www.gobilda.com/2801-series-zinc-plated-steel-washer-4mm-id-x-11mm-od-25-pack/',
+        sourceLabel: SOURCE.gobilda.sourceLabel,
       },
       {
         icon: 'standoff',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/320w/products/678/3974/1501-0006-0030__69693__88105.1701992063.jpg?c=1',
         title: 'Standoff',
         description: 'A threaded spacer that keeps plates or electronics at a fixed distance apart.',
         uses: ['Electronics mounting', 'Parallel plates'],
-        ...SOURCE.gobilda,
+        source: 'https://www.gobilda.com/m4-standoffs',
+        sourceLabel: SOURCE.gobilda.sourceLabel,
       },
       {
         icon: 'hub',
+        imageUrl: 'https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/2314w/products/304/2357/1301-0016-0010-Rev1__86264__81300.1701991570.jpg?c=1',
         title: 'Hub',
         description: 'A connector that attaches a wheel, gear, or pulley to a rotating shaft.',
         uses: ['Wheel mounting', 'Gear and pulley mounting'],
-        ...SOURCE.gobilda,
+        source: 'https://www.gobilda.com/1301-series-clamping-hub-10mm-bore/',
+        sourceLabel: SOURCE.gobilda.sourceLabel,
       },
     ],
   },
@@ -311,6 +346,7 @@ const IDENTIFICATION_QUESTIONS: IdentificationQuestion[] = [
   {
     id: 'wheel',
     icon: 'mecanum-wheel',
+    imageUrl: 'https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/2314w/products/2005/10986/Main__27402__15208.1701994274.jpg?c=1',
     title: 'Mecanum Wheel',
     question: 'What is this?',
     options: ['Mecanum Wheel', 'Color Sensor', 'Sprocket', 'Servo'],
@@ -320,6 +356,7 @@ const IDENTIFICATION_QUESTIONS: IdentificationQuestion[] = [
   {
     id: 'motor',
     icon: 'dc-motor',
+    imageUrl: 'https://cdn11.bigcommerce.com/s-t3eo8vwp22/images/stencil/2560w/products/597/3613/HD_Hex_HERO_FINAL__95404.1761255494.png?c=2',
     title: 'DC Motor',
     question: 'What is this?',
     options: ['Bearing', 'DC Motor', 'Control Hub', 'Distance Sensor'],
@@ -329,6 +366,7 @@ const IDENTIFICATION_QUESTIONS: IdentificationQuestion[] = [
   {
     id: 'hub',
     icon: 'controller',
+    imageUrl: 'https://cdn11.bigcommerce.com/s-t3eo8vwp22/images/stencil/2560w/products/391/2736/IMG_20170502_154043_not_lm__25913.1650563042.png?c=2',
     title: 'Control Hub',
     question: 'What is this?',
     options: ['Battery', 'Driver Hub', 'Control Hub', 'Gear'],
@@ -338,6 +376,7 @@ const IDENTIFICATION_QUESTIONS: IdentificationQuestion[] = [
   {
     id: 'bearing',
     icon: 'bearing',
+    imageUrl: 'https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/2314w/products/1378/6752/1611-0514-4008__21146__60987.1701992952.jpg?c=1',
     title: 'Bearing',
     question: 'What is this?',
     options: ['Spacer', 'Bearing', 'Timing Belt', 'Washer'],
@@ -347,6 +386,7 @@ const IDENTIFICATION_QUESTIONS: IdentificationQuestion[] = [
   {
     id: 'battery',
     icon: 'battery',
+    imageUrl: 'https://cdn11.bigcommerce.com/s-t3eo8vwp22/images/stencil/2560w/products/193/2367/REV-31-1302-12VSlimBattery-New-FINAL__87390.1636579008.png?c=2',
     title: 'Robot Battery',
     question: 'What is this?',
     options: ['Robot Battery', 'Encoder', 'Bolt', 'Color Sensor'],
@@ -356,6 +396,7 @@ const IDENTIFICATION_QUESTIONS: IdentificationQuestion[] = [
   {
     id: 'sensor',
     icon: 'distance-sensor',
+    imageUrl: 'https://cdn11.bigcommerce.com/s-t3eo8vwp22/images/stencil/2560w/products/507/2717/Color_Sensor_V2__58545.1650559332.png?c=2',
     title: 'Distance Sensor',
     question: 'What is this?',
     options: ['Servo', 'Distance Sensor', 'Shaft', 'Mecanum Wheel'],
@@ -365,6 +406,7 @@ const IDENTIFICATION_QUESTIONS: IdentificationQuestion[] = [
   {
     id: 'gear',
     icon: 'gear',
+    imageUrl: 'https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/2314w/products/2256/15079/3201-0009-0001-Spur-Gear-Starter-Pack__01424.1752517049.jpg?c=1',
     title: 'Gear',
     question: 'What is this?',
     options: ['Gear', 'Bracket', 'Touch Sensor', 'Battery'],
@@ -374,6 +416,7 @@ const IDENTIFICATION_QUESTIONS: IdentificationQuestion[] = [
   {
     id: 'servo',
     icon: 'servo',
+    imageUrl: 'https://cdn11.bigcommerce.com/s-t3eo8vwp22/images/stencil/2560w/products/115/2761/Smart_Robot_Servo_Photo_From_Bundle_Shot-noflag__84262.1650574026.png?c=2',
     title: 'Servo',
     question: 'What is this?',
     options: ['DC Motor', 'Servo', 'Sprocket', 'IMU'],
@@ -383,6 +426,7 @@ const IDENTIFICATION_QUESTIONS: IdentificationQuestion[] = [
   {
     id: 'encoder',
     icon: 'encoder',
+    imageUrl: 'https://cdn11.bigcommerce.com/s-t3eo8vwp22/images/stencil/2560w/products/910/3574/REV-11-3174-ThroughBoreEncoderV2_HERO_FINAL__64112.1763159842.png?c=2',
     title: 'Encoder',
     question: 'What is this?',
     options: ['Encoder', 'Power Cable', 'Plate', 'Nut'],
@@ -392,6 +436,7 @@ const IDENTIFICATION_QUESTIONS: IdentificationQuestion[] = [
   {
     id: 'fastener',
     icon: 'bolt',
+    imageUrl: 'https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/2314w/products/2214/12629/2800-0004-0008__03133__51418__32897.1720539016.jpg?c=1',
     title: 'Bolt',
     question: 'What is this?',
     options: ['Standoff', 'Bolt', 'Color Sensor', 'Hub'],
@@ -404,6 +449,27 @@ const fadeUp: Variants = {
   hidden: { opacity: 0, y: 18 },
   show: { opacity: 1, y: 0, transition: { type: 'spring' as const, stiffness: 100, damping: 20 } },
 };
+
+function OfficialProductImage({ src, alt }: { src: string; alt: string }) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <div className="flex h-[170px] w-full items-center justify-center rounded border border-dashed border-border/50 bg-muted/20 px-4 text-center font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+        Image unavailable
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      className="h-[170px] w-full object-contain"
+      onError={() => setFailed(true)}
+    />
+  );
+}
 
 export default function KnowYourFTCRobot() {
   const [questionIndex, setQuestionIndex] = useState(0);
@@ -511,7 +577,8 @@ export default function KnowYourFTCRobot() {
                       uses={part.uses}
                       iconSize={64}
                       imageUrl={part.imageUrl}
-                      imageAlt={`${part.title} product photo from goBILDA`}
+                      imageAlt={`${part.title} product photo from ${part.sourceLabel.replace('Official ', '')}`}
+                      officialImageOnly
                       sourceUrl={part.source}
                       sourceLabel={part.sourceLabel}
                     />
@@ -535,7 +602,11 @@ export default function KnowYourFTCRobot() {
                 <div className="p-6 md:p-10">
                   <div className="grid md:grid-cols-[220px_1fr] gap-8 items-center">
                     <div className="rounded-sm border border-border/40 bg-muted/20 p-5 flex items-center justify-center min-h-[190px]">
-                      <FTCIcon name={question.icon} size={170} />
+                      <OfficialProductImage
+                        key={question.id}
+                        src={question.imageUrl}
+                        alt={`${question.title} official product photo`}
+                      />
                     </div>
                     <div>
                       <p className="font-mono text-[10px] text-amber-400 uppercase tracking-widest mb-3">

@@ -9,3 +9,4 @@
 - [Electrical lesson inventory](electrical-lesson-inventory.md) — E1–E11 complete (MSN-034–042, MSN-064–065); Final Challenge MSN-043; Rookie R1–R6 (MSN-001–004, 044–045); CAD C1 MSN-046; next ID MSN-066.
 - [CAD Academy pattern](cad-academy-pattern.md) — C1–C10 complete (MSN-046–055); certificate wired for MSN-055; next available ID is MSN-056.
 - [Mechanical lesson inventory](mechanical-lesson-inventory.md) — M1–M11 complete (MSN-024–032, MSN-062–063); Final Challenge is MSN-033; next available ID is MSN-064.
+- [FTC reference image sourcing](ftc-reference-image-sourcing.md) — part photos must come from official goBILDA, REV, or FIRST sources; otherwise show Image unavailable.
