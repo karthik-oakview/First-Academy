@@ -6,7 +6,7 @@ import {
   Terminal, Wrench, Zap, Star, Radio,
   Award, RotateCcw, AlertTriangle, X,
   Code2, ChevronRight, CheckCircle, Lock, PlayCircle,
-  Trophy, ChevronDown, BookOpen,
+  Trophy, ChevronDown, BookOpen, Braces,
 } from 'lucide-react';
 import { CornerCard } from '@/components/CornerCard';
 import { SectionDivider } from '@/components/SectionDivider';
@@ -712,6 +712,20 @@ export default function MissionControl() {
                     'h-9 px-5 font-mono uppercase tracking-widest text-sm rounded-sm bg-primary text-primary-foreground hover:brightness-110 hover:shadow-[0_0_18px_rgba(0,255,255,0.35)]'
                   }
                 >
+                  <button
+                    type="button"
+                    onClick={() => navigate('/programming-practice')}
+                    className="group flex w-full items-center gap-2 rounded-sm border border-primary/20 bg-primary/5 px-3 py-2 text-left hover:border-primary/40 hover:bg-primary/10 transition-colors"
+                  >
+                    <Braces className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
+                    <span className="font-mono text-sm text-primary">
+                      Programming Practice
+                    </span>
+                    <span className="ml-auto font-mono text-[9px] text-muted-foreground/50 uppercase tracking-wider">
+                      Optional
+                    </span>
+                    <ChevronRight className="h-3 w-3 text-primary/50 group-hover:translate-x-0.5 transition-transform" aria-hidden />
+                  </button>
                   {/* Core Programming label */}
                   <div className="flex items-center gap-2 pb-0.5">
                     <span className="font-mono text-sm font-bold text-foreground uppercase tracking-wider whitespace-nowrap">Core Programming</span>
