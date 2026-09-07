@@ -7,7 +7,7 @@ import { SectionDivider } from '@/components/SectionDivider';
 import { PageTransition } from '@/components/PageTransition';
 import {
   Wrench, Radio, ChevronLeft, ChevronRight, Clock,
-  Lock, PlayCircle, CheckCircle, Terminal,
+  Lock, PlayCircle, CheckCircle, Terminal, Braces,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -119,6 +119,33 @@ export default function ProgrammingAcademy() {
                     </div>
                   </div>
 
+                </div>
+              </CornerCard>
+            </motion.div>
+
+            {/* ── Optional programming practice ───────────────────────── */}
+            <motion.div variants={fadeUp}>
+              <CornerCard className="hover:!border-primary/50">
+                <div className="p-5 md:p-6 flex items-start gap-4">
+                  <div className="shrink-0 rounded border border-primary/30 bg-primary/10 p-3">
+                    <Braces className="h-6 w-6 text-primary" aria-hidden />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <span className="inline-flex rounded-sm border border-primary/30 bg-primary/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-primary mb-2">
+                      Optional Practice
+                    </span>
+                    <h2 className="font-mono text-xl font-bold uppercase tracking-wider mb-2">Programming Practice</h2>
+                    <p className="text-base text-foreground/75 leading-relaxed">
+                      Practice Java and FTC programming by solving short interactive challenges.
+                    </p>
+                  </div>
+                  <Button
+                    size="sm"
+                    onClick={() => navigate('/programming-practice')}
+                    className="shrink-0 h-9 px-5 font-mono uppercase tracking-widest text-xs"
+                  >
+                    Practice <ChevronRight className="h-3.5 w-3.5 ml-1.5" aria-hidden />
+                  </Button>
                 </div>
               </CornerCard>
             </motion.div>

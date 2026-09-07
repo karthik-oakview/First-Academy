@@ -1,0 +1,299 @@
+IMPORTANT: MAKE THE SMALLEST POSSIBLE CHANGE.
+REUSE EXISTING COMPONENTS.
+DO NOT REFACTOR OR REDESIGN ANYTHING.
+ONLY IMPLEMENT THE REQUESTED FEATURE.
+Do not add packages, APIs, databases, authentication, or backend services.
+
+Add a new section to the existing Programming Academy called:
+
+"Programming Practice"
+
+PURPOSE:
+Give FTC students short interactive programming exercises so they can practice concepts taught in the Programming Academy.
+
+Do NOT modify the existing P1-P22 missions, Final Challenge, Certification, badges, or their progress calculations.
+
+PLACEMENT:
+Add "Programming Practice" as a separate section/card inside the Programming Academy.
+
+Subtitle:
+"Practice Java and FTC programming by solving short interactive challenges."
+
+--------------------------------------------------
+1. BUILD ONE REUSABLE PRACTICE ENGINE
+--------------------------------------------------
+
+Do not create separate components/pages for every exercise.
+
+Create one reusable exercise component that reads exercise data from a simple local array/object.
+
+Each exercise should support:
+
+- Title
+- Category
+- Difficulty
+- Question/instructions
+- Optional Java code snippet
+- Answer choices OR short text answer
+- "Check Answer" button
+- Correct/incorrect feedback
+- Short explanation
+- "Next Exercise" button
+
+Reuse the site's existing code-block styling if available.
+
+Do not execute user-entered Java code.
+
+--------------------------------------------------
+2. EXERCISE TYPES
+--------------------------------------------------
+
+Support these four types:
+
+A. Predict the Output
+Student reads code and predicts the result.
+
+B. Fix the Bug
+Student identifies the error or chooses the correct fix.
+
+C. Complete the Code
+Student selects or enters the missing code.
+
+D. FTC Challenge
+Student solves a short FTC robot-programming scenario.
+
+--------------------------------------------------
+3. CATEGORIES
+--------------------------------------------------
+
+Create category filters for:
+
+- Java Fundamentals
+- Variables & Operators
+- Conditionals
+- Loops
+- Methods
+- Classes & Objects
+- Arrays
+- Motors & Servos
+- Sensors
+- TeleOp
+- Autonomous
+- Debugging
+- Advanced Programming
+
+Also provide:
+"All Exercises"
+
+--------------------------------------------------
+4. DIFFICULTY
+--------------------------------------------------
+
+Each exercise should display:
+
+Beginner
+Intermediate
+or
+Advanced
+
+Allow filtering by difficulty if this can be done using the existing UI without adding dependencies.
+
+--------------------------------------------------
+5. START WITH ONLY 16 EXERCISES
+--------------------------------------------------
+
+Do NOT generate a huge question bank yet.
+
+Create 16 high-quality exercises:
+
+4 Predict the Output
+4 Fix the Bug
+4 Complete the Code
+4 FTC Challenges
+
+Distribute them across several categories and difficulty levels.
+
+Questions must be technically correct and appropriate for students learning Java and FTC programming.
+
+FTC examples can involve concepts such as:
+- motor power
+- servos
+- gamepad input
+- sensors
+- loops
+- conditionals
+- TeleOp logic
+- autonomous logic
+
+Keep code snippets short.
+
+--------------------------------------------------
+6. EXAMPLE EXERCISE
+--------------------------------------------------
+
+Type:
+Predict the Output
+
+Category:
+Loops
+
+Difficulty:
+Beginner
+
+Question:
+"What is the value of power after this loop finishes?"
+
+Code:
+
+int power = 2;
+
+for (int i = 0; i < 3; i++) {
+    power += 2;
+}
+
+Choices:
+A. 4
+B. 6
+C. 8
+D. 10
+
+Correct:
+C. 8
+
+Explanation:
+"The loop runs three times. Each iteration adds 2, so power changes from 2 → 4 → 6 → 8."
+
+--------------------------------------------------
+7. FTC EXAMPLE
+--------------------------------------------------
+
+Type:
+FTC Challenge
+
+Category:
+Sensors
+
+Difficulty:
+Beginner
+
+Question:
+"A distance sensor reports 7 cm. What will this code do?"
+
+Code:
+
+if (distance < 10) {
+    motor.setPower(0);
+}
+
+Choices:
+A. Run the motor at full power
+B. Stop the motor
+C. Reverse the motor
+D. Reset the sensor
+
+Correct:
+B. Stop the motor
+
+Explanation:
+"Because 7 is less than 10, the condition is true and setPower(0) stops the motor."
+
+--------------------------------------------------
+8. PROGRESS
+--------------------------------------------------
+
+Track Programming Practice separately from Programming Academy mission progress.
+
+Use localStorage only, consistent with the existing site.
+
+Display something like:
+
+"6 / 16 exercises completed"
+
+An exercise counts as completed after the student answers it correctly.
+
+Do NOT:
+- change P1-P22 progress
+- change Programming Certification
+- change existing badges
+- require an account
+- create a database
+
+--------------------------------------------------
+9. RESULTS
+--------------------------------------------------
+
+At the end of a practice session, show:
+
+Practice Complete
+Correct: X / Y
+Accuracy: XX%
+
+Then offer:
+"Practice Again"
+and
+"Choose Another Category"
+
+Do not make practice completion required for Programming Academy certification.
+
+--------------------------------------------------
+10. DESIGN
+--------------------------------------------------
+
+Match the existing First Academy design exactly.
+
+Reuse:
+- cards
+- buttons
+- typography
+- colors
+- spacing
+- code blocks
+- progress indicators
+
+Do not redesign Programming Academy.
+
+Make it responsive on desktop and mobile.
+
+--------------------------------------------------
+11. IMPORTANT ARCHITECTURE
+--------------------------------------------------
+
+Store exercise content separately from the rendering component so more exercises can be added later without redesigning the feature.
+
+For example, use the project's existing data organization or a simple structure similar to:
+
+{
+  id,
+  type,
+  category,
+  difficulty,
+  title,
+  question,
+  code,
+  choices,
+  correctAnswer,
+  explanation
+}
+
+Adapt this to the existing project architecture rather than refactoring the project around this example.
+
+--------------------------------------------------
+12. QUALITY CHECK
+--------------------------------------------------
+
+Before finishing, verify:
+
+1. Programming Academy still works.
+2. P1-P22 are unchanged.
+3. Final Challenge and Certification are unchanged.
+4. Existing badges/progress are unchanged.
+5. Programming Practice opens correctly.
+6. All 16 exercises work.
+7. Correct answers are actually correct.
+8. Incorrect answers display useful feedback.
+9. Progress persists with localStorage.
+10. Practice progress does not affect certification.
+11. Category filtering works.
+12. Mobile layout works.
+13. No database/backend was added.
+14. No unrelated files/pages were modified.

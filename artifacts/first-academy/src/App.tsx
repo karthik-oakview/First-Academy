@@ -6,6 +6,7 @@ import Home from '@/pages/Home';
 import MissionControl from '@/pages/MissionControl';
 import MissionPlayer from '@/pages/MissionPlayer';
 import ProgrammingAcademy from '@/pages/ProgrammingAcademy';
+import ProgrammingPractice from '@/pages/ProgrammingPractice';
 import MechanicalAcademy  from '@/pages/MechanicalAcademy';
 import ElectricalAcademy  from '@/pages/ElectricalAcademy';
 import RookieAcademy      from '@/pages/RookieAcademy';
@@ -28,6 +29,7 @@ function Router() {
       <Route path="/mission-control" component={MissionControl} />
       <Route path="/mission-player" component={MissionPlayer} />
       <Route path="/programming-academy" component={ProgrammingAcademy} />
+      <Route path="/programming-practice" component={ProgrammingPractice} />
       <Route path="/mechanical-academy"  component={MechanicalAcademy} />
       <Route path="/electrical-academy"  component={ElectricalAcademy} />
       <Route path="/rookie-academy"      component={RookieAcademy} />
