@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -17,14 +18,42 @@ import Contact            from '@/pages/Contact';
 import Feedback           from '@/pages/Feedback';
 import ThankYou           from '@/pages/ThankYou';
 import Resources          from '@/pages/Resources';
-import { Route, Switch, Router as WouterRouter } from 'wouter';
+import { Route, Switch, Router as WouterRouter, useLocation } from 'wouter';
 import { ProgressProvider } from '@/context/ProgressContext';
 
 const queryClient = new QueryClient();
 
+const indexablePaths = new Set([
+  '/', '/mission-control', '/rookie-academy', '/know-your-ftc-robot',
+  '/programming-academy', '/programming-practice', '/mechanical-academy',
+  '/electrical-academy', '/cad-academy', '/about', '/resources', '/contact', '/feedback',
+]);
+
+function CanonicalUrl() {
+  const [path] = useLocation();
+
+  useEffect(() => {
+    let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!indexablePaths.has(path)) {
+      link?.remove();
+      return;
+    }
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'canonical';
+      document.head.appendChild(link);
+    }
+    link.href = `https://firstacademyk.netlify.app${path}`;
+  }, [path]);
+
+  return null;
+}
+
 function Router() {
   return (
-    <Switch>
+    <>
+      <CanonicalUrl />
+      <Switch>
       <Route path="/" component={Home} />
       <Route path="/mission-control" component={MissionControl} />
       <Route path="/mission-player" component={MissionPlayer} />
@@ -41,7 +70,8 @@ function Router() {
       <Route path="/thank-you"           component={ThankYou} />
       <Route path="/resources"           component={Resources} />
       <Route component={NotFound} />
-    </Switch>
+      </Switch>
+    </>
   );
 }
 
